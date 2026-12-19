@@ -2,7 +2,7 @@
 
 <img src="docs/site/assets/icon-192.png" alt="Logo AmberLauncher" width="112" height="112">
 
-# AmberLauncher
+# RadeonLauncher
 
 Launcher Minecraft Java Edition untuk Android.
 
