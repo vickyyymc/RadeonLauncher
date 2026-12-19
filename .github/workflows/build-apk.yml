@@ -731,7 +731,7 @@ jobs:
       - name: Simpan sebagai artifact
         uses: actions/upload-artifact@v4
         with:
-          name: AmberLauncher-${{ env.VERSION_NAME }}
+          name: RadeonLauncher-${{ env.VERSION_NAME }}
           path: dist/*.apk
           retention-days: 14
 
