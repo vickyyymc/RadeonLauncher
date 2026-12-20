@@ -58,7 +58,7 @@ val AMBER_ACCENTS = listOf(
     accentOf("pink", "Merah muda", Color(0xFFC93F78)),
     accentOf("red", "Merah", Color(0xFFCC3F4A)),
     accentOf("orange", "Jingga", Color(0xFFD9692A)),
-    accentOf("amber", "Amber", Color(0xFFC48A14)),
+    accentOf("amber", "Emas", Color(0xFFC48A14)),
     accentOf("forest", "Hutan", Color(0xFF2E7D4F)),
     accentOf("gray", "Abu-abu", Color(0xFF52627A)),
     // Gradient halus: dua warna berdekatan yang bergeser pelan dari kiri ke kanan.
