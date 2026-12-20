@@ -16,7 +16,7 @@ import java.io.File
  */
 object DataLocationLogic {
 
-    const val NEW_DIR_NAME = "amberlauncher"
+    const val NEW_DIR_NAME = "radeonlauncher"
     const val LEGACY_DIR_NAME = "nuxlauncher"
     const val MODE_NEW = "new"
     const val MODE_LEGACY = "legacy"
