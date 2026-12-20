@@ -1,0 +1,27 @@
+name: Ganti nama Amber
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ganti:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ganti teks AmberLauncher di kode aplikasi
+        run: |
+          grep -rl "AmberLauncher" app/src \
+            --include="*.kt" --include="*.java" --include="*.xml" --include="*.tsv" --include="*.kts" \
+            | xargs -r sed -i 's/AmberLauncher/RadeonLauncher/g'
+
+      - name: Simpan perubahan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Ganti nama AmberLauncher menjadi RadeonLauncher [skip ci]"
+          git push
