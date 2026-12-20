@@ -66,7 +66,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.itsvynzzzz.amberlauncher"
+        applicationId = "com.vickyyymc.radeonlauncher"
         minSdk = 26
         targetSdk = 34
         // versionCode (dipakai Android untuk menentukan pembaruan) naik sendiri di setiap build GitHub
