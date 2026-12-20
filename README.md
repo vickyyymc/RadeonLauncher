@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/site/assets/icon-192.png" alt="Logo AmberLauncher" width="112" height="112">
+<img src="radeon-logo-256.png" alt="Logo RadeonLauncher" width="112" height="112">
 
 # RadeonLauncher
 
@@ -9,7 +9,7 @@ Launcher Minecraft Java Edition untuk Android.
 [![Lisensi: GPL v3](https://img.shields.io/badge/Lisensi-GPLv3-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 
-[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [Situs web](https://Vickyy_Mc.github.io/RadeonLauncher/) · [English](README.en.md)
+[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [English](README.en.md)
 
 </div>
 
@@ -17,29 +17,28 @@ Launcher Minecraft Java Edition untuk Android.
 
 ## Tentang
 
-AmberLauncher adalah launcher untuk memainkan Minecraft Java Edition di Android. Alurnya sederhana: buat instance, pasang mod bila perlu, lalu main.
+RadeonLauncher adalah launcher untuk memainkan Minecraft Java Edition di Android. Alurnya sederhana: buat instance, pasang mod bila perlu, lalu main.
 
 - **Instance terpisah**: tiap instance punya versi, mod, dan pengaturan sendiri.
 - **Setelan awal otomatis**: RAM game, skala resolusi, dan jarak pandang menyesuaikan RAM perangkat, dan semuanya bisa diubah.
 - **Mod dan konten**: Vanilla, Fabric, Forge, dan NeoForge, dengan mod dari Modrinth dan CurseForge.
 
-Tampilannya gelap transparan dengan aksen kuning amber. Laporan bug dan masukan dipersilakan.
+Tampilannya gelap dengan aksen merah dan kuning. Laporan bug dan masukan dipersilakan.
 
 ## Unduh
-
 
 **Kebutuhan:** Android 8.0 (API 26) atau lebih baru, RAM 3 GB ke atas (4 GB lebih nyaman), dan ruang kosong beberapa GB.
 
 | Berkas | Untuk siapa |
 |---|---|
-| `AmberLauncher-<versi>-64bit-arm64-v8a-RECOMMENDED.apk` | **Pilihan utama.** Hampir semua HP keluaran beberapa tahun terakhir. Pilih ini bila ragu. |
-| `AmberLauncher-<versi>-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk` | Hanya untuk HP lama berCPU 32-bit. RAM game dibatasi sekitar 1,2 GB dan sebagian renderer tidak tersedia. Tidak selalu ada di setiap rilis. |
+| `RadeonLauncher-<versi>-64bit-arm64-v8a.apk` | **Pilihan utama.** Hampir semua HP keluaran beberapa tahun terakhir. Pilih ini bila ragu. |
+| `RadeonLauncher-<versi>-32bit-armeabi-v7a.apk` | Hanya untuk HP lama berCPU 32-bit. RAM game dibatasi sekitar 1,2 GB dan sebagian renderer tidak tersedia. Tidak selalu ada di setiap rilis. |
 
-Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > Pembaruan**).
+Aplikasi tidak memeriksa pembaruan sendiri. Versi terbaru bisa diunduh dari halaman [Releases](https://github.com/vickyyymc/RadeonLauncher/releases).
 
 ## Cara mulai
 
-1. **Buka AmberLauncher
+1. **Buka RadeonLauncher.**
 2. **Tambahkan akun** di menu **Akun**: Microsoft untuk bermain online, atau offline untuk bermain sendiri.
 3. **Buat instance** lewat **Buat Instance**: pilih versi Minecraft, lalu Vanilla, Fabric, Forge, atau NeoForge.
 4. Di **Home**, tekan **UNDUH** dan tunggu selesai (butuh internet), lalu tekan **PLAY**.
@@ -66,10 +65,9 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 
 **Lainnya**
 - **Akun** Microsoft, Ely.by, dan offline.
-- **Rekam layar bawaan**: pilih *Game saja* atau *Dengan tombol*. Memakai encoder perangkat keras (bawaannya 720p/30 fps), hasilnya ada di Galeri (Movies/AmberLauncher). Suara game belum ikut terekam.
-- **Mode streamer**: overlay di atas game berisi teks, gambar, link dengan kode QR, dan timer. Dinyalakan di **Pengaturan > Game > Mode streamer**; saat bermain, gagang kecil di tepi kiri layar membuka panel untuk menampilkan atau menyembunyikannya, dan tombol pengaturan di dalam game membuka sidebar kiri yang ringkas dengan tombol **Atur di layar**: geser overlay ke mana saja, cubit untuk mengubah ukuran, dan atur warna, opasitas, serta latar langsung di atas game.
+- **Rekam layar bawaan**: pilih *Game saja* atau *Dengan tombol*. Memakai encoder perangkat keras (bawaannya 720p/30 fps), hasilnya tersimpan di Galeri. Suara game belum ikut terekam.
+- **Mode streamer**: overlay di atas game berisi teks, gambar, link dengan kode QR, dan timer. Dinyalakan di **Pengaturan > Game > Mode streamer**. Saat bermain, gagang kecil di tepi kiri layar membuka panel untuk menampilkan atau menyembunyikannya. Tombol pengaturan di dalam game membuka sidebar kiri dengan tombol **Atur di layar**: geser overlay ke mana saja, cubit untuk mengubah ukuran, dan atur warna, opasitas, serta latar langsung di atas game.
 - **Laporan crash** dengan opsi unggah log ke mclo.gs.
-- **Pembaruan dari dalam aplikasi**, dengan APK 32-bit/64-bit dipilih otomatis. Yang ditawarkan hanya rilis bernomor; build uji tiap patch dan perubahan dokumen tidak memunculkan pembaruan.
 - **Antarmuka multibahasa**: Indonesia, English, Español, Tiếng Việt, Português (Brasil), ภาษาไทย, 简体中文, dan Filipino.
 - **Eksperimental**: dukungan mod TouchController dan mesin Rust.
 
@@ -80,8 +78,8 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 - **Game tertutup sendiri atau crash**: beri RAM game tidak lebih dari sekitar setengah RAM HP, tutup aplikasi lain, atau turunkan rasio resolusi di **Pengaturan**. Laporan crash bisa dilihat dari dalam aplikasi.
 - **FPS rendah**: kecilkan jarak pandang, turunkan rasio resolusi, atau coba renderer lain di **Pengaturan**.
 - **Mod tidak jalan**: pastikan loader dan versi Minecraft instance sama dengan yang dibutuhkan mod.
-- **Menemukan bug?** Buka [Issue](https://github.com/ItsVynzzzz/AmberLauncher/issues) dan sertakan versi AmberLauncher, model HP dan versi Android, langkah yang menimbulkan masalah, serta log. Log yang dibagikan dari launcher sudah dibersihkan dari token dan kata sandi.
-- **Punya ide atau mau ngobrol?** Gabung [Discord](https://discord.gg/NHNf9T4kuf) untuk memberi ide, melaporkan bug, dan bertanya.
+- **Menemukan bug?** Buka [Issue](https://github.com/vickyyymc/RadeonLauncher/issues) dan sertakan versi RadeonLauncher, model HP dan versi Android, langkah yang menimbulkan masalah, serta log. Log yang dibagikan dari launcher sudah dibersihkan dari token dan kata sandi.
+- **Punya ide atau mau ngobrol?** Gabung [Saluran WhatsApp](https://whatsapp.com/channel/0029VbCaAOfI7BeNrg5u8q1w) untuk memberi ide, melaporkan bug, dan bertanya.
 
 ## Privasi dan keamanan
 
@@ -95,22 +93,23 @@ Pembaruan berikutnya bisa dipasang langsung dari dalam launcher (**Pengaturan > 
 Butuh JDK 17 dan Android SDK (compile SDK 37, min SDK 26).
 
 ```bash
-git clone https://github.com/ItsVynzzzz/AmberLauncher.git
-cd AmberLauncher
+git clone https://github.com/vickyyymc/RadeonLauncher.git
+cd RadeonLauncher
 cp local.properties.example local.properties   # isi sdk.dir
 ./gradlew assembleRelease
 ```
 
 ## Lisensi dan kredit
 
-AmberLauncher dirilis di bawah **GNU General Public License v3.0** (lihat [LICENSE](LICENSE)). Copyright © 2026 ItsVynzzzz untuk perubahan dan kode baru; kode dari proyek hulu tetap milik pembuatnya masing-masing.
+RadeonLauncher dirilis di bawah **GNU General Public License v3.0** (lihat [LICENSE](LICENSE)). Perubahan dan kode baru oleh vickyyymc; kode dari proyek hulu tetap milik pembuatnya masing-masing.
 
-AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Launcher 2 dan PojavLauncher. Sesuai ketentuan tambahan Zalith Launcher 2, nama "ZalithLauncher" atau "ZL" tidak dipakai, dan keterangan *Unofficial Modified Version* serta pemberitahuan hak cipta tetap ditampilkan di aplikasi.
+RadeonLauncher adalah turunan (fork) dari [AmberLauncher](https://github.com/ItsVynzzzz/AmberLauncher) oleh ItsVynzzzz, yang berbasis NUX Launcher, Zalith Launcher 2, dan PojavLauncher. Sesuai ketentuan tambahan Zalith Launcher 2, nama "ZalithLauncher" atau "ZL" tidak dipakai, dan keterangan *Unofficial Modified Version* serta pemberitahuan hak cipta tetap ditampilkan di aplikasi.
 
 **Dasar proyek**
 
 | Proyek | Pembuat | Lisensi |
 |---|---|---|
+| [AmberLauncher](https://github.com/ItsVynzzzz/AmberLauncher) (induk fork ini) | ItsVynzzzz | GPL-3.0 |
 | [NUX Launcher](https://github.com/IsraaDeveloper/nuxlabs) (sumber fork) | IsraaDeveloper | GPL-3.0 |
 | [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2) | MovTery dan kontributor | GPL-3.0 |
 | [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher) | artdeell, khanhtran, dan tim | LGPL-3.0 |
@@ -144,6 +143,8 @@ AmberLauncher adalah turunan (fork) dari NUX Launcher, yang berbasis Zalith Laun
 - Mojang Studios dan Microsoft atas Minecraft dan layanan loginnya.
 - Tim [Fabric](https://fabricmc.net), [Forge](https://minecraftforge.net), [NeoForge](https://neoforged.net), dan [Quilt](https://quiltmc.org) atas mod loader yang didukung.
 - Pembuat mod [Controlify](https://github.com/isXander/Controlify) dan TouchController, yang membuat bermain dengan controller dan layar sentuh lebih nyaman.
+- ItsVynzzzz dan kontributor AmberLauncher, yang menjadi dasar proyek ini.
 - Semua penguji dan pelapor bug yang membantu memperbaiki launcher ini.
 
-*Minecraft* adalah merek dagang Mojang AB / Microsoft Corporation. AmberLauncher tidak menyertakan atau membagikan salinan game; untuk bermain online, kamu perlu akun Minecraft Java Edition yang sah.
+*Minecraft* adalah merek dagang Mojang AB / Microsoft Corporation. RadeonLauncher tidak menyertakan atau membagikan salinan game; untuk bermain online, kamu perlu akun Minecraft Java Edition yang sah.
+va Edition yang sah.
