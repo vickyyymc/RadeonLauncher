@@ -94,13 +94,13 @@ class TerminalEngine(
 ) {
     companion object {
         const val RICK_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-        private const val USER = "amber"
-        private const val HOST_NAME = "amberlauncher"
-        private const val HOME = "/home/amber"
+        private const val USER = "radeon"
+        private const val HOST_NAME = "radeonlauncher"
+        private const val HOME = "/home/radeon"
         private const val MAX_HISTORY = 300
         private val PROTECTED = listOf(
             listOf("proc"), listOf("etc"), listOf("dev"), listOf("usr"), listOf("bin"), listOf("var"),
-            listOf("home", "amber", "instances")
+            listOf("home", "radeon", "instances")
         )
         private val NO_GLOB = setOf("calc", "bc", "grep", "find", "cowsay", "man", "help")
         private val LOGO = """
@@ -147,8 +147,8 @@ class TerminalEngine(
     }
 
     private val root = VDir("")
-    private var cwd: List<String> = listOf("home", "amber")
-    private var oldCwd: List<String> = listOf("home", "amber")
+    private var cwd: List<String> = listOf("home", "radeon")
+    private var oldCwd: List<String> = listOf("home", "radeon")
     private val vars = LinkedHashMap<String, String>()
     private val hist = ArrayList<String>()
     private val cmds = LinkedHashMap<String, Cmd>()
