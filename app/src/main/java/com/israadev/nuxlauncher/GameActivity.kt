@@ -699,7 +699,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
         // Setup exit callback
         ZLNativeInvoker.onExitCallback = { exitCode, isSignal ->
             runOnUiThread {
-                liveLogs.add("[Amber Engine] Game process ended (code: $exitCode, signal: $isSignal)")
+                liveLogs.add("[Radeon Engine] Game process ended (code: $exitCode, signal: $isSignal)")
                 handleGameExit(exitCode, isSignal)
             }
         }
@@ -1277,12 +1277,12 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
                 // Verify & Ensure OpenJDK Runtime is fully installed
                 if (!com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.isRuntimeInstalled(this@GameActivity, runtimeName)) {
-                    liveLogs.add("[Amber Runtime] Mempersiapkan OpenJDK ($runtimeName)...")
-                    LoggerBridge.append("▷ [Amber Runtime] Runtime $runtimeName missing or incomplete, extracting from assets...")
+                    liveLogs.add("[Radeon Runtime] Mempersiapkan OpenJDK ($runtimeName)...")
+                    LoggerBridge.append("▷ [Radeon Runtime] Runtime $runtimeName missing or incomplete, extracting from assets...")
                     val extRes = kotlinx.coroutines.runBlocking {
                         com.israadev.nuxlauncher.core.runtime.JavaRuntimeManager.extractRuntime(this@GameActivity, runtimeName) { msg ->
-                            liveLogs.add("[Amber Runtime] $msg")
-                            LoggerBridge.append("▷ [Amber Runtime] $msg")
+                            liveLogs.add("[Radeon Runtime] $msg")
+                            LoggerBridge.append("▷ [Radeon Runtime] $msg")
                         }
                     }
                     if (extRes.isFailure) {
@@ -1291,7 +1291,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                         LoggerBridge.append("[ERROR] Gagal mengekstrak OpenJDK: $errMsg")
                         throw Exception("Gagal menyiapkan OpenJDK ($runtimeName): $errMsg")
                     }
-                    liveLogs.add("[Amber Runtime] OpenJDK ($runtimeName) siap digunakan!")
+                    liveLogs.add("[Radeon Runtime] OpenJDK ($runtimeName) siap digunakan!")
                 }
 
                 // Combined Library Path (Include Java runtime libraries for pojavexec dlopen)
@@ -2006,7 +2006,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                     installedMods = installedMods,
                     graphicsInfo = graphicsSummary
                 )
-                liveLogs.add("[Amber Engine] Memulai eksekusi VMLauncher.launchJVM()...")
+                liveLogs.add("[Radeon Engine] Memulai eksekusi VMLauncher.launchJVM()...")
                 // Pemantau hanya mencatat ke log tiap 30 detik; tidak mengubah apa pun pada game.
                 val perfMonitor = GamePerfMonitor(this, gcLogFile)
                 perfMonitor.start()
@@ -2015,7 +2015,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 } finally {
                     perfMonitor.stop()
                 }
-                liveLogs.add("[Amber Engine] JVM selesai dengan kode keluar: $exitCode")
+                liveLogs.add("[Radeon Engine] JVM selesai dengan kode keluar: $exitCode")
                 runOnUiThread {
                     handleGameExit(exitCode, false)
                 }
