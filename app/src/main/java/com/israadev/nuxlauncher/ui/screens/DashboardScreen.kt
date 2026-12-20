@@ -1043,11 +1043,22 @@ private fun HomeScene(
                     bottom = 16.dp
                 )
         ) {
-            // ---- BARIS ATAS: pil pemain di kiri, satu tombol bulat Tentang di kanan ----
+            // ---- BARIS ATAS: navigasi di kiri, pil pemain dan tombol Tentang di kanan ----
             Row(
                 modifier = Modifier.fillMaxWidth().amberEnter(riseDp = (-10).dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // Lebar navigasi mengecil bila ruang kiri-atas kurang (sisakan ~260dp untuk pil akun dan tombol Tentang)
+                val topNavFit = ((designWidthDp - startInset.value - endInset.value - 32f - 260f) /
+                    (HOME_NAV_ITEM_DP * 4 + HOME_NAV_CHROME_DP).toFloat()).coerceIn(0.55f, 1f)
+                HomeNavBar(
+                    selected = "home",
+                    onSelect = onNavigate,
+                    itemWidth = (HOME_NAV_ITEM_DP * topNavFit).dp
+                )
+
+                Spacer(modifier = Modifier.weight(1f))
+
                 // Pil pemain (ketuk = menu akun cepat)
                 Row(
                     modifier = Modifier
@@ -1104,7 +1115,7 @@ private fun HomeScene(
                     )
                 }
 
-                Spacer(modifier = Modifier.weight(1f))
+                Spacer(modifier = Modifier.width(8.dp))
 
                 // Tentang & Lisensi (memuat pemberitahuan versi modifikasi tidak resmi dan lisensi GPL-3.0)
                 Box(
@@ -1289,20 +1300,14 @@ private fun HomeScene(
                         .padding(top = 16.dp)
                         .fillMaxWidth()
                 ) {
-                    val ideal = (HOME_NAV_ITEM_DP * 4 + HOME_NAV_CHROME_DP + HOME_MAIN_BUTTON_DP).toFloat()
+                    val ideal = HOME_MAIN_BUTTON_DP.toFloat()
                     val fit = ((maxWidth.value - HOME_MIN_GAP_DP) / ideal).coerceIn(0.7f, 1f)
-                    val navItemWidth = (HOME_NAV_ITEM_DP * fit).dp
                     val mainWidth = (HOME_MAIN_BUTTON_DP * fit).dp
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.End,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        HomeNavBar(
-                            selected = "home",
-                            onSelect = onNavigate,
-                            itemWidth = navItemWidth
-                        )
                         if (instance != null) {
                             HomeMainButton(
                                 text = if (launching) "MEMUAT" else if (isReady) "PLAY" else "UNDUH",
@@ -1348,8 +1353,8 @@ private fun HomeScene(
                     showAddAccount = true
                 },
                 modifier = Modifier
-                    .align(Alignment.TopStart)
-                    .padding(start = startInset + 16.dp, top = 16.dp + 42.dp + 8.dp)
+                    .align(Alignment.TopEnd)
+                    .padding(end = endInset + 16.dp + 43.dp + 8.dp, top = 16.dp + 61.dp + 4.dp)
                     .width(280.dp)
             )
         }
