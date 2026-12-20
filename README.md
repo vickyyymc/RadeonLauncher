@@ -6,15 +6,14 @@
 
 Launcher Minecraft Java Edition untuk Android.
 
-[![Rilis terbaru](https://img.shields.io/github/v/release/ItsVynzzzz/AmberLauncher?include_prereleases&label=rilis)](https://github.com/ItsVynzzzz/AmberLauncher/releases)
 [![Lisensi: GPL v3](https://img.shields.io/badge/Lisensi-GPLv3-blue.svg)](LICENSE)
 [![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B%20(API%2026)-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
 
-[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [Situs web](https://itsvynzzzz.github.io/AmberLauncher/) · [English](README.en.md)
+[**Unduh**](#unduh) · [Cara mulai](#cara-mulai) · [Fitur](#fitur) · [Bantuan](#bantuan) · [Kredit](#lisensi-dan-kredit) · [Situs web](https://Vickyy_Mc.github.io/RadeonLauncher/) · [English](README.en.md)
 
 </div>
 
-> AmberLauncher adalah proyek independen dan tidak berafiliasi dengan Mojang Studios, Microsoft, maupun proyek pihak ketiga yang disebut di bawah.
+> RadeonLauncher adalah proyek independen dan tidak berafiliasi dengan Mojang Studios, Microsoft, maupun proyek pihak ketiga yang disebut di bawah.
 
 ## Tentang
 
@@ -28,7 +27,6 @@ Tampilannya gelap transparan dengan aksen kuning amber. Laporan bug dan masukan 
 
 ## Unduh
 
-APK tersedia di halaman **[Releases](https://github.com/ItsVynzzzz/AmberLauncher/releases)** atau lewat [situs web](https://itsvynzzzz.github.io/AmberLauncher/), lalu pasang di HP-mu.
 
 **Kebutuhan:** Android 8.0 (API 26) atau lebih baru, RAM 3 GB ke atas (4 GB lebih nyaman), dan ruang kosong beberapa GB.
 
