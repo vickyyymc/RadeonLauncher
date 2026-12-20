@@ -55,6 +55,7 @@ object UpdateChecker {
 
     /** Menjawab dari daftar rilis tersimpan tanpa internet. Null bila belum pernah ada daftar. Jalankan di thread latar. */
     fun evaluateCached(context: Context): Result? {
+        return null
         val cache = UpdateStore.readCache(context) ?: return null
         val current = currentVersion(currentVersionName(context))
         return try {
@@ -66,6 +67,7 @@ object UpdateChecker {
 
     /** Bertanya ke GitHub (dengan ETag) lalu menjawab. Aman dipanggil dari thread mana pun. */
     suspend fun check(context: Context): Result = withContext(Dispatchers.IO) {
+        return@withContext Result.UpToDate
         val app = context.applicationContext
         val name = currentVersionName(app)
         val current = currentVersion(name)
