@@ -482,7 +482,7 @@ fun NuxControlPresetsDialog(onDismiss: () -> Unit, onOpenEditor: () -> Unit = {}
                 ) {
                     if (presets.isEmpty()) {
                         Text(
-                            text = "Belum ada preset. Simpan layout saat ini, atau impor berkas dari Amber, Pojav, Zalith, atau Mojo.",
+                            text = "Belum ada preset. Simpan layout saat ini, atau impor berkas dari , Pojav, Zalith, atau Mojo.",
                             color = Amber.TextDim,
                             fontSize = 13.sp,
                             lineHeight = 19.sp
