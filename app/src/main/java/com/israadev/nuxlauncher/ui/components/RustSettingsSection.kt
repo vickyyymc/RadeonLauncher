@@ -323,8 +323,8 @@ fun RustControlRows() {
     val launcher by SettingsManager.settings.collectAsState()
 
     SettingSwitchRow(
-        title = "Kontrol Amber",
-        desc = "Posisi, ukuran, dan tombol layar mengikuti editor kontrol Amber, jadi hanya ada satu set kontrol. Matikan untuk memakai kontrol bawaan mesin. Berlaku di PLAY berikutnya.",
+        title = "Kontrol Radeon",
+        desc = "Posisi, ukuran, dan tombol layar mengikuti editor kontrol RadeonLauncher, jadi hanya ada satu set kontrol. Matikan untuk memakai kontrol bawaan mesin. Berlaku di PLAY berikutnya.",
         checked = launcher.rustAmberControls,
         onCheckedChange = { on ->
             SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustAmberControls = on))
@@ -333,7 +333,7 @@ fun RustControlRows() {
     SettingDivider()
     SettingSwitchRow(
         title = "Menu garis tiga",
-        desc = "Tombol bergaris tiga di layar game yang membuka menu cepat mesin (preset, kontrol, pengaturan). Warnanya mengikuti aksen Amber. Berlaku di PLAY berikutnya.",
+        desc = "Tombol bergaris tiga di layar game yang membuka menu cepat mesin (preset, kontrol, pengaturan). Warnanya mengikuti aksen yang dipilih. Berlaku di PLAY berikutnya.",
         checked = launcher.rustControlHub,
         onCheckedChange = { on ->
             SettingsManager.updateSettings(context, SettingsManager.settings.value.copy(rustControlHub = on))
@@ -496,7 +496,7 @@ fun RustGameRows() {
 fun RustLyricsRows() {
     RustInfoRow(
         title = "Cara mendeteksi lagu",
-        desc = "Saat game Rust berjalan, Amber mendengarkan siaran (broadcast) dari pemutar musik. Tidak memakai Akses notifikasi dan tidak membaca notifikasi apa pun. Yang dipakai hanya judul, artis, album, dan posisi lagu.",
+        desc = "Saat game Rust berjalan, RadeonLauncher mendengarkan siaran (broadcast) dari pemutar musik. Tidak memakai Akses notifikasi dan tidak membaca notifikasi apa pun. Yang dipakai hanya judul, artis, album, dan posisi lagu.",
         value = "Tanpa izin"
     )
     SettingDivider()
