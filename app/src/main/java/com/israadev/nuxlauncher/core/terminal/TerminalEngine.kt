@@ -181,7 +181,7 @@ class TerminalEngine(
     fun welcome(): List<TermStep> {
         val o = Out()
         o.spans(
-            TermSpan("AmberLauncher Terminal", TermColor.Accent, true),
+            TermSpan("RadeonLauncher Terminal", TermColor.Accent, true),
             TermSpan("  v" + host.system().launcherVersion, TermColor.Dim)
         )
         o.say("A tiny simulated shell. Offline and harmless: nothing touches your phone's files.", TermColor.Dim)
@@ -291,21 +291,21 @@ class TerminalEngine(
         val dev = mkdirs(listOf("dev"))
         val log = mkdirs(listOf("var", "log"))
 
-        put(home, "README.md", now, text = "# Welcome to the AmberLauncher terminal\n\n" +
+        put(home, "README.md", now, text = "# Welcome to the RadeonLauncher terminal\n\n" +
             "This is a small simulated shell that lives inside the launcher.\n" +
             "Nothing here touches your phone's real files, and nothing leaves the app.\n\n" +
             "Try: help, ls, neofetch, instances, launch, top\n")
         put(home, ".bashrc", now, text = "# ~/.bashrc\nexport PS1='\\u@\\h:\\w\\$ '\nalias please=sudo\n")
         put(home, ".secret", now, text = "You found a secret file.\nThere are more secrets in here: cowsay, sl, matrix, hack, creeper.\n" +
             "Minecraft commands work too: /give @s diamond 64\nThe best one is hidden somewhere in ~/Downloads.\n")
-        put(docs, "todo.txt", now, text = "[x] install AmberLauncher\n[x] break the terminal on purpose\n" +
+        put(docs, "todo.txt", now, text = "[x] install RadeonLauncher\n[x] break the terminal on purpose\n" +
             "[ ] find the secret commands\n[ ] actually play some Minecraft\n")
         put(docs, "notes.txt", now, text = "Allocate more RAM, but not too much.\nYour phone also needs RAM to exist.\n")
         put(dl, "free-diamonds.sh", now, exec = true,
             text = "#!/bin/sh\n# Totally legit. Gives you free diamonds and OP. 100% safe.\ndownload hack.exe\nrun hack.exe\n",
             onRun = { o -> rickroll(o) })
         put(etc, "hostname", now, text = "$HOST_NAME\n")
-        put(etc, "os-release", now, text = "NAME=\"AmberLauncher Simulated Linux\"\nID=amber\nPRETTY_NAME=\"AmberLauncher Terminal\"\n")
+        put(etc, "os-release", now, text = "NAME=\"RadeonLauncher Simulated Linux\"\nID=amber\nPRETTY_NAME=\"RadeonLauncher Terminal\"\n")
         put(etc, "motd", now, text = "Welcome. Be kind to your creepers.\n")
         put(proc, "version", now, dyn = { "Linux version " + (System.getProperty("os.version") ?: "unknown") + " (amber@launcher) #1 SMP PREEMPT\n" })
         put(proc, "uptime", now, dyn = {
@@ -1073,12 +1073,12 @@ class TerminalEngine(
         val s = host.system()
         return when (sub) {
             null -> {
-                c.out.spans(TermSpan("AmberLauncher", TermColor.Accent, true), TermSpan("  v" + s.launcherVersion, TermColor.Dim))
+                c.out.spans(TermSpan("RadeonLauncher", TermColor.Accent, true), TermSpan("  v" + s.launcherVersion, TermColor.Dim))
                 c.out.say("Subcommands: version, instances, launch <name>, open <window>, neofetch", TermColor.Dim)
                 0
             }
             "version" -> {
-                c.out.say("AmberLauncher " + s.launcherVersion)
+                c.out.say("RadeonLauncher " + s.launcherVersion)
                 0
             }
             "instances" -> cInstances(Ctx(c.args.drop(1), c.stdin, c.out))
@@ -1641,7 +1641,7 @@ class TerminalEngine(
         info += "Kernel" to (System.getProperty("os.version") ?: "unknown")
         info += "Uptime" to formatUptime(s.uptimeMs)
         info += "Shell" to "amsh 1.0"
-        info += "Launcher" to "AmberLauncher ${s.launcherVersion}"
+        info += "Launcher" to "RadeonLauncher ${s.launcherVersion}"
         info += "CPU" to "${s.cores} cores"
         info += "Memory" to "${used}MiB / ${s.totalRamMb}MiB"
         if (s.storageTotalMb > 0) info += "Disk" to human((s.storageTotalMb - s.storageFreeMb) * 1024) + " / " + human(s.storageTotalMb * 1024)
@@ -1794,7 +1794,7 @@ class TerminalEngine(
     private fun cHelp(c: Ctx): Int {
         val q = c.args.firstOrNull()
         if (q != null) return cMan(c)
-        c.out.spans(TermSpan("AmberLauncher terminal", TermColor.Accent, true), TermSpan("  - commands", TermColor.Dim))
+        c.out.spans(TermSpan("RadeonLauncher terminal", TermColor.Accent, true), TermSpan("  - commands", TermColor.Dim))
         for ((group, list) in cmds.values.filter { !it.hidden }.groupBy { it.group }) {
             c.out.spans(TermSpan(group, TermColor.Yellow, true))
             c.out.say("  " + list.joinToString("  ") { it.name })

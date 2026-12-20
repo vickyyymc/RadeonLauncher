@@ -3,7 +3,7 @@ package com.israadev.nuxlauncher.ui.theme
 import androidx.compose.ui.graphics.Color
 
 /**
- * Warna identitas AmberLauncher: hitam hangat, kaca bertepi putih tipis, kuning amber sebagai aksen.
+ * Warna identitas RadeonLauncher: hitam hangat, kaca bertepi putih tipis, kuning amber sebagai aksen.
  * Dipakai oleh layar dan dialog baru. Kode lama masih memakai NuxColors (alias) sampai dipindahkan
  * bertahap.
  */

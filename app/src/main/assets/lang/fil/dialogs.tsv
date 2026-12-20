@@ -17,7 +17,7 @@ LOG CRASH	CRASH LOG
 Disalin ke papan klip!	Nakopya sa clipboard!
 Gagal membaca file log: {0}	Hindi nabasa ang log file: {0}
 Tidak ada rincian log yang tersedia.	Walang available na detalye ng log.
-Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang AmberLauncher.	Nagkaroon ng internal na error ang launcher sa isang UI component o background process. Pakiulat ang stack trace log na ito sa developer ng AmberLauncher.
+Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang RadeonLauncher.	Nagkaroon ng internal na error ang launcher sa isang UI component o background process. Pakiulat ang stack trace log na ito sa developer ng RadeonLauncher.
 Peluncur mengalami kesalahan tak terduga (Uncaught Exception).	Nagkaroon ng hindi inaasahang error ang launcher (Uncaught Exception).
 JVM dihentikan karena sinyal fatal {0} ({1}).	Itinigil ang JVM dahil sa fatal signal na {0} ({1}).
 JVM keluar dengan kode {0} ({1}).	Lumabas ang JVM na may code na {0} ({1}).
@@ -26,7 +26,7 @@ GAME MENGALAMI CRASH	NA-CRASH ANG GAME
 Rotasi Layar	Pag-ikot ng Screen
 Tautan berhasil diunggah & disalin!	Na-upload at nakopya ang link!
 Log berhasil disalin ke clipboard!	Matagumpay na nakopya ang log sa clipboard!
-Aplikasi AmberLauncher	AmberLauncher app
+Aplikasi RadeonLauncher	RadeonLauncher app
 Lokasi Log: {0}	Lokasyon ng Log: {0}
 STATUS PENGHENTIAN PROSES	STATUS NG PAGHINTO NG PROCESS
 CATATAN ANALISIS LOG	MGA TALA SA PAGSUSURI NG LOG
@@ -54,7 +54,7 @@ Kode Keluar {0}	Exit Code {0}
 Untuk detail penyebabnya, silahkan periksa file log. Jika Anda tidak bisa menyelesaikan masalah sendiri, silakan kirim file log kepada seseorang atau tim yang dapat menganalisisnya. Jangan hanya mengambil screenshot dari layar saat ini, karena screenshot tidak bisa memberikan informasi teknis yang cukup untuk menyelesaikan masalah.	Para sa detalye ng sanhi, pakitingnan ang log file. Kung hindi mo malutas ang problema nang mag-isa, ipadala ang log file sa taong o grupong kayang magsuri nito. Huwag lang mag-screenshot ng kasalukuyang screen, dahil hindi sapat ang screenshot para magbigay ng teknikal na impormasyong kailangan sa paglutas ng problema.
 JVM digugurkan karena sinyal fatal {0} ({1}).	Ipinahinto ang JVM dahil sa fatal signal na {0} ({1}).
 File log tidak ditemukan.	Hindi nahanap ang log file.
-Log Crash AmberLauncher - {0}	AmberLauncher Crash Log - {0}
+Log Crash RadeonLauncher - {0}	RadeonLauncher Crash Log - {0}
 Bagikan Log Crash: {0}	Ibahagi ang Crash Log: {0}
 Tidak ada aplikasi untuk membagikan file ini.	Walang app na mapagbabahaginan ng file na ito.
 Gagal membagikan file: {0}	Hindi naibahagi ang file: {0}

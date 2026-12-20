@@ -66,7 +66,7 @@ fun AmberErrorDialog(
 private fun copyToClipboard(context: Context, text: String) {
     try {
         val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("AmberLauncher", text))
+        cm.setPrimaryClip(ClipData.newPlainText("RadeonLauncher", text))
     } catch (_: Exception) {
     }
 }

@@ -852,7 +852,7 @@ internal object NativeModImport {
             connection.instanceFollowRedirects = false
             connection.connectTimeout = 20_000
             connection.readTimeout = 30_000
-            connection.setRequestProperty("User-Agent", "AmberLauncher")
+            connection.setRequestProperty("User-Agent", "RadeonLauncher")
             connection.setRequestProperty("Accept", accept)
             val code = connection.responseCode
             if (code in intArrayOf(301, 302, 303, 307, 308)) {

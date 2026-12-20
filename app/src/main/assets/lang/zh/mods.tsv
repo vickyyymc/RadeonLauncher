@@ -111,7 +111,7 @@ Mengekstrak konfigurasi modpack...	正在解压整合包配置…
 Mengekstrak file arsip modpack...	正在解压整合包压缩文件…
 Selesai! {0} mod berhasil dipasang.	完成！已成功安装 {0} 个模组。
 Selesai dengan catatan: {0} mod terpasang, {1} file gagal atau dilewati. Coba pasang ulang bila ada mod yang kurang.	已完成，但有提示：已安装 {0} 个模组，{1} 个文件失败或被跳过。如有缺少的模组，请尝试重新安装。
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric.	此整合包需要 {0}，而 AmberLauncher 目前仅支持 Fabric。
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric.	此整合包需要 {0}，而 RadeonLauncher 目前仅支持 Fabric。
 Modpack ini membutuhkan Fabric. Buat instance Fabric dulu, lalu pasang modpack di instance itu.	此整合包需要 Fabric。请先创建 Fabric 实例，再在该实例中安装整合包。
 Modpack ini untuk Minecraft {0}, sedangkan instance ini memakai {1}. Pilih atau buat instance dengan versi yang sama.	此整合包适用于 Minecraft {0}，而此实例使用的是 {1}。请选择或创建版本相同的实例。
 Alamat unduhan ditolak karena tidak memakai HTTPS	下载地址被拒绝，因为它没有使用 HTTPS
@@ -120,7 +120,7 @@ Body stream kosong	响应流为空
 Gagal menyimpan file unduhan	保存下载的文件失败
 Berkas {0} rusak atau berubah di jalan (sidik jari tidak cocok), jadi tidak dipasang.	文件 {0} 已损坏或在传输中被篡改（指纹不匹配），因此未安装。
 Isi modpack terlalu besar, pemasangan dibatalkan.	整合包内容过大，已取消安装。
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	此整合包需要 {0}，而 AmberLauncher 目前仅支持 Fabric、Forge 和 NeoForge。
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	此整合包需要 {0}，而 RadeonLauncher 目前仅支持 Fabric、Forge 和 NeoForge。
 Modpack ini membutuhkan Forge. Buat instance Forge dulu, lalu pasang modpack di instance itu.	此整合包需要 Forge。请先创建 Forge 实例，再在该实例中安装整合包。
 Modpack ini membutuhkan NeoForge. Buat instance NeoForge dulu, lalu pasang modpack di instance itu.	此整合包需要 NeoForge。请先创建 NeoForge 实例，再在该实例中安装整合包。
 Kategori	分类

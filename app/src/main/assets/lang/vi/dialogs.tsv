@@ -19,7 +19,7 @@ LOG CRASH	NH\u1eacT K\u00dd CRASH
 Disalin ke papan klip!	\u0110\u00e3 sao ch\u00e9p v\u00e0o b\u1ed9 nh\u1edb t\u1ea1m!
 Gagal membaca file log: {0}	Kh\u00f4ng th\u1ec3 \u0111\u1ecdc t\u1ec7p nh\u1eadt k\u00fd: {0}
 Tidak ada rincian log yang tersedia.	Kh\u00f4ng c\u00f3 chi ti\u1ebft nh\u1eadt k\u00fd.
-Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang AmberLauncher.	Launcher g\u1eb7p l\u1ed7i n\u1ed9i b\u1ed9 \u1edf m\u1ed9t th\u00e0nh ph\u1ea7n giao di\u1ec7n ho\u1eb7c ti\u1ebfn tr\u00ecnh n\u1ec1n. H\u00e3y b\u00e1o nh\u1eadt k\u00fd stack trace n\u00e0y cho nh\u00e0 ph\u00e1t tri\u1ec3n AmberLauncher.
+Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang RadeonLauncher.	Launcher g\u1eb7p l\u1ed7i n\u1ed9i b\u1ed9 \u1edf m\u1ed9t th\u00e0nh ph\u1ea7n giao di\u1ec7n ho\u1eb7c ti\u1ebfn tr\u00ecnh n\u1ec1n. H\u00e3y b\u00e1o nh\u1eadt k\u00fd stack trace n\u00e0y cho nh\u00e0 ph\u00e1t tri\u1ec3n RadeonLauncher.
 Peluncur mengalami kesalahan tak terduga (Uncaught Exception).	Launcher g\u1eb7p l\u1ed7i kh\u00f4ng mong mu\u1ed1n (Uncaught Exception).
 JVM dihentikan karena sinyal fatal {0} ({1}).	JVM b\u1ecb d\u1eebng do t\u00edn hi\u1ec7u nghi\u00eam tr\u1ecdng {0} ({1}).
 JVM keluar dengan kode {0} ({1}).	JVM \u0111\u00e3 tho\u00e1t v\u1edbi m\u00e3 {0} ({1}).
@@ -28,7 +28,7 @@ GAME MENGALAMI CRASH	GAME B\u1eca CRASH
 Rotasi Layar	Xoay m\u00e0n h\u00ecnh
 Tautan berhasil diunggah & disalin!	\u0110\u00e3 t\u1ea3i li\u00ean k\u1ebft l\u00ean v\u00e0 sao ch\u00e9p!
 Log berhasil disalin ke clipboard!	\u0110\u00e3 sao ch\u00e9p nh\u1eadt k\u00fd v\u00e0o b\u1ed9 nh\u1edb t\u1ea1m!
-Aplikasi AmberLauncher	\u1ee8ng d\u1ee5ng AmberLauncher
+Aplikasi RadeonLauncher	\u1ee8ng d\u1ee5ng RadeonLauncher
 Lokasi Log: {0}	V\u1ecb tr\u00ed nh\u1eadt k\u00fd: {0}
 STATUS PENGHENTIAN PROSES	TR\u1ea0NG TH\u00c1I K\u1ebeT TH\u00daC TI\u1ebeN TR\u00ccNH
 CATATAN ANALISIS LOG	GHI CH\u00da PH\u00c2N T\u00cdCH NH\u1eacT K\u00dd
@@ -59,7 +59,7 @@ Kode Keluar {0}	M\u00e3 tho\u00e1t {0}
 Untuk detail penyebabnya, silahkan periksa file log. Jika Anda tidak bisa menyelesaikan masalah sendiri, silakan kirim file log kepada seseorang atau tim yang dapat menganalisisnya. Jangan hanya mengambil screenshot dari layar saat ini, karena screenshot tidak bisa memberikan informasi teknis yang cukup untuk menyelesaikan masalah.	\u0110\u1ec3 bi\u1ebft chi ti\u1ebft nguy\u00ean nh\u00e2n, h\u00e3y ki\u1ec3m tra t\u1ec7p nh\u1eadt k\u00fd. N\u1ebfu b\u1ea1n kh\u00f4ng t\u1ef1 gi\u1ea3i quy\u1ebft \u0111\u01b0\u1ee3c, h\u00e3y g\u1eedi t\u1ec7p nh\u1eadt k\u00fd cho ng\u01b0\u1eddi ho\u1eb7c nh\u00f3m c\u00f3 th\u1ec3 ph\u00e2n t\u00edch. \u0110\u1eebng ch\u1ec9 ch\u1ee5p \u1ea3nh m\u00e0n h\u00ecnh hi\u1ec7n t\u1ea1i, v\u00ec \u1ea3nh ch\u1ee5p m\u00e0n h\u00ecnh kh\u00f4ng cung c\u1ea5p \u0111\u1ee7 th\u00f4ng tin k\u1ef9 thu\u1eadt \u0111\u1ec3 gi\u1ea3i quy\u1ebft v\u1ea5n \u0111\u1ec1.
 JVM digugurkan karena sinyal fatal {0} ({1}).	JVM b\u1ecb h\u1ee7y do t\u00edn hi\u1ec7u nghi\u00eam tr\u1ecdng {0} ({1}).
 File log tidak ditemukan.	Kh\u00f4ng t\u00ecm th\u1ea5y t\u1ec7p nh\u1eadt k\u00fd.
-Log Crash AmberLauncher - {0}	Nh\u1eadt k\u00fd crash AmberLauncher - {0}
+Log Crash RadeonLauncher - {0}	Nh\u1eadt k\u00fd crash RadeonLauncher - {0}
 Bagikan Log Crash: {0}	Chia s\u1ebb nh\u1eadt k\u00fd crash: {0}
 Tidak ada aplikasi untuk membagikan file ini.	Kh\u00f4ng c\u00f3 \u1ee9ng d\u1ee5ng n\u00e0o \u0111\u1ec3 chia s\u1ebb t\u1ec7p n\u00e0y.
 Gagal membagikan file: {0}	Kh\u00f4ng th\u1ec3 chia s\u1ebb t\u1ec7p: {0}

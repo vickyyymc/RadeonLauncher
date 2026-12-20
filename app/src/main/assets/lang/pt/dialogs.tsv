@@ -19,7 +19,7 @@ LOG CRASH	LOG DE CRASH
 Disalin ke papan klip!	Copiado para a \u00e1rea de transfer\u00eancia!
 Gagal membaca file log: {0}	Falha ao ler o arquivo de log: {0}
 Tidak ada rincian log yang tersedia.	Nenhum detalhe de log dispon\u00edvel.
-Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang AmberLauncher.	O launcher encontrou um erro interno em um componente da interface ou em um processo em segundo plano. Relate este log de stacktrace ao desenvolvedor do AmberLauncher.
+Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang RadeonLauncher.	O launcher encontrou um erro interno em um componente da interface ou em um processo em segundo plano. Relate este log de stacktrace ao desenvolvedor do RadeonLauncher.
 Peluncur mengalami kesalahan tak terduga (Uncaught Exception).	O launcher encontrou um erro inesperado (Uncaught Exception).
 JVM dihentikan karena sinyal fatal {0} ({1}).	A JVM foi encerrada por um sinal fatal {0} ({1}).
 JVM keluar dengan kode {0} ({1}).	A JVM saiu com o c\u00f3digo {0} ({1}).
@@ -28,7 +28,7 @@ GAME MENGALAMI CRASH	O JOGO TRAVOU
 Rotasi Layar	Rota\u00e7\u00e3o de tela
 Tautan berhasil diunggah & disalin!	Link enviado e copiado com sucesso!
 Log berhasil disalin ke clipboard!	Log copiado para a \u00e1rea de transfer\u00eancia com sucesso!
-Aplikasi AmberLauncher	Aplicativo AmberLauncher
+Aplikasi RadeonLauncher	Aplicativo RadeonLauncher
 Lokasi Log: {0}	Local do log: {0}
 STATUS PENGHENTIAN PROSES	STATUS DO ENCERRAMENTO DO PROCESSO
 CATATAN ANALISIS LOG	NOTAS DA AN\u00c1LISE DO LOG
@@ -59,7 +59,7 @@ Kode Keluar {0}	C\u00f3digo de sa\u00edda {0}
 Untuk detail penyebabnya, silahkan periksa file log. Jika Anda tidak bisa menyelesaikan masalah sendiri, silakan kirim file log kepada seseorang atau tim yang dapat menganalisisnya. Jangan hanya mengambil screenshot dari layar saat ini, karena screenshot tidak bisa memberikan informasi teknis yang cukup untuk menyelesaikan masalah.	Para detalhes sobre a causa, verifique o arquivo de log. Se voc\u00ea n\u00e3o conseguir resolver o problema sozinho, envie o arquivo de log para algu\u00e9m ou uma equipe que possa analis\u00e1-lo. N\u00e3o tire apenas uma captura da tela atual, pois ela n\u00e3o fornece informa\u00e7\u00f5es t\u00e9cnicas suficientes para resolver o problema.
 JVM digugurkan karena sinyal fatal {0} ({1}).	A JVM foi abortada por um sinal fatal {0} ({1}).
 File log tidak ditemukan.	Arquivo de log n\u00e3o encontrado.
-Log Crash AmberLauncher - {0}	Log de crash do AmberLauncher - {0}
+Log Crash RadeonLauncher - {0}	Log de crash do RadeonLauncher - {0}
 Bagikan Log Crash: {0}	Compartilhar log de crash: {0}
 Tidak ada aplikasi untuk membagikan file ini.	N\u00e3o h\u00e1 aplicativo para compartilhar este arquivo.
 Gagal membagikan file: {0}	Falha ao compartilhar o arquivo: {0}

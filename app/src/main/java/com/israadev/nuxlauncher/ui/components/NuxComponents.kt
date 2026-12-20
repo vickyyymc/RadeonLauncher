@@ -79,7 +79,7 @@ fun NuxCard(
 }
 
 /**
- * Tombol AmberLauncher, gayanya dipilih otomatis dari warna isiannya:
+ * Tombol RadeonLauncher, gayanya dipilih otomatis dari warna isiannya:
  * - isian terang solid (kuning/putih): tombol utama, datar tanpa tepi dan tanpa bayangan, teks
  *   otomatis Ink supaya selalu terbaca;
  * - selain itu (kaca/transparan/gelap): tombol kaca, tepi putih tipis.

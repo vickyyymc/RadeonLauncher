@@ -45,7 +45,7 @@ data class LauncherSettings(
     // Pengali kepekatan semua tombol layar (persen) di atas kepekatan tiap tombol di editor. 100 = sesuai editor.
     // Tombol sistem (pil menu, FPS) tidak ikut, supaya menunya selalu terlihat. Diatur dari menu dalam game.
     val controlOpacityPercent: Int = 100, // 30 - 100
-    // Discord Rich Presence ("Bermain AmberLauncher" di profil Discord). Bawaan MATI: pemain memilih sendiri.
+    // Discord Rich Presence ("Bermain RadeonLauncher" di profil Discord). Bawaan MATI: pemain memilih sendiri.
     // Hanya berarti pada build yang membawa SDK Discord (BuildConfig.HAS_DISCORD_SDK).
     val discordRpcEnabled: Boolean = false,
     // Presence juga saat launcher terbuka dan belum bermain ("Getting ready to play"). Bawaan MATI, terpisah dari yang di atas.

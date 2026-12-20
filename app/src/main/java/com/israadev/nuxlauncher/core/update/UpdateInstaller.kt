@@ -28,7 +28,7 @@ object UpdateInstaller {
     const val ACTION_RESULT = "com.israadev.nuxlauncher.UPDATE_INSTALL_RESULT"
 
     private const val UPDATES_DIR = "updates"
-    private const val SESSION_FILE_NAME = "AmberLauncher.apk"
+    private const val SESSION_FILE_NAME = "RadeonLauncher.apk"
 
     // ---- Berkas ---------------------------------------------------------------------------
 
@@ -94,7 +94,7 @@ object UpdateInstaller {
     // ---- Pemeriksaan APK ------------------------------------------------------------------
 
     /**
-     * Memastikan berkas ini benar-benar pembaruan AmberLauncher yang bisa dipasang: nama paket sama,
+     * Memastikan berkas ini benar-benar pembaruan RadeonLauncher yang bisa dipasang: nama paket sama,
      * versi lebih baru, dan ditandatangani kunci yang sama dengan aplikasi terpasang (kalau tidak,
      * Android menolaknya dengan pesan yang sulit dipahami). Bila tanda tangan tidak bisa dibaca,
      * pemeriksaan itu dilewati dan keputusan diserahkan ke Android. Null = aman dipasang.
@@ -117,7 +117,7 @@ object UpdateInstaller {
         )
 
         if (archive.packageName != context.packageName) {
-            return UpdateFailure(FailureKind.WRONG_APP, "Berkas ini bukan APK AmberLauncher.")
+            return UpdateFailure(FailureKind.WRONG_APP, "Berkas ini bukan APK RadeonLauncher.")
         }
 
         val installed: PackageInfo = try {

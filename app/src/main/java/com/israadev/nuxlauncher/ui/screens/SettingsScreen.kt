@@ -1396,7 +1396,7 @@ fun SettingsScreen(
                                 SettingsGroup("Discord") {
                                     SettingSwitchRow(
                                         title = "Discord Rich Presence saat bermain",
-                                        desc = "Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
+                                        desc = "Menampilkan RadeonLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.",
                                         checked = discordRpc,
                                         onCheckedChange = {
                                             discordRpc = it
@@ -1416,7 +1416,7 @@ fun SettingsScreen(
                                     SettingDivider()
                                     SettingSwitchRow(
                                         title = "Tampilkan ikon server",
-                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo AmberLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
+                                        desc = "Saat alamat server tampil, gambar besar di profil Discord memakai ikon server itu, dan logo RadeonLauncher menjadi gambar kecil. Ikonnya diambil Discord dari layanan pihak ketiga mcsrvstat.us memakai alamat servernya; server tanpa ikon bisa menampilkan gambar bawaan layanan itu. Tidak berlaku untuk server jaringan lokal. Berlaku mulai game berikutnya.",
                                         checked = discordRpcServerIcon,
                                         onCheckedChange = {
                                             discordRpcServerIcon = it
@@ -1436,7 +1436,7 @@ fun SettingsScreen(
                                     SettingDivider()
                                     SettingSwitchRow(
                                         title = "Perlihatkan aktivitas di launcher",
-                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
+                                        desc = "Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.",
                                         checked = discordRpcLauncher,
                                         onCheckedChange = {
                                             discordRpcLauncher = it
@@ -1498,7 +1498,7 @@ fun SettingsScreen(
                                 SettingChoiceRow(
                                     title = "Gaya tampilan",
                                     desc = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                                        "Default memakai tema AmberLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
+                                        "Default memakai tema RadeonLauncher sendiri. Liquid Glass memburamkan latar di belakang panel dan tombol."
                                     } else {
                                         "Liquid Glass butuh Android 12 ke atas, di HP ini otomatis memakai Default."
                                     },

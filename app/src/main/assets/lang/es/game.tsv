@@ -46,7 +46,7 @@ Memuat Minecraft {0}	Cargando Minecraft {0}
 Tutup loading	Cerrar la carga
 Menyiapkan mesin Java dan grafis...	Preparando el motor de Java y de gr\u00e1ficos...
 Izin penyimpanan	Permiso de almacenamiento
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	Android abrir\u00e1 una p\u00e1gina de ajustes. Activa el permiso de acceso a todos los archivos para AmberLauncher y vuelve aqu\u00ed.
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	Android abrir\u00e1 una p\u00e1gina de ajustes. Activa el permiso de acceso a todos los archivos para RadeonLauncher y vuelve aqu\u00ed.
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	Si eliges M\u00e1s tarde, el juego sigue funcionando. Sus datos se guardan en la carpeta privada de la aplicaci\u00f3n, que no es f\u00e1cil de abrir desde un administrador de archivos.
 Hapus instance?	\u00bfEliminar instancia?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	Todos los mundos, mods, partidas guardadas y configuraciones de esta instancia se eliminar\u00e1n de forma permanente y no se podr\u00e1n recuperar.
@@ -75,7 +75,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	El almacenamiento est\
 Perekam mengalami kesalahan. Rekaman dihentikan.	La grabadora tuvo un error. Se detuvo la grabaci\u00f3n.
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	El sistema detuvo la captura de pantalla. La grabaci\u00f3n se guard\u00f3.
 Rekaman terlalu singkat, tidak disimpan.	La grabaci\u00f3n fue demasiado corta y no se guard\u00f3.
-Rekaman disimpan di Movies/AmberLauncher	Grabaci\u00f3n guardada en Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	Grabaci\u00f3n guardada en Movies/RadeonLauncher
 Rekaman disimpan: {0}	Grabaci\u00f3n guardada: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	El tel\u00e9fono est\u00e1 demasiado caliente. La grabaci\u00f3n se guard\u00f3 y se detuvo para que el juego siga fluido.
 Gagal memulai rekaman: {~0}	No se pudo iniciar la grabaci\u00f3n: {0}

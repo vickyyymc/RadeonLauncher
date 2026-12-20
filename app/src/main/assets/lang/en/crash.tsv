@@ -1,5 +1,5 @@
 # Panel crash: penjelasan sumber crash dan bantuan AI
-AmberLauncher berhenti	AmberLauncher stopped
+RadeonLauncher berhenti	RadeonLauncher stopped
 Minecraft berhenti mendadak	Minecraft stopped suddenly
 Aplikasi tertutup karena kesalahan tak terduga	The app closed because of an unexpected error
 Kembali ke launcher	Back to launcher
@@ -7,7 +7,7 @@ Penjelasan	Explanation
 Crash tidak selalu berarti launcher-nya rusak. Mod, RAM HP, dan driver grafis jauh lebih sering menjadi penyebabnya, jadi cari tahu dulu sebelum melapor ke pengembang.	A crash does not always mean the launcher is broken. Mods, the phone's RAM, and the graphics driver are far more often the cause, so find out first before reporting to the developer.
 Launcher berhenti mendadak karena kesalahan tak terduga. Kirim log-nya ke pengembang supaya bisa diperbaiki.	The launcher stopped suddenly because of an unexpected error. Send the log to the developer so it can be fixed.
 Dugaan penyebab	Likely cause
-Kesalahan di dalam AmberLauncher	An error inside AmberLauncher
+Kesalahan di dalam RadeonLauncher	An error inside RadeonLauncher
 Memori (RAM) HP habis	Phone memory (RAM) ran out
 Renderer atau driver grafis	Renderer or graphics driver
 Mod, versi Java, atau file game	A mod, Java version, or game file
@@ -36,8 +36,8 @@ Buka tautan	Open link
 Log untuk AI disalin. Tempel di kolom chat AI.	Log copied for AI. Paste it into the AI chat box.
 Log disalin. Tempel di laporan.	Log copied. Paste it into the report.
 Tidak bisa membuka tautan.	Could not open the link.
-Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat AmberLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	Hi, my Minecraft Java Edition crashes on my Android phone when launched through AmberLauncher. Please explain the cause in simple language (I am a beginner), then give fixes one step at a time. If a mod is the cause, tell me which mod to remove or replace.
-Halo, aplikasi AmberLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	Hi, the AmberLauncher app (a Minecraft Java Edition launcher for Android) stopped on its own. Please explain the cause in simple language (I am a beginner) and suggest what I can try. If you think this is a bug in the launcher, please say so.
+Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat RadeonLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	Hi, my Minecraft Java Edition crashes on my Android phone when launched through RadeonLauncher. Please explain the cause in simple language (I am a beginner), then give fixes one step at a time. If a mod is the cause, tell me which mod to remove or replace.
+Halo, aplikasi RadeonLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	Hi, the RadeonLauncher app (a Minecraft Java Edition launcher for Android) stopped on its own. Please explain the cause in simple language (I am a beginner) and suggest what I can try. If you think this is a bug in the launcher, please say so.
 Perangkat: {0}	Device: {0}
 Versi Minecraft: {0}	Minecraft version: {0}
 Grafis: {0}	Graphics: {0}

@@ -449,7 +449,7 @@ object ForgeInstaller {
         ).distinct()
         for (url in candidates) {
             try {
-                val request = Request.Builder().url(url).header("User-Agent", "AmberLauncher/1.0 (Android)").build()
+                val request = Request.Builder().url(url).header("User-Agent", "RadeonLauncher/1.0 (Android)").build()
                 FabricService.client.newCall(request).execute().use { response ->
                     if (!response.isSuccessful) return@use
                     val text = response.body?.string()?.trim()?.take(40)?.lowercase() ?: return@use

@@ -26,7 +26,7 @@ object InstanceManager {
     val selectedInstance: StateFlow<Instance?> = _selectedInstance.asStateFlow()
 
     /**
-     * Folder data launcher. Aturan pemilihannya (folder baru milik AmberLauncher di Android/data, atau
+     * Folder data launcher. Aturan pemilihannya (folder baru milik RadeonLauncher di Android/data, atau
      * folder nuxlauncher lama bagi pengguna lama yang belum memindahkan datanya) ada di [DataLocation].
      */
     fun getNuxDir(context: Context): File = DataLocation.root(context)

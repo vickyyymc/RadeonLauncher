@@ -3,7 +3,7 @@ Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan
 Komponen arsitektur bridge JNI native (ZLBridge), integrasi SDL3 surface, direct gamepad input, penanganan resolusi DNS, dan optimasi eksekusi OpenJDK mobile.	สถาปัตยกรรมบริดจ์ JNI เนทีฟ (ZLBridge), การเชื่อมต่อ SDL3 surface, การรับอินพุตจากเกมแพดโดยตรง, การจัดการ DNS และการปรับแต่งการรัน OpenJDK บนมือถือ
 Proyek pionir peluncuran Minecraft Java Edition di Android. Menyediakan porting LWJGL 3, GLFW Stubs, AWT stubs, dan integrasi grafis renderer mobile.	โปรเจกต์ผู้บุกเบิกการเปิด Minecraft Java Edition บน Android มี LWJGL 3 เวอร์ชันพอร์ต, GLFW stubs, AWT stubs และการเชื่อมต่อ renderer กราฟิกสำหรับมือถือ
 NUX Launcher (sumber asal fork)	NUX Launcher (ต้นทางของฟอร์ก)
-Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	โปรเจกต์ต้นทางที่ AmberLauncher ฟอร์กมา ซอร์สโค้ดเปิดภายใต้ GNU GPL-3.0
+Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	โปรเจกต์ต้นทางที่ RadeonLauncher ฟอร์กมา ซอร์สโค้ดเปิดภายใต้ GNU GPL-3.0
 Arsitektur runtime JVM, ZLBridge JNI, integrasi SDL3, direct gamepad, dan optimasi Android	สถาปัตยกรรมรันไทม์ JVM, ZLBridge JNI, การเชื่อมต่อ SDL3, เกมแพดโดยตรง และการปรับแต่งสำหรับ Android
 Mesin peluncuran Java Minecraft Android, LWJGL 3 Android Natives, GLFW Stub	เอนจินเปิดเกม Minecraft Java บน Android, LWJGL 3 เนทีฟสำหรับ Android, GLFW stub
 Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+	ตัวแปลง OpenGL 4.0 สมัยใหม่เป็น OpenGL ES 3.2 สำหรับ Minecraft 1.17+
@@ -19,15 +19,15 @@ Viewer interaktif 3D skin & jubah Minecraft berbasis WebGL	ตัวดูสก
 Klien HTTP jaringan performa tinggi	ไคลเอนต์เครือข่าย HTTP ประสิทธิภาพสูง
 Ringkasan	สรุป
 Pustaka ({0})	ไลบรารี ({0})
-Tentang AmberLauncher	เกี่ยวกับ AmberLauncher
+Tentang RadeonLauncher	เกี่ยวกับ RadeonLauncher
 Peluncur Minecraft Java untuk Android, ringan dan sederhana.	ตัวเปิด Minecraft Java สำหรับ Android เบาและเรียบง่าย
-AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	AmberLauncher เป็นตัวเปิดเกมอิสระที่ดัดแปลงจาก NUX Launcher ซึ่งมาจาก Zalith Launcher 2 และ PojavLauncher อีกทอดหนึ่ง แอปนี้ไม่ใช่แอปทางการของ Zalith Launcher Team, NUX Launcher หรือ Mojang Studios
+RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	RadeonLauncher เป็นตัวเปิดเกมอิสระที่ดัดแปลงจาก NUX Launcher ซึ่งมาจาก Zalith Launcher 2 และ PojavLauncher อีกทอดหนึ่ง แอปนี้ไม่ใช่แอปทางการของ Zalith Launcher Team, NUX Launcher หรือ Mojang Studios
 Proyek dan hak cipta	โปรเจกต์และลิขสิทธิ์
 Penafian Minecraft	ข้อสงวนสิทธิ์ของ Minecraft
 Bukan produk resmi Minecraft. Tidak disetujui oleh atau terkait dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang milik Mojang AB / Microsoft Corporation. Seluruh aset game diunduh langsung dari server distribusi resmi Mojang.	ไม่ใช่ผลิตภัณฑ์ทางการของ Minecraft ไม่ได้รับการรับรองจากหรือเกี่ยวข้องกับ Mojang Studios หรือ Microsoft Minecraft เป็นเครื่องหมายการค้าของ Mojang AB / Microsoft Corporation ทรัพยากรของเกมทั้งหมดดาวน์โหลดตรงจากเซิร์ฟเวอร์เผยแพร่ทางการของ Mojang
 Pustaka open source	ไลบรารีโอเพนซอร์ส
 Ketuk untuk membuka halaman proyeknya.	แตะเพื่อเปิดหน้าโปรเจกต์
-Lisensi yang menaungi AmberLauncher.	สัญญาอนุญาตที่ครอบคลุม AmberLauncher
+Lisensi yang menaungi RadeonLauncher.	สัญญาอนุญาตที่ครอบคลุม RadeonLauncher
 Proyek ini dilisensikan di bawah ketentuan GNU General Public License versi 3.0.	โปรเจกต์นี้ได้รับอนุญาตภายใต้เงื่อนไขของ GNU General Public License เวอร์ชัน 3.0
 Empat kebebasan perangkat lunak bebas	เสรีภาพสำคัญสี่ประการของซอฟต์แวร์เสรี
 Kebebasan untuk menjalankan program untuk keperluan apa pun.	เสรีภาพในการรันโปรแกรมเพื่อวัตถุประสงค์ใดก็ได้

@@ -27,7 +27,7 @@ Game masih berjalan. Tutup game dulu supaya tidak ada data yang hilang, lalu cob
 Pemasangan gagal: {0}	Falha na instala\u00e7\u00e3o: {0}
 Pemasangan dibatalkan.	Instala\u00e7\u00e3o cancelada.
 Berkas pembaruan tidak bisa dibaca sebagai APK. Ketuk Coba lagi untuk mengunduh ulang.	N\u00e3o foi poss\u00edvel ler o arquivo de atualiza\u00e7\u00e3o como APK. Toque em Tentar novamente para baixar de novo.
-Berkas ini bukan APK AmberLauncher.	Este arquivo n\u00e3o \u00e9 um APK do AmberLauncher.
+Berkas ini bukan APK RadeonLauncher.	Este arquivo n\u00e3o \u00e9 um APK do RadeonLauncher.
 APK ini tidak lebih baru dari versi yang terpasang.	Este APK n\u00e3o \u00e9 mais novo que a vers\u00e3o instalada.
 Tanda tangan APK berbeda dari aplikasi yang terpasang, jadi Android akan menolak pembaruan ini.	A assinatura do APK \u00e9 diferente da do aplicativo instalado, ent\u00e3o o Android vai recusar esta atualiza\u00e7\u00e3o.
 Pemasangan diblokir oleh sistem atau Play Protect.	A instala\u00e7\u00e3o foi bloqueada pelo sistema ou pelo Play Protect.
@@ -75,7 +75,7 @@ Pasang	Instalar
 Versi {0} sudah diunduh dan diperiksa.	A vers\u00e3o {0} foi baixada e verificada.
 Android akan meminta konfirmasi pemasangan. Launcher tertutup selama pemasangan; buka lagi setelah selesai.	O Android vai pedir a confirma\u00e7\u00e3o da instala\u00e7\u00e3o. O launcher \u00e9 fechado durante a instala\u00e7\u00e3o; abra-o de novo quando terminar.
 Izin pemasangan diperlukan	Permiss\u00e3o de instala\u00e7\u00e3o necess\u00e1ria
-Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.	O Android precisa de permiss\u00e3o para que o AmberLauncher possa instalar as pr\u00f3prias atualiza\u00e7\u00f5es.
+Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.	O Android precisa de permiss\u00e3o para que o RadeonLauncher possa instalar as pr\u00f3prias atualiza\u00e7\u00f5es.
 Nyalakan "Izinkan dari sumber ini", lalu kembali ke sini. Pemasangan dilanjutkan otomatis.	Ative "Permitir desta fonte" e volte aqui. A instala\u00e7\u00e3o continua automaticamente.
 Memasang pembaruan	Instalando a atualiza\u00e7\u00e3o
 Ikuti konfirmasi dari Android. Launcher tertutup otomatis saat pemasangan selesai.	Siga a confirma\u00e7\u00e3o do Android. O launcher \u00e9 fechado automaticamente quando a instala\u00e7\u00e3o termina.

@@ -78,7 +78,7 @@ import kotlinx.coroutines.withContext
  * Pengelola Tugas untuk Mode Desktop: jendela kecil yang bisa digeser di atas desktop, dibuka dari angka RAM di
  * taskbar, menu Mulai, atau menu klik kanan desktop.
  *
- *  - Tab Proses: semua proses AmberLauncher sendiri (launcher, game Java, mesin Rust, installer) dengan CPU dan memori,
+ *  - Tab Proses: semua proses RadeonLauncher sendiri (launcher, game Java, mesin Rust, installer) dengan CPU dan memori,
  *    plus tombol Akhiri tugas untuk game yang macet.
  *  - Tab Kinerja: grafik 90 detik terakhir untuk memori HP dan CPU, penyimpanan, suhu baterai, dan status panas.
  *
@@ -133,7 +133,7 @@ private fun rememberTaskHistory(): TaskHistory {
 }
 
 private fun processLabel(p: TaskProcess): String = when (p.suffix) {
-    "" -> "AmberLauncher"
+    "" -> "RadeonLauncher"
     "game" -> "Minecraft (Java)"
     "rust" -> "Minecraft (${StarlingEngine.DISPLAY_NAME})"
     "forge" -> Tr.t("Installer Forge")

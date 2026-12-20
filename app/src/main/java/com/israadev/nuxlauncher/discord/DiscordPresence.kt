@@ -85,7 +85,7 @@ private class HandlerScheduler(private val handler: Handler) : PresenceScheduler
  * dijalankan dari thread yang sama.
  */
 object DiscordPresence {
-    /** Application ID aplikasi "AmberLauncher" di Discord Developer Portal (bukan rahasia). */
+    /** Application ID aplikasi "RadeonLauncher" di Discord Developer Portal (bukan rahasia). */
     const val APP_ID = 1571290310213107794L
 
     private const val TAG = "Discord"

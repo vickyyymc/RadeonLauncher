@@ -117,7 +117,7 @@ Mengekstrak konfigurasi modpack...	กำลังแตกไฟล์การ
 Mengekstrak file arsip modpack...	กำลังแตกไฟล์บีบอัดของ modpack...
 Selesai! {0} mod berhasil dipasang.	เสร็จสิ้น! ติดตั้ง Mod {0} รายการสำเร็จ
 Selesai dengan catatan: {0} mod terpasang, {1} file gagal atau dilewati. Coba pasang ulang bila ada mod yang kurang.	เสร็จสิ้นพร้อมหมายเหตุ: ติดตั้ง Mod แล้ว {0} รายการ มี {1} ไฟล์ที่ล้มเหลวหรือถูกข้าม ลองติดตั้งใหม่หากมี Mod ขาดหาย
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric.	modpack นี้ต้องใช้ {0} แต่ AmberLauncher รองรับเฉพาะ Fabric ในขณะนี้
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric.	modpack นี้ต้องใช้ {0} แต่ RadeonLauncher รองรับเฉพาะ Fabric ในขณะนี้
 Modpack ini membutuhkan Fabric. Buat instance Fabric dulu, lalu pasang modpack di instance itu.	modpack นี้ต้องใช้ Fabric สร้าง instance Fabric ก่อน แล้วติดตั้ง modpack ลงใน instance นั้น
 Modpack ini untuk Minecraft {0}, sedangkan instance ini memakai {1}. Pilih atau buat instance dengan versi yang sama.	modpack นี้สำหรับ Minecraft {0} แต่ instance นี้ใช้ {1} เลือกหรือสร้าง instance ที่เป็นเวอร์ชันเดียวกัน
 Alamat unduhan ditolak karena tidak memakai HTTPS	ปฏิเสธที่อยู่ดาวน์โหลดเพราะไม่ได้ใช้ HTTPS
@@ -126,7 +126,7 @@ Body stream kosong	body stream ว่างเปล่า
 Gagal menyimpan file unduhan	บันทึกไฟล์ที่ดาวน์โหลดไม่สำเร็จ
 Berkas {0} rusak atau berubah di jalan (sidik jari tidak cocok), jadi tidak dipasang.	ไฟล์ {0} เสียหายหรือถูกแก้ไขระหว่างทาง (ลายนิ้วมือไม่ตรงกัน) จึงไม่ได้ติดตั้ง
 Isi modpack terlalu besar, pemasangan dibatalkan.	เนื้อหา modpack ใหญ่เกินไป ยกเลิกการติดตั้ง
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	modpack นี้ต้องใช้ {0} แต่ AmberLauncher รองรับเฉพาะ Fabric, Forge และ NeoForge ในขณะนี้
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	modpack นี้ต้องใช้ {0} แต่ RadeonLauncher รองรับเฉพาะ Fabric, Forge และ NeoForge ในขณะนี้
 Modpack ini membutuhkan Forge. Buat instance Forge dulu, lalu pasang modpack di instance itu.	modpack นี้ต้องใช้ Forge สร้าง instance Forge ก่อน แล้วติดตั้ง modpack ลงใน instance นั้น
 Modpack ini membutuhkan NeoForge. Buat instance NeoForge dulu, lalu pasang modpack di instance itu.	modpack นี้ต้องใช้ NeoForge สร้าง instance NeoForge ก่อน แล้วติดตั้ง modpack ลงใน instance นั้น
 Kategori	หมวดหมู่

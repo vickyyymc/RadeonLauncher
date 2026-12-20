@@ -26,7 +26,7 @@ Game masih berjalan. Tutup game dulu supaya tidak ada data yang hilang, lalu cob
 Pemasangan gagal: {0}	ติดตั้งไม่สำเร็จ: {0}
 Pemasangan dibatalkan.	ยกเลิกการติดตั้งแล้ว
 Berkas pembaruan tidak bisa dibaca sebagai APK. Ketuk Coba lagi untuk mengunduh ulang.	อ่านไฟล์อัปเดตเป็น APK ไม่ได้ แตะลองอีกครั้งเพื่อดาวน์โหลดใหม่
-Berkas ini bukan APK AmberLauncher.	ไฟล์นี้ไม่ใช่ APK ของ AmberLauncher
+Berkas ini bukan APK RadeonLauncher.	ไฟล์นี้ไม่ใช่ APK ของ RadeonLauncher
 APK ini tidak lebih baru dari versi yang terpasang.	APK นี้ไม่ได้ใหม่กว่าเวอร์ชันที่ติดตั้งอยู่
 Tanda tangan APK berbeda dari aplikasi yang terpasang, jadi Android akan menolak pembaruan ini.	ลายเซ็นของ APK ต่างจากแอปที่ติดตั้งอยู่ Android จึงจะปฏิเสธการอัปเดตนี้
 Pemasangan diblokir oleh sistem atau Play Protect.	ระบบหรือ Play Protect บล็อกการติดตั้ง
@@ -73,7 +73,7 @@ Siap dipasang	พร้อมติดตั้ง
 Versi {0} sudah diunduh dan diperiksa.	ดาวน์โหลดและตรวจสอบเวอร์ชัน {0} แล้ว
 Android akan meminta konfirmasi pemasangan. Launcher tertutup selama pemasangan; buka lagi setelah selesai.	Android จะขอให้ยืนยันการติดตั้ง ตัวเปิดเกมจะปิดระหว่างติดตั้ง ให้เปิดใหม่อีกครั้งเมื่อติดตั้งเสร็จ
 Izin pemasangan diperlukan	ต้องมีสิทธิ์ติดตั้ง
-Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.	Android ต้องได้รับอนุญาตเพื่อให้ AmberLauncher ติดตั้งการอัปเดตของตัวเองได้
+Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.	Android ต้องได้รับอนุญาตเพื่อให้ RadeonLauncher ติดตั้งการอัปเดตของตัวเองได้
 Nyalakan "Izinkan dari sumber ini", lalu kembali ke sini. Pemasangan dilanjutkan otomatis.	เปิด "อนุญาตจากแหล่งที่มานี้" แล้วกลับมาที่นี่ การติดตั้งจะดำเนินต่ออัตโนมัติ
 Memasang pembaruan	กำลังติดตั้งการอัปเดต
 Ikuti konfirmasi dari Android. Launcher tertutup otomatis saat pemasangan selesai.	ทำตามข้อความยืนยันจาก Android ตัวเปิดเกมจะปิดเองเมื่อติดตั้งเสร็จ

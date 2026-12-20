@@ -46,7 +46,7 @@ Memuat Minecraft {0}	Nilo-load ang Minecraft {0}
 Tutup loading	Isara ang loading
 Menyiapkan mesin Java dan grafis...	Inihahanda ang Java at graphics engine...
 Izin penyimpanan	Pahintulot sa storage
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	Magbubukas ang Android ng settings page. I-on ang all-files access para sa AmberLauncher, saka bumalik dito.
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	Magbubukas ang Android ng settings page. I-on ang all-files access para sa RadeonLauncher, saka bumalik dito.
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	Kung pipiliin mo ang Mamaya, magagamit pa rin ang game. Ise-save ang data sa pribadong folder ng app na hindi madaling mabuksan gamit ang file manager.
 Hapus instance?	Burahin ang instance?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	Permanenteng mabubura ang lahat ng world, mod, savegame, at configuration sa instance na ito at hindi na maibabalik.
@@ -74,7 +74,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	Puno na ang storage. N
 Perekam mengalami kesalahan. Rekaman dihentikan.	Nagkaroon ng error ang recorder. Itinigil ang recording.
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	Itinigil ng system ang screen capture. Na-save ang recording.
 Rekaman terlalu singkat, tidak disimpan.	Masyadong maikli ang recording, hindi na-save.
-Rekaman disimpan di Movies/AmberLauncher	Na-save ang recording sa Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	Na-save ang recording sa Movies/RadeonLauncher
 Rekaman disimpan: {0}	Na-save ang recording: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	Masyadong mainit ang phone. Na-save at itinigil ang recording para manatiling maayos ang game.
 Gagal memulai rekaman: {~0}	Nabigong simulan ang recording: {0}

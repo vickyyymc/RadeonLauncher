@@ -1846,7 +1846,7 @@ private fun TaskbarButton(
     }
 }
 
-/** Tanda AmberLauncher: permata heksagon berwarna aksen, dipakai sebagai tombol Mulai. */
+/** Tanda RadeonLauncher: permata heksagon berwarna aksen, dipakai sebagai tombol Mulai. */
 @Composable
 private fun GemMark(modifier: Modifier = Modifier) {
     Canvas(modifier) {

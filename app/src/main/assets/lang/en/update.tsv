@@ -27,7 +27,7 @@ Game masih berjalan. Tutup game dulu supaya tidak ada data yang hilang, lalu cob
 Pemasangan gagal: {0}	Installation failed: {0}
 Pemasangan dibatalkan.	Installation was cancelled.
 Berkas pembaruan tidak bisa dibaca sebagai APK. Ketuk Coba lagi untuk mengunduh ulang.	The update file cannot be read as an APK. Tap Try again to download it again.
-Berkas ini bukan APK AmberLauncher.	This file is not an AmberLauncher APK.
+Berkas ini bukan APK RadeonLauncher.	This file is not an RadeonLauncher APK.
 APK ini tidak lebih baru dari versi yang terpasang.	This APK is not newer than the installed version.
 Tanda tangan APK berbeda dari aplikasi yang terpasang, jadi Android akan menolak pembaruan ini.	The APK signature differs from the installed app, so Android will reject this update.
 Pemasangan diblokir oleh sistem atau Play Protect.	Installation was blocked by the system or Play Protect.
@@ -75,7 +75,7 @@ Pasang	Install
 Versi {0} sudah diunduh dan diperiksa.	Version {0} has been downloaded and checked.
 Android akan meminta konfirmasi pemasangan. Launcher tertutup selama pemasangan; buka lagi setelah selesai.	Android will ask you to confirm the installation. The launcher closes during installation; reopen it when it finishes.
 Izin pemasangan diperlukan	Install permission required
-Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.	Android needs your permission so AmberLauncher can install its own updates.
+Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.	Android needs your permission so RadeonLauncher can install its own updates.
 Nyalakan "Izinkan dari sumber ini", lalu kembali ke sini. Pemasangan dilanjutkan otomatis.	Turn on "Allow from this source", then come back here. Installation continues automatically.
 Memasang pembaruan	Installing update
 Ikuti konfirmasi dari Android. Launcher tertutup otomatis saat pemasangan selesai.	Follow Android's confirmation prompt. The launcher closes automatically when installation finishes.

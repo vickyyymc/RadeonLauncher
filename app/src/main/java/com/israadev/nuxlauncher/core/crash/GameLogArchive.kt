@@ -96,7 +96,7 @@ object GameLogArchive {
 
     private val metaLock = Any()
 
-    /** Folder tempat log disimpan (di folder data AmberLauncher: logs). */
+    /** Folder tempat log disimpan (di folder data RadeonLauncher: logs). */
     fun logsDir(context: Context): File = File(InstanceManager.getNuxDir(context), "logs")
 
     /** Log yang tersimpan, yang terbaru di depan. */
@@ -251,7 +251,7 @@ object GameLogArchive {
         val gameDir = props.getProperty(KEY_GAME_DIR).orEmpty()
         val clock = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 
-        w.line("===== AmberLauncher: laporan sesi game =====")
+        w.line("===== RadeonLauncher: laporan sesi game =====")
         w.line("Disimpan     : " + clock.format(Date()))
         w.line("Mulai        : " + clock.format(Date(start)))
         val lastWrite = source.lastModified()
@@ -304,7 +304,7 @@ object GameLogArchive {
     private fun writeLauncherReport(context: Context, w: Writer, now: Long) {
         val clock = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US)
 
-        w.line("===== AmberLauncher: laporan launcher =====")
+        w.line("===== RadeonLauncher: laporan launcher =====")
         w.line("Disimpan     : " + clock.format(Date(now)))
         w.line("Launcher     : " + UpdateChecker.currentVersionName(context) + " (build " +
             UpdateChecker.currentVersionCode(context) + ", " + (if (UpdateChecker.wants32BitApk()) "32-bit" else "64-bit") + ")")
@@ -420,7 +420,7 @@ object GameLogArchive {
         val gameDir = File(props.getProperty(KEY_GAME_DIR).orEmpty())
         val home = StarlingEngine.engineHome(context)
 
-        w.line("===== AmberLauncher: laporan sesi Rust =====")
+        w.line("===== RadeonLauncher: laporan sesi Rust =====")
         w.line("Disimpan     : " + clock.format(Date()))
         w.line("Mulai        : " + clock.format(Date(start)))
         if (source.isFile && source.lastModified() > start) {

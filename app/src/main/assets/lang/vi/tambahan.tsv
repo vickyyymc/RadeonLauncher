@@ -19,9 +19,9 @@ Nyalakan bila tampilan game terputar 90 derajat atau terlihat miring padahal lau
 {0} entri dilewati atau digabung karena tidak ada padanannya di Amber (misalnya laci, mouse virtual, layer tersembunyi, dan tombol scroll kedua).	{0} mục đã bị bỏ qua hoặc gộp vì Amber không có mục tương đương (ví dụ ngăn kéo, chuột ảo, lớp ẩn và nút cuộn thứ hai).
 Semua tombol berhasil diubah. Periksa posisinya di editor kontrol.	Tất cả nút đã được chuyển đổi thành công. Hãy kiểm tra vị trí của chúng trong trình chỉnh sửa điều khiển.
 Layout ini berasal dari {0} dan diubah ke format Amber. {~1}	Bố cục này đến từ {0} và đã được chuyển sang định dạng Amber. {1}
-Log game AmberLauncher	Nhật ký game AmberLauncher
+Log game RadeonLauncher	Nhật ký game RadeonLauncher
 Bagikan log game	Chia sẻ nhật ký game
-Log launcher AmberLauncher	Nhật ký launcher AmberLauncher
+Log launcher RadeonLauncher	Nhật ký launcher RadeonLauncher
 Bagikan log launcher	Chia sẻ nhật ký launcher
 Batal dan keluar	Hủy và thoát
 Ubah skin & jubah	Đổi skin & áo choàng
@@ -157,7 +157,7 @@ Game belum bisa dimulai.	Chưa thể bắt đầu game.
 Game belum bisa dimulai: {0}. Rincian ada di log launcher.	Chưa thể bắt đầu game: {0}. Chi tiết nằm trong nhật ký của launcher.
 Profil {0} ({1}) belum terpasang. Silakan tekan tombol UNDUH pada instance!	Hồ sơ {0} ({1}) chưa được cài. Hãy nhấn nút TẢI XUỐNG ở instance!
 {0} file library game hilang (unduhan belum lengkap atau terhapus). Tekan UNDUH pada instance ini untuk melengkapinya.	Thiếu {0} file thư viện của game (bản tải chưa đủ hoặc đã bị xóa). Nhấn TẢI XUỐNG ở instance này để bổ sung cho đủ.
-Modpack ini membutuhkan Quilt, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Modpack này cần Quilt, nhưng hiện AmberLauncher chỉ hỗ trợ Fabric, Forge và NeoForge.
+Modpack ini membutuhkan Quilt, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Modpack này cần Quilt, nhưng hiện RadeonLauncher chỉ hỗ trợ Fabric, Forge và NeoForge.
 Daftar modpack terlalu besar	Danh sách modpack quá lớn
 Gagal menyiapkan folder modpack	Không chuẩn bị được thư mục modpack
 Gagal menyimpan berkas modpack	Không lưu được tệp modpack
@@ -207,10 +207,10 @@ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasan
 Di mana dunia dan mod disimpan? Cara mencadangkan	Thế giới và mod được lưu ở đâu? Cách sao lưu
 Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Xem vị trí trong Cài đặt > Giới thiệu > Lưu trữ dữ liệu ("Vị trí dữ liệu").
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	Mỗi instance có thư mục riêng. Nhấn "Mở thư mục instance" trong Sửa instance để đến đó; thế giới nằm trong thư mục saves.
-Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Dữ liệu trong thư mục riêng của AmberLauncher (Android/data) sẽ bị xóa cùng ứng dụng khi gỡ cài đặt, nên hãy sao chép các thế giới quan trọng sang nơi khác trước.
+Data di folder RadeonLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Dữ liệu trong thư mục riêng của RadeonLauncher (Android/data) sẽ bị xóa cùng ứng dụng khi gỡ cài đặt, nên hãy sao chép các thế giới quan trọng sang nơi khác trước.
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Nếu dữ liệu của bạn vẫn nằm trong thư mục nuxlauncher cũ, nút "Chuyển" trong Lưu trữ dữ liệu sẽ chuyển nó sang Android/data mà không cần quyền truy cập mọi file.
 Buka Ubah instance > Mod & konten untuk mencari dan memasang mod, atau tambahkan file yang sudah kamu unduh.	Mở Sửa instance > Mod & nội dung để tìm và cài mod, hoặc thêm các file bạn đã tải sẵn.
-Berkas .jar atau .mrpack juga bisa dibuka langsung dengan AmberLauncher dari pengelola file.	File .jar hoặc .mrpack cũng có thể mở trực tiếp bằng AmberLauncher từ trình quản lý file.
+Berkas .jar atau .mrpack juga bisa dibuka langsung dengan RadeonLauncher dari pengelola file.	File .jar hoặc .mrpack cũng có thể mở trực tiếp bằng RadeonLauncher từ trình quản lý file.
 Pastikan mod cocok dengan versi Minecraft dan loader (Fabric atau Forge) instance itu.	Hãy đảm bảo mod khớp với phiên bản Minecraft và loader (Fabric hoặc Forge) của instance đó.
 Pertanyaan yang sering muncul	Câu hỏi thường gặp
 Unduhan atau pemasangan instance masih berjalan. Tunggu sampai selesai, lalu coba lagi.	Việc tải hoặc cài đặt instance vẫn đang chạy. Hãy đợi đến khi xong rồi thử lại.
@@ -243,8 +243,8 @@ Gagal memuat dari {0}	Tải từ {0} thất bại
 Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mod Rust: .hmod (nội dung, hoặc có mã native) và .hnmod (mod native), không phải file .jar của Fabric hay Forge. Mod WebAssembly (mod.wasm) không còn chạy trên Rust. Mod .hnmod chỉ có hiệu lực trong game sau khi được biên dịch từ trong game (Options > Mods > Compile). Các module có sẵn được bật bằng công tắc trong danh sách.
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	Trượt ngón tay từ nút này sang nút khác (ví dụ từ W sang D) sẽ nhấn các nút ở giữa mà không cần nhấc tay. Nút tấn công và dùng không nằm trong số đó.
 Discord Rich Presence saat bermain	Discord Rich Presence khi chơi
-Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Hiển thị AmberLauncher cùng phiên bản Minecraft và loader (hoặc engine Rust) trên hồ sơ Discord của bạn khi chơi. Tên instance và tài khoản của bạn không được chia sẻ. Cần ứng dụng Discord đã cài và đã đăng nhập trên điện thoại này; không dùng thông tin đăng nhập hay token. Không dành cho người dùng dưới 13 tuổi. Có hiệu lực từ lần chơi tiếp theo.
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Khi launcher đang mở và bạn chưa chơi, hồ sơ Discord hiển thị AmberLauncher với trạng thái Đang chuẩn bị game. Có hiệu lực vào lần mở launcher tiếp theo. Dùng cùng ứng dụng Discord bạn đã đăng nhập; không dành cho người dùng dưới 13 tuổi.
+Menampilkan RadeonLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Hiển thị RadeonLauncher cùng phiên bản Minecraft và loader (hoặc engine Rust) trên hồ sơ Discord của bạn khi chơi. Tên instance và tài khoản của bạn không được chia sẻ. Cần ứng dụng Discord đã cài và đã đăng nhập trên điện thoại này; không dùng thông tin đăng nhập hay token. Không dành cho người dùng dưới 13 tuổi. Có hiệu lực từ lần chơi tiếp theo.
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Khi launcher đang mở và bạn chưa chơi, hồ sơ Discord hiển thị RadeonLauncher với trạng thái Đang chuẩn bị game. Có hiệu lực vào lần mở launcher tiếp theo. Dùng cùng ứng dụng Discord bạn đã đăng nhập; không dành cho người dùng dưới 13 tuổi.
 Jawaban untuk masalah yang sering muncul: game tertutup, FPS rendah, unduhan gagal, login, dan lokasi data.	Câu trả lời cho các sự cố thường gặp: game tự đóng, FPS thấp, tải xuống thất bại, đăng nhập và nơi lưu dữ liệu.
 Sebagian file game belum terunduh ({~0}), biasanya karena koneksi terputus. Tekan UNDUH lagi: hanya file yang kurang yang diunduh ulang.	Một số file game chưa được tải ({0}), thường do kết nối bị ngắt. Nhấn TẢI XUỐNG lần nữa: chỉ các file còn thiếu được tải lại.
 {0} library	{0} thư viện
@@ -276,7 +276,7 @@ Tidak bisa terhubung ke Ely.by. Periksa koneksi internet.	Không kết nối đ�
 \u25b7 [Layar] Meminta {0} Hz (modeId={1})	▷ [Màn hình] Đang yêu cầu {0} Hz (modeId={1})
 \u25b7 [Layar] Gagal mengunci refresh rate: {0}	▷ [Màn hình] Khóa tốc độ làm tươi thất bại: {0}
 \u25b7 [Kontrol] Tombol layar disembunyikan otomatis: {~0}	▷ [Điều khiển] Đã tự động ẩn các nút trên màn hình: {0}
-[AmberLauncher] Menyiapkan environment JVM...	[AmberLauncher] Đang chuẩn bị môi trường JVM...
+[RadeonLauncher] Menyiapkan environment JVM...	[RadeonLauncher] Đang chuẩn bị môi trường JVM...
 [Amber Runtime] Mempersiapkan OpenJDK ({0})...	[Amber Runtime] Đang chuẩn bị OpenJDK ({0})...
 [ERROR] Gagal mengekstrak OpenJDK {0}: {1}	[ERROR] Giải nén OpenJDK {0} thất bại: {1}
 [ERROR] Gagal mengekstrak OpenJDK: {0}	[ERROR] Giải nén OpenJDK thất bại: {0}
@@ -429,7 +429,7 @@ MEMUAT	ĐANG TẢI
 Datapack	Datapack
 Tampilkan server yang dimainkan	Hiện máy chủ đang chơi
 Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.	Khi chơi trên máy chủ nhiều người chơi (loader Java), hồ sơ Discord của bạn hiển thị địa chỉ máy chủ, ví dụ Playing on mc.example.com. Bất kỳ ai xem được hồ sơ của bạn đều thấy địa chỉ đó. Địa chỉ mạng cục bộ không bao giờ được hiển thị. Địa chỉ được đọc từ nhật ký game: sau khi bạn chủ động rời máy chủ, địa chỉ có thể còn lại cho đến khi bạn vào máy chủ khác hoặc mở thế giới chơi đơn. Dùng cùng Discord Rich Presence khi chơi. Có hiệu lực từ lần chơi tiếp theo.
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Khi launcher đang mở và bạn chưa bắt đầu chơi, hồ sơ Discord của bạn hiển thị AmberLauncher với trạng thái Getting ready to play. Có hiệu lực vào lần mở launcher tiếp theo. Dùng cùng ứng dụng Discord bạn đã đăng nhập; không dành cho người dùng dưới 13 tuổi.
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Khi launcher đang mở và bạn chưa bắt đầu chơi, hồ sơ Discord của bạn hiển thị RadeonLauncher với trạng thái Getting ready to play. Có hiệu lực vào lần mở launcher tiếp theo. Dùng cùng ứng dụng Discord bạn đã đăng nhập; không dành cho người dùng dưới 13 tuổi.
 Perlihatkan aktivitas di launcher	Hiện hoạt động trong launcher
 Bantuan	Trợ giúp
 Gagal mengunduh. {~0}	Tải xuống thất bại. {0}

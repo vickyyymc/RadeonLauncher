@@ -276,7 +276,7 @@ object UpdateManager {
                         target = target,
                         expectedSize = apk.sizeBytes,
                         expectedSha256 = apk.sha256,
-                        userAgent = "AmberLauncher/${UpdateChecker.currentVersionName(app)}",
+                        userAgent = "RadeonLauncher/${UpdateChecker.currentVersionName(app)}",
                         token = token,
                         freeSpace = { freeBytes(target.parentFile ?: app.cacheDir) },
                         spareBytes = (apk.sizeBytes ?: 0L) + SESSION_COPY_MARGIN_BYTES,

@@ -26,7 +26,7 @@ Game masih berjalan. Tutup game dulu supaya tidak ada data yang hilang, lalu cob
 Pemasangan gagal: {0}	Nabigo ang pag-install: {0}
 Pemasangan dibatalkan.	Kinansela ang pag-install.
 Berkas pembaruan tidak bisa dibaca sebagai APK. Ketuk Coba lagi untuk mengunduh ulang.	Hindi mabasa bilang APK ang update file. I-tap ang Subukan ulit para i-download ulit.
-Berkas ini bukan APK AmberLauncher.	Hindi AmberLauncher APK ang file na ito.
+Berkas ini bukan APK RadeonLauncher.	Hindi RadeonLauncher APK ang file na ito.
 APK ini tidak lebih baru dari versi yang terpasang.	Hindi mas bago ang APK na ito kaysa sa naka-install na bersyon.
 Tanda tangan APK berbeda dari aplikasi yang terpasang, jadi Android akan menolak pembaruan ini.	Iba ang signature ng APK sa naka-install na app, kaya tatanggihan ng Android ang update na ito.
 Pemasangan diblokir oleh sistem atau Play Protect.	Hinarang ng system o ng Play Protect ang pag-install.
@@ -74,7 +74,7 @@ Pasang	I-install
 Versi {0} sudah diunduh dan diperiksa.	Na-download at nasuri na ang bersyon {0}.
 Android akan meminta konfirmasi pemasangan. Launcher tertutup selama pemasangan; buka lagi setelah selesai.	Hihingi ang Android ng kumpirmasyon sa pag-install. Nagsasara ang launcher habang ini-install; buksan ulit pagkatapos.
 Izin pemasangan diperlukan	Kailangan ng pahintulot sa pag-install
-Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.	Kailangan ng Android ng pahintulot mo para mai-install ng AmberLauncher ang sarili nitong mga update.
+Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.	Kailangan ng Android ng pahintulot mo para mai-install ng RadeonLauncher ang sarili nitong mga update.
 Nyalakan "Izinkan dari sumber ini", lalu kembali ke sini. Pemasangan dilanjutkan otomatis.	I-on ang "Payagan mula sa source na ito", saka bumalik dito. Awtomatikong magpapatuloy ang pag-install.
 Memasang pembaruan	Ini-install ang update
 Ikuti konfirmasi dari Android. Launcher tertutup otomatis saat pemasangan selesai.	Sundin ang kumpirmasyon mula sa Android. Awtomatikong magsasara ang launcher kapag tapos na ang pag-install.

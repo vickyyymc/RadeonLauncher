@@ -89,7 +89,7 @@ private fun OfferDialog(s: UiState.Offer) {
         ) {
             Text(
                 text = "Dunia, mod, instance, dan file game akan dipindahkan dari folder lama ke folder milik " +
-                    "AmberLauncher sendiri di Android/data. Semuanya dipindahkan utuh, tidak perlu mengunduh ulang.",
+                    "RadeonLauncher sendiri di Android/data. Semuanya dipindahkan utuh, tidak perlu mengunduh ulang.",
                 color = Amber.Text,
                 fontSize = 14.sp,
                 lineHeight = 21.sp
@@ -105,7 +105,7 @@ private fun OfferDialog(s: UiState.Offer) {
                 BulletLine("Android 11 ke atas: membaca dan menulis file biasanya lebih cepat, karena Android/data tidak melewati lapisan FUSE seperti penyimpanan utama.")
                 BulletLine("Tidak perlu izin akses semua file.")
                 BulletLine("Lebih aman: di Android 11 ke atas, aplikasi lain tidak bisa membaca atau mengubah datamu.")
-                BulletLine("Folder rapi dengan nama AmberLauncher, tidak lagi berserakan di penyimpanan utama.")
+                BulletLine("Folder rapi dengan nama RadeonLauncher, tidak lagi berserakan di penyimpanan utama.")
                 BulletLine("Sesuai aturan penyimpanan Android terbaru, tidak ikut bermasalah bila Android memperketat akses.")
             }
 
@@ -116,7 +116,7 @@ private fun OfferDialog(s: UiState.Offer) {
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold
                 )
-                BulletLine("Data ikut terhapus bila AmberLauncher dihapus atau penyimpanannya dikosongkan. Cadangkan dunia yang penting dulu.")
+                BulletLine("Data ikut terhapus bila RadeonLauncher dihapus atau penyimpanannya dikosongkan. Cadangkan dunia yang penting dulu.")
                 BulletLine("Folder sulit dibuka lewat pengelola file: Android 11 ke atas membatasi Android/data, dan di Android 13 ke atas hampir tidak bisa.")
                 BulletLine("Bila Android tidak bisa memindahkan langsung, data disalin dulu sehingga butuh ruang kosong sebesar data, dan bisa memakan beberapa menit.")
             }
@@ -242,7 +242,7 @@ private fun RunningDialog(s: UiState.Running) {
             )
         }
         Text(
-            text = "Jangan tutup AmberLauncher sampai selesai. Kalau terputus, data lama tetap utuh.",
+            text = "Jangan tutup RadeonLauncher sampai selesai. Kalau terputus, data lama tetap utuh.",
             color = Amber.TextFaint,
             fontSize = 11.sp,
             lineHeight = 15.sp,
@@ -268,7 +268,7 @@ private fun DoneDialog(s: UiState.Done) {
         }
     ) {
         Text(
-            text = "Data sekarang disimpan di folder AmberLauncher sendiri. Instance, dunia, dan modmu langsung bisa dipakai.",
+            text = "Data sekarang disimpan di folder RadeonLauncher sendiri. Instance, dunia, dan modmu langsung bisa dipakai.",
             color = Amber.Text,
             fontSize = 14.sp,
             lineHeight = 21.sp
@@ -323,7 +323,7 @@ private fun FailedDialog(s: UiState.Failed) {
     val message = when (s.kind) {
         FailKind.GAME_RUNNING -> "Game masih berjalan. Tutup game sepenuhnya, lalu coba lagi."
         FailKind.INSTALL_RUNNING -> "Unduhan atau pemasangan instance masih berjalan. Tunggu sampai selesai, lalu coba lagi."
-        FailKind.NO_SOURCE -> "Data lama tidak ditemukan atau tidak bisa dibaca. Pastikan izin akses semua file untuk AmberLauncher masih menyala."
+        FailKind.NO_SOURCE -> "Data lama tidak ditemukan atau tidak bisa dibaca. Pastikan izin akses semua file untuk RadeonLauncher masih menyala."
         FailKind.TARGET_NOT_EMPTY -> "Folder tujuan sudah berisi data lain, jadi tidak ada yang diubah."
         FailKind.NOT_ENOUGH_SPACE ->
             "Ruang kosong tidak cukup. Dibutuhkan sekitar ${StorageMigration.formatSize(s.neededBytes)}, " +

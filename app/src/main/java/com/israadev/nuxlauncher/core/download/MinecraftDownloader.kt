@@ -513,7 +513,7 @@ class MinecraftDownloader(
                 try {
                     val request = Request.Builder()
                         .url(candidateUrl)
-                        .header("User-Agent", "AmberLauncher/1.0 (Android)")
+                        .header("User-Agent", "RadeonLauncher/1.0 (Android)")
                         .build()
                     val response = (if (useHttp1) http1Client else client).newCall(request).execute()
                     if (!response.isSuccessful) {

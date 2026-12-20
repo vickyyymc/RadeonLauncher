@@ -1,5 +1,5 @@
 # Panel crash: penjelasan sumber crash dan bantuan AI
-AmberLauncher berhenti	AmberLauncher 已停止运行
+RadeonLauncher berhenti	RadeonLauncher 已停止运行
 Minecraft berhenti mendadak	Minecraft 突然停止运行
 Aplikasi tertutup karena kesalahan tak terduga	应用因意外错误而关闭
 Kembali ke launcher	返回启动器
@@ -7,7 +7,7 @@ Penjelasan	说明
 Crash tidak selalu berarti launcher-nya rusak. Mod, RAM HP, dan driver grafis jauh lebih sering menjadi penyebabnya, jadi cari tahu dulu sebelum melapor ke pengembang.	崩溃并不一定意味着启动器出了问题。模组、手机内存和图形驱动往往才是更常见的原因，所以请先自行排查，再向开发者反馈。
 Launcher berhenti mendadak karena kesalahan tak terduga. Kirim log-nya ke pengembang supaya bisa diperbaiki.	启动器因意外错误而突然停止。请把日志发给开发者，以便修复。
 Dugaan penyebab	可能的原因
-Kesalahan di dalam AmberLauncher	AmberLauncher 内部错误
+Kesalahan di dalam RadeonLauncher	RadeonLauncher 内部错误
 Memori (RAM) HP habis	手机内存（RAM）耗尽
 Renderer atau driver grafis	渲染器或图形驱动
 Mod, versi Java, atau file game	模组、Java 版本或游戏文件
@@ -36,8 +36,8 @@ Buka tautan	打开链接
 Log untuk AI disalin. Tempel di kolom chat AI.	已复制给 AI 的日志。请粘贴到 AI 聊天框中。
 Log disalin. Tempel di laporan.	日志已复制。请粘贴到反馈中。
 Tidak bisa membuka tautan.	无法打开链接。
-Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat AmberLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	你好，我的 Minecraft Java Edition 通过 AmberLauncher 在 Android 手机上运行时崩溃了。请用简单易懂的话解释原因（我是新手），然后一步一步给出修复方法。如果原因是某个模组，请告诉我需要删除或更换哪个模组。
-Halo, aplikasi AmberLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	你好，AmberLauncher 应用（适用于 Android 的 Minecraft Java Edition 启动器）自己停止运行了。请用简单易懂的话解释原因（我是新手），并给出我可以尝试的建议。如果你认为这是启动器的 Bug，请直接说明。
+Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat RadeonLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	你好，我的 Minecraft Java Edition 通过 RadeonLauncher 在 Android 手机上运行时崩溃了。请用简单易懂的话解释原因（我是新手），然后一步一步给出修复方法。如果原因是某个模组，请告诉我需要删除或更换哪个模组。
+Halo, aplikasi RadeonLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	你好，RadeonLauncher 应用（适用于 Android 的 Minecraft Java Edition 启动器）自己停止运行了。请用简单易懂的话解释原因（我是新手），并给出我可以尝试的建议。如果你认为这是启动器的 Bug，请直接说明。
 Perangkat: {0}	设备：{0}
 Versi Minecraft: {0}	Minecraft 版本：{0}
 Grafis: {0}	图形：{0}

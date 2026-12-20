@@ -46,7 +46,7 @@ Memuat Minecraft {0}	\u0110ang t\u1ea3i Minecraft {0}
 Tutup loading	\u0110\u00f3ng m\u00e0n h\u00ecnh t\u1ea3i
 Menyiapkan mesin Java dan grafis...	\u0110ang chu\u1ea9n b\u1ecb Java v\u00e0 c\u00f4ng c\u1ee5 \u0111\u1ed3 h\u1ecda...
 Izin penyimpanan	Quy\u1ec1n truy c\u1eadp b\u1ed9 nh\u1edb
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	Android s\u1ebd m\u1edf trang c\u00e0i \u0111\u1eb7t. H\u00e3y b\u1eadt quy\u1ec1n truy c\u1eadp t\u1ea5t c\u1ea3 t\u1ec7p cho AmberLauncher, r\u1ed3i quay l\u1ea1i \u0111\u00e2y.
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	Android s\u1ebd m\u1edf trang c\u00e0i \u0111\u1eb7t. H\u00e3y b\u1eadt quy\u1ec1n truy c\u1eadp t\u1ea5t c\u1ea3 t\u1ec7p cho RadeonLauncher, r\u1ed3i quay l\u1ea1i \u0111\u00e2y.
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	N\u1ebfu ch\u1ecdn \u0110\u1ec3 sau, game v\u1eabn d\u00f9ng \u0111\u01b0\u1ee3c. D\u1eef li\u1ec7u s\u1ebd \u0111\u01b0\u1ee3c l\u01b0u trong th\u01b0 m\u1ee5c ri\u00eang c\u1ee7a \u1ee9ng d\u1ee5ng, kh\u00f3 m\u1edf b\u1eb1ng tr\u00ecnh qu\u1ea3n l\u00fd t\u1ec7p.
 Hapus instance?	X\u00f3a instance?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	T\u1ea5t c\u1ea3 th\u1ebf gi\u1edbi, mod, b\u1ea3n l\u01b0u v\u00e0 c\u1ea5u h\u00ecnh trong instance n\u00e0y s\u1ebd b\u1ecb x\u00f3a v\u0129nh vi\u1ec5n v\u00e0 kh\u00f4ng th\u1ec3 kh\u00f4i ph\u1ee5c.
@@ -75,7 +75,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	B\u1ed9 nh\u1edb \u011
 Perekam mengalami kesalahan. Rekaman dihentikan.	Tr\u00ecnh quay g\u1eb7p l\u1ed7i. \u0110\u00e3 d\u1eebng quay.
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	H\u1ec7 th\u1ed1ng \u0111\u00e3 d\u1eebng vi\u1ec7c ghi m\u00e0n h\u00ecnh. B\u1ea3n quay \u0111\u00e3 \u0111\u01b0\u1ee3c l\u01b0u.
 Rekaman terlalu singkat, tidak disimpan.	B\u1ea3n quay qu\u00e1 ng\u1eafn n\u00ean kh\u00f4ng \u0111\u01b0\u1ee3c l\u01b0u.
-Rekaman disimpan di Movies/AmberLauncher	\u0110\u00e3 l\u01b0u b\u1ea3n quay v\u00e0o Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	\u0110\u00e3 l\u01b0u b\u1ea3n quay v\u00e0o Movies/RadeonLauncher
 Rekaman disimpan: {0}	\u0110\u00e3 l\u01b0u b\u1ea3n quay: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	\u0110i\u1ec7n tho\u1ea1i qu\u00e1 n\u00f3ng. B\u1ea3n quay \u0111\u00e3 \u0111\u01b0\u1ee3c l\u01b0u v\u00e0 d\u1eebng l\u1ea1i \u0111\u1ec3 tr\u00f2 ch\u01a1i v\u1eabn m\u01b0\u1ee3t.
 Gagal memulai rekaman: {~0}	Kh\u00f4ng th\u1ec3 b\u1eaft \u0111\u1ea7u quay: {0}

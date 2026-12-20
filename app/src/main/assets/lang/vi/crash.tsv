@@ -1,5 +1,5 @@
 # Panel crash: penjelasan sumber crash dan bantuan AI
-AmberLauncher berhenti	AmberLauncher \u0111\u00e3 d\u1eebng
+RadeonLauncher berhenti	RadeonLauncher \u0111\u00e3 d\u1eebng
 Minecraft berhenti mendadak	Minecraft d\u1eebng \u0111\u1ed9t ng\u1ed9t
 Aplikasi tertutup karena kesalahan tak terduga	\u1ee8ng d\u1ee5ng \u0111\u00e3 \u0111\u00f3ng do l\u1ed7i b\u1ea5t ng\u1edd
 Kembali ke launcher	Quay l\u1ea1i launcher
@@ -7,7 +7,7 @@ Penjelasan	Gi\u1ea3i th\u00edch
 Crash tidak selalu berarti launcher-nya rusak. Mod, RAM HP, dan driver grafis jauh lebih sering menjadi penyebabnya, jadi cari tahu dulu sebelum melapor ke pengembang.	Crash kh\u00f4ng ph\u1ea3i l\u00fac n\u00e0o c\u0169ng c\u00f3 ngh\u0129a l\u00e0 launcher b\u1ecb h\u1ecfng. Mod, RAM c\u1ee7a \u0111i\u1ec7n tho\u1ea1i v\u00e0 tr\u00ecnh \u0111i\u1ec1u khi\u1ec3n \u0111\u1ed3 h\u1ecda th\u01b0\u1eddng l\u00e0 nguy\u00ean nh\u00e2n h\u01a1n nhi\u1ec1u, n\u00ean h\u00e3y t\u00ecm hi\u1ec3u tr\u01b0\u1edbc khi b\u00e1o cho nh\u00e0 ph\u00e1t tri\u1ec3n.
 Launcher berhenti mendadak karena kesalahan tak terduga. Kirim log-nya ke pengembang supaya bisa diperbaiki.	Launcher d\u1eebng \u0111\u1ed9t ng\u1ed9t do l\u1ed7i b\u1ea5t ng\u1edd. H\u00e3y g\u1eedi nh\u1eadt k\u00fd cho nh\u00e0 ph\u00e1t tri\u1ec3n \u0111\u1ec3 h\u1ecd s\u1eeda l\u1ed7i.
 Dugaan penyebab	Nguy\u00ean nh\u00e2n c\u00f3 th\u1ec3
-Kesalahan di dalam AmberLauncher	L\u1ed7i b\u00ean trong AmberLauncher
+Kesalahan di dalam RadeonLauncher	L\u1ed7i b\u00ean trong RadeonLauncher
 Memori (RAM) HP habis	\u0110i\u1ec7n tho\u1ea1i h\u1ebft b\u1ed9 nh\u1edb (RAM)
 Renderer atau driver grafis	Tr\u00ecnh k\u1ebft xu\u1ea5t ho\u1eb7c tr\u00ecnh \u0111i\u1ec1u khi\u1ec3n \u0111\u1ed3 h\u1ecda
 Mod, versi Java, atau file game	M\u1ed9t mod, phi\u00ean b\u1ea3n Java ho\u1eb7c t\u1ec7p game
@@ -36,8 +36,8 @@ Buka tautan	M\u1edf li\u00ean k\u1ebft
 Log untuk AI disalin. Tempel di kolom chat AI.	\u0110\u00e3 sao ch\u00e9p nh\u1eadt k\u00fd cho AI. H\u00e3y d\u00e1n v\u00e0o khung chat c\u1ee7a AI.
 Log disalin. Tempel di laporan.	\u0110\u00e3 sao ch\u00e9p nh\u1eadt k\u00fd. H\u00e3y d\u00e1n v\u00e0o b\u00e1o c\u00e1o.
 Tidak bisa membuka tautan.	Kh\u00f4ng th\u1ec3 m\u1edf li\u00ean k\u1ebft.
-Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat AmberLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	Xin ch\u00e0o, Minecraft Java Edition c\u1ee7a t\u00f4i b\u1ecb crash tr\u00ean \u0111i\u1ec7n tho\u1ea1i Android khi ch\u1ea1y b\u1eb1ng AmberLauncher. H\u00e3y gi\u1ea3i th\u00edch nguy\u00ean nh\u00e2n b\u1eb1ng ng\u00f4n ng\u1eef \u0111\u01a1n gi\u1ea3n (t\u00f4i l\u00e0 ng\u01b0\u1eddi m\u1edbi) r\u1ed3i h\u01b0\u1edbng d\u1eabn c\u00e1ch s\u1eeda t\u1eebng b\u01b0\u1edbc. N\u1ebfu nguy\u00ean nh\u00e2n l\u00e0 mod, h\u00e3y cho t\u00f4i bi\u1ebft n\u00ean x\u00f3a ho\u1eb7c thay mod n\u00e0o.
-Halo, aplikasi AmberLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	Xin ch\u00e0o, \u1ee9ng d\u1ee5ng AmberLauncher (launcher Minecraft Java Edition cho Android) t\u1ef1 d\u1eebng. H\u00e3y gi\u1ea3i th\u00edch nguy\u00ean nh\u00e2n b\u1eb1ng ng\u00f4n ng\u1eef \u0111\u01a1n gi\u1ea3n (t\u00f4i l\u00e0 ng\u01b0\u1eddi m\u1edbi) v\u00e0 g\u1ee3i \u00fd nh\u1eefng g\u00ec t\u00f4i c\u00f3 th\u1ec3 th\u1eed. N\u1ebfu b\u1ea1n cho r\u1eb1ng \u0111\u00e2y l\u00e0 l\u1ed7i c\u1ee7a launcher, h\u00e3y n\u00f3i r\u00f5.
+Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat RadeonLauncher. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti.	Xin ch\u00e0o, Minecraft Java Edition c\u1ee7a t\u00f4i b\u1ecb crash tr\u00ean \u0111i\u1ec7n tho\u1ea1i Android khi ch\u1ea1y b\u1eb1ng RadeonLauncher. H\u00e3y gi\u1ea3i th\u00edch nguy\u00ean nh\u00e2n b\u1eb1ng ng\u00f4n ng\u1eef \u0111\u01a1n gi\u1ea3n (t\u00f4i l\u00e0 ng\u01b0\u1eddi m\u1edbi) r\u1ed3i h\u01b0\u1edbng d\u1eabn c\u00e1ch s\u1eeda t\u1eebng b\u01b0\u1edbc. N\u1ebfu nguy\u00ean nh\u00e2n l\u00e0 mod, h\u00e3y cho t\u00f4i bi\u1ebft n\u00ean x\u00f3a ho\u1eb7c thay mod n\u00e0o.
+Halo, aplikasi RadeonLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan.	Xin ch\u00e0o, \u1ee9ng d\u1ee5ng RadeonLauncher (launcher Minecraft Java Edition cho Android) t\u1ef1 d\u1eebng. H\u00e3y gi\u1ea3i th\u00edch nguy\u00ean nh\u00e2n b\u1eb1ng ng\u00f4n ng\u1eef \u0111\u01a1n gi\u1ea3n (t\u00f4i l\u00e0 ng\u01b0\u1eddi m\u1edbi) v\u00e0 g\u1ee3i \u00fd nh\u1eefng g\u00ec t\u00f4i c\u00f3 th\u1ec3 th\u1eed. N\u1ebfu b\u1ea1n cho r\u1eb1ng \u0111\u00e2y l\u00e0 l\u1ed7i c\u1ee7a launcher, h\u00e3y n\u00f3i r\u00f5.
 Perangkat: {0}	Thi\u1ebft b\u1ecb: {0}
 Versi Minecraft: {0}	Phi\u00ean b\u1ea3n Minecraft: {0}
 Grafis: {0}	\u0110\u1ed3 h\u1ecda: {0}

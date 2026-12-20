@@ -3,7 +3,7 @@ Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan
 Komponen arsitektur bridge JNI native (ZLBridge), integrasi SDL3 surface, direct gamepad input, penanganan resolusi DNS, dan optimasi eksekusi OpenJDK mobile.	Native JNI bridge architecture (ZLBridge), SDL3 surface integration, direct gamepad input, DNS resolution handling, and mobile OpenJDK execution optimizations.
 Proyek pionir peluncuran Minecraft Java Edition di Android. Menyediakan porting LWJGL 3, GLFW Stubs, AWT stubs, dan integrasi grafis renderer mobile.	The pioneering project for running Minecraft Java Edition on Android. Provides the LWJGL 3 port, GLFW stubs, AWT stubs, and mobile graphics renderer integration.
 NUX Launcher (sumber asal fork)	NUX Launcher (original source of the fork)
-Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	The original project that AmberLauncher was forked from. Open source under GNU GPL-3.0.
+Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	The original project that RadeonLauncher was forked from. Open source under GNU GPL-3.0.
 Arsitektur runtime JVM, ZLBridge JNI, integrasi SDL3, direct gamepad, dan optimasi Android	JVM runtime architecture, ZLBridge JNI, SDL3 integration, direct gamepad, and Android optimizations
 Mesin peluncuran Java Minecraft Android, LWJGL 3 Android Natives, GLFW Stub	Minecraft Java launching engine for Android, LWJGL 3 Android natives, GLFW stub
 Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+	Modern OpenGL 4.0 to OpenGL ES 3.2 translator for Minecraft 1.17+
@@ -19,15 +19,15 @@ Viewer interaktif 3D skin & jubah Minecraft berbasis WebGL	Interactive WebGL 3D 
 Klien HTTP jaringan performa tinggi	High-performance HTTP networking client
 Ringkasan	Summary
 Pustaka ({0})	Libraries ({0})
-Tentang AmberLauncher	About AmberLauncher
+Tentang RadeonLauncher	About RadeonLauncher
 Peluncur Minecraft Java untuk Android, ringan dan sederhana.	A Minecraft Java launcher for Android, light and simple.
-AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	AmberLauncher is an independent launcher modified from NUX Launcher, which itself comes from Zalith Launcher 2 and PojavLauncher. This app is not an official app of the Zalith Launcher Team, NUX Launcher, or Mojang Studios.
+RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	RadeonLauncher is an independent launcher modified from NUX Launcher, which itself comes from Zalith Launcher 2 and PojavLauncher. This app is not an official app of the Zalith Launcher Team, NUX Launcher, or Mojang Studios.
 Proyek dan hak cipta	Projects and copyright
 Penafian Minecraft	Minecraft disclaimer
 Bukan produk resmi Minecraft. Tidak disetujui oleh atau terkait dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang milik Mojang AB / Microsoft Corporation. Seluruh aset game diunduh langsung dari server distribusi resmi Mojang.	Not an official Minecraft product. Not approved by or associated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang AB / Microsoft Corporation. All game assets are downloaded directly from Mojang's official distribution servers.
 Pustaka open source	Open source libraries
 Ketuk untuk membuka halaman proyeknya.	Tap to open the project's page.
-Lisensi yang menaungi AmberLauncher.	The license that covers AmberLauncher.
+Lisensi yang menaungi RadeonLauncher.	The license that covers RadeonLauncher.
 Proyek ini dilisensikan di bawah ketentuan GNU General Public License versi 3.0.	This project is licensed under the terms of the GNU General Public License version 3.0.
 Empat kebebasan perangkat lunak bebas	The four essential software freedoms
 Kebebasan untuk menjalankan program untuk keperluan apa pun.	The freedom to run the program for any purpose.

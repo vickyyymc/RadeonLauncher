@@ -19,7 +19,7 @@ LOG CRASH	REGISTRO DE FALLO
 Disalin ke papan klip!	\u00a1Copiado al portapapeles!
 Gagal membaca file log: {0}	No se pudo leer el archivo de registro: {0}
 Tidak ada rincian log yang tersedia.	No hay detalles del registro disponibles.
-Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang AmberLauncher.	El launcher tuvo un error interno en un componente de la interfaz o en un proceso en segundo plano. Informa de este registro de stack trace al desarrollador de AmberLauncher.
+Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang RadeonLauncher.	El launcher tuvo un error interno en un componente de la interfaz o en un proceso en segundo plano. Informa de este registro de stack trace al desarrollador de RadeonLauncher.
 Peluncur mengalami kesalahan tak terduga (Uncaught Exception).	El launcher tuvo un error inesperado (Uncaught Exception).
 JVM dihentikan karena sinyal fatal {0} ({1}).	La JVM se detuvo por la se\u00f1al fatal {0} ({1}).
 JVM keluar dengan kode {0} ({1}).	La JVM termin\u00f3 con el c\u00f3digo {0} ({1}).
@@ -28,7 +28,7 @@ GAME MENGALAMI CRASH	EL JUEGO SE CERR\u00d3 POR UN FALLO
 Rotasi Layar	Rotaci\u00f3n de pantalla
 Tautan berhasil diunggah & disalin!	\u00a1Enlace subido y copiado!
 Log berhasil disalin ke clipboard!	\u00a1Registro copiado al portapapeles!
-Aplikasi AmberLauncher	Aplicaci\u00f3n AmberLauncher
+Aplikasi RadeonLauncher	Aplicaci\u00f3n RadeonLauncher
 Lokasi Log: {0}	Ubicaci\u00f3n del registro: {0}
 STATUS PENGHENTIAN PROSES	ESTADO DE FINALIZACI\u00d3N DEL PROCESO
 CATATAN ANALISIS LOG	NOTAS DEL AN\u00c1LISIS DEL REGISTRO
@@ -59,7 +59,7 @@ Kode Keluar {0}	C\u00f3digo de salida {0}
 Untuk detail penyebabnya, silahkan periksa file log. Jika Anda tidak bisa menyelesaikan masalah sendiri, silakan kirim file log kepada seseorang atau tim yang dapat menganalisisnya. Jangan hanya mengambil screenshot dari layar saat ini, karena screenshot tidak bisa memberikan informasi teknis yang cukup untuk menyelesaikan masalah.	Para conocer la causa en detalle, revisa el archivo de registro. Si no puedes resolver el problema por tu cuenta, env\u00eda el archivo de registro a alguien o a un equipo que pueda analizarlo. No te limites a hacer una captura de la pantalla actual, porque una captura no aporta informaci\u00f3n t\u00e9cnica suficiente para resolver el problema.
 JVM digugurkan karena sinyal fatal {0} ({1}).	La JVM se abort\u00f3 por la se\u00f1al fatal {0} ({1}).
 File log tidak ditemukan.	No se encontr\u00f3 el archivo de registro.
-Log Crash AmberLauncher - {0}	Registro de fallo de AmberLauncher - {0}
+Log Crash RadeonLauncher - {0}	Registro de fallo de RadeonLauncher - {0}
 Bagikan Log Crash: {0}	Compartir registro de fallo: {0}
 Tidak ada aplikasi untuk membagikan file ini.	No hay ninguna aplicaci\u00f3n para compartir este archivo.
 Gagal membagikan file: {0}	No se pudo compartir el archivo: {0}

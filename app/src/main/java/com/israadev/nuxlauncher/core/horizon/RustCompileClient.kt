@@ -141,7 +141,7 @@ internal class RustCompileClient(
         val conn = URL(base + path).openConnection() as HttpURLConnection
         conn.connectTimeout = 20_000
         conn.readTimeout = 40_000
-        conn.setRequestProperty("User-Agent", "AmberLauncher")
+        conn.setRequestProperty("User-Agent", "RadeonLauncher")
         conn.setRequestProperty("Accept", "application/json")
         return conn
     }

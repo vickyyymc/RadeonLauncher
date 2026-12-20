@@ -40,7 +40,7 @@ enum class AmberGlassKind {
 /**
  * Permukaan kaca.
  *
- * Gaya Default: isian gelap tembus pandang + tepi tipis (tema AmberLauncher sendiri).
+ * Gaya Default: isian gelap tembus pandang + tepi tipis (tema RadeonLauncher sendiri).
  *
  * Gaya Liquid Glass: panel menjadi "jendela" ke wallpaper. Wallpaper di belakangnya diburamkan dan
  * dibuat lebih hidup warnanya (lapisan dibuat DashboardScreen), hanya digelapkan secukupnya supaya

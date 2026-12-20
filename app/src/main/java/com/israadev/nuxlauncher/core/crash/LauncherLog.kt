@@ -83,7 +83,7 @@ object LauncherLog {
             target = File(app.filesDir, FILE_NAME)
             procName = detectProcess()
             addLazy('I', "Proses") {
-                "=== Proses " + procName + " dimulai: AmberLauncher " + UpdateChecker.currentVersionName(app) +
+                "=== Proses " + procName + " dimulai: RadeonLauncher " + UpdateChecker.currentVersionName(app) +
                     " (build " + UpdateChecker.currentVersionCode(app) + ", " +
                     (if (UpdateChecker.wants32BitApk()) "32-bit" else "64-bit") + ") | " +
                     Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE +

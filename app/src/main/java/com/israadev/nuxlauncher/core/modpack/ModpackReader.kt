@@ -43,11 +43,11 @@ object ModpackReader {
     private const val MSG_NOT_PACK =
         "Berkas ini bukan modpack yang dikenali. Pakai file .mrpack (Modrinth) atau .zip modpack CurseForge."
     private const val MSG_QUILT =
-        "Modpack ini membutuhkan Quilt, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
+        "Modpack ini membutuhkan Quilt, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
     private const val MSG_NO_MC = "Modpack ini tidak menyebut versi Minecraft-nya."
     private const val MSG_NO_LOADER_VERSION = "Modpack ini tidak menyebut versi loader-nya."
 
-    /** Membaca [file]. Melempar [ReadException] bila bukan modpack yang bisa dipasang AmberLauncher. */
+    /** Membaca [file]. Melempar [ReadException] bila bukan modpack yang bisa dipasang RadeonLauncher. */
     fun read(file: File): Info {
         val zip = try {
             ZipFile(file)
@@ -111,7 +111,7 @@ object ModpackReader {
             "quilt" -> throw ReadException(MSG_QUILT)
             else -> throw ReadException(
                 "Modpack ini membutuhkan ${id.replaceFirstChar { it.uppercase() }}, " +
-                    "sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
+                    "sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
             )
         }
         return checked(
@@ -159,7 +159,7 @@ object ModpackReader {
         if (flavor != null && !ForgeService.isMcSupported(info.minecraft, flavor)) {
             throw ReadException(
                 "Modpack ini membutuhkan ${flavor.displayName} untuk Minecraft ${info.minecraft}, " +
-                    "yang belum didukung AmberLauncher."
+                    "yang belum didukung RadeonLauncher."
             )
         }
         return info

@@ -9,9 +9,9 @@ import java.io.File
 object UpdateFiles {
     private const val STALE_PART_MS = 14L * 24 * 3600 * 1000
 
-    // Nama lama (AmberLauncher-0.1.0-beta.7.apk, ...-32bit.apk) dan nama rilis sekarang
-    // (AmberLauncher-0.1.0-beta.7-64bit-arm64-v8a-RECOMMENDED.apk, ...-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk).
-    private val NAME = Regex("""^AmberLauncher-(.+?)(?:-(?:32|64)bit[A-Za-z0-9_-]*)?\.apk(\.part)?$""")
+    // Nama lama (RadeonLauncher-0.1.0-beta.7.apk, ...-32bit.apk) dan nama rilis sekarang
+    // (RadeonLauncher-0.1.0-beta.7-64bit-arm64-v8a-RECOMMENDED.apk, ...-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk).
+    private val NAME = Regex("""^RadeonLauncher-(.+?)(?:-(?:32|64)bit[A-Za-z0-9_-]*)?\.apk(\.part)?$""")
 
     /**
      * Membuang APK versi yang sudah terpasang atau lebih lama, berkas bernama aneh, dan unduhan setengah

@@ -207,8 +207,8 @@ class OfflineYggdrasilServer(
                         }
                         add("skinDomains", skinDomains)
                         val meta = JsonObject().apply {
-                          addProperty("serverName", "AmberLauncher_Offline")
-                          addProperty("implementationName", "AmberLauncher")
+                          addProperty("serverName", "RadeonLauncher_Offline")
+                          addProperty("implementationName", "RadeonLauncher")
                           addProperty("implementationVersion", "1.0")
                           addProperty("feature.non_email_login", true)
                         }

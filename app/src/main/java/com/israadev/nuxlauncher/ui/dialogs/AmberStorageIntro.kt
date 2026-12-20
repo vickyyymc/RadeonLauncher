@@ -59,15 +59,15 @@ fun AmberStorageIntro(
             }
         ) {
             Text(
-                text = "Data AmberLauncher kamu masih di folder lama pada penyimpanan HP, dan membacanya butuh izin akses " +
-                    "ke semua file. Kamu juga bisa memindahkannya ke folder AmberLauncher sendiri, tanpa izin, lewat " +
+                text = "Data RadeonLauncher kamu masih di folder lama pada penyimpanan HP, dan membacanya butuh izin akses " +
+                    "ke semua file. Kamu juga bisa memindahkannya ke folder RadeonLauncher sendiri, tanpa izin, lewat " +
                     "Pengaturan, bagian Penyimpanan data.",
                 color = Amber.Text,
                 fontSize = 14.sp,
                 lineHeight = 21.sp
             )
             Text(
-                text = "Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, " +
+                text = "Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, " +
                     "lalu kembali ke sini.",
                 color = Amber.TextDim,
                 fontSize = 14.sp,

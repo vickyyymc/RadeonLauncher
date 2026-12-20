@@ -26,7 +26,7 @@ Game masih berjalan. Tutup game dulu supaya tidak ada data yang hilang, lalu cob
 Pemasangan gagal: {0}	安装失败：{0}
 Pemasangan dibatalkan.	安装已取消。
 Berkas pembaruan tidak bisa dibaca sebagai APK. Ketuk Coba lagi untuk mengunduh ulang.	更新文件无法作为 APK 读取。点按“重试”重新下载。
-Berkas ini bukan APK AmberLauncher.	此文件不是 AmberLauncher 的 APK。
+Berkas ini bukan APK RadeonLauncher.	此文件不是 RadeonLauncher 的 APK。
 APK ini tidak lebih baru dari versi yang terpasang.	此 APK 并不比已安装的版本更新。
 Tanda tangan APK berbeda dari aplikasi yang terpasang, jadi Android akan menolak pembaruan ini.	此 APK 的签名与已安装的应用不同，因此 Android 会拒绝此次更新。
 Pemasangan diblokir oleh sistem atau Play Protect.	安装被系统或 Play Protect 拦截。
@@ -74,7 +74,7 @@ Pasang	安装
 Versi {0} sudah diunduh dan diperiksa.	版本 {0} 已下载并通过检查。
 Android akan meminta konfirmasi pemasangan. Launcher tertutup selama pemasangan; buka lagi setelah selesai.	Android 会要求你确认安装。安装期间启动器会关闭；完成后请重新打开。
 Izin pemasangan diperlukan	需要安装权限
-Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.	Android 需要你授权，AmberLauncher 才能安装自己的更新。
+Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.	Android 需要你授权，RadeonLauncher 才能安装自己的更新。
 Nyalakan "Izinkan dari sumber ini", lalu kembali ke sini. Pemasangan dilanjutkan otomatis.	请打开“允许来自此来源”，然后返回这里。安装会自动继续。
 Memasang pembaruan	正在安装更新
 Ikuti konfirmasi dari Android. Launcher tertutup otomatis saat pemasangan selesai.	请按 Android 的提示确认。安装完成后启动器会自动关闭。

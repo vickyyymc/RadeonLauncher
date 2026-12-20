@@ -59,7 +59,7 @@
         <activity-alias
             android:name=".ImportModActivity"
             android:targetActivity=".MainActivity"
-            android:label="AmberLauncher — Mod"
+            android:label="RadeonLauncher — Mod"
             android:icon="@mipmap/ic_launcher"
             android:exported="true">
             <intent-filter>
@@ -88,7 +88,7 @@
         <activity-alias
             android:name=".ImportModpackActivity"
             android:targetActivity=".MainActivity"
-            android:label="AmberLauncher — Modpack"
+            android:label="RadeonLauncher — Modpack"
             android:icon="@mipmap/ic_launcher"
             android:exported="true">
             <intent-filter>
@@ -126,7 +126,7 @@
         <activity-alias
             android:name=".ImportResourcepackActivity"
             android:targetActivity=".MainActivity"
-            android:label="AmberLauncher — Resource Pack"
+            android:label="RadeonLauncher — Resource Pack"
             android:icon="@mipmap/ic_launcher"
             android:exported="true">
             <intent-filter>
@@ -154,7 +154,7 @@
         <activity-alias
             android:name=".ImportShaderpackActivity"
             android:targetActivity=".MainActivity"
-            android:label="AmberLauncher — Shaderpack"
+            android:label="RadeonLauncher — Shaderpack"
             android:icon="@mipmap/ic_launcher"
             android:exported="true">
             <intent-filter>

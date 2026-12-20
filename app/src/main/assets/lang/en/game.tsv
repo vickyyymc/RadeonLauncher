@@ -46,7 +46,7 @@ Memuat Minecraft {0}	Loading Minecraft {0}
 Tutup loading	Close loading
 Menyiapkan mesin Java dan grafis...	Preparing the Java and graphics engine...
 Izin penyimpanan	Storage permission
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	Android will open a settings page. Turn on all-files access for AmberLauncher, then come back here.
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	Android will open a settings page. Turn on all-files access for RadeonLauncher, then come back here.
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	If you choose Later, the game still works. Its data is kept in the app's private folder, which is not easy to open from a file manager.
 Hapus instance?	Delete instance?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	All worlds, mods, saves, and configuration in this instance will be permanently deleted and cannot be restored.
@@ -75,7 +75,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	Storage is full. The r
 Perekam mengalami kesalahan. Rekaman dihentikan.	The recorder hit an error. Recording stopped.
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	Screen capture was stopped by the system. The recording was saved.
 Rekaman terlalu singkat, tidak disimpan.	Recording was too short and was not saved.
-Rekaman disimpan di Movies/AmberLauncher	Recording saved to Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	Recording saved to Movies/RadeonLauncher
 Rekaman disimpan: {0}	Recording saved: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	The phone is too hot. The recording was saved and stopped to keep the game smooth.
 Gagal memulai rekaman: {~0}	Failed to start recording: {0}

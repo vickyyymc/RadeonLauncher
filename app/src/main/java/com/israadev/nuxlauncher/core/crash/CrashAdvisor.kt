@@ -59,12 +59,12 @@ object CrashAdvisor {
     private const val MAX_MODS = 40
 
     private const val PROMPT_INTRO_GAME =
-        "Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat AmberLauncher. " +
+        "Halo, Minecraft Java Edition saya crash di HP Android saat dijalankan lewat RadeonLauncher. " +
             "Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula), lalu beri langkah " +
             "perbaikan satu per satu. Kalau penyebabnya mod, sebutkan mod mana yang perlu dihapus atau diganti."
 
     private const val PROMPT_INTRO_LAUNCHER =
-        "Halo, aplikasi AmberLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. " +
+        "Halo, aplikasi RadeonLauncher (launcher Minecraft Java Edition untuk Android) berhenti sendiri. " +
             "Tolong jelaskan penyebabnya dengan bahasa sederhana (saya masih pemula) dan beri saran yang " +
             "bisa saya coba. Kalau menurutmu ini bug di launcher, tolong katakan."
 

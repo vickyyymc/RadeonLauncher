@@ -126,7 +126,7 @@ fun legacySimpleAccentId(hue: Int, tone: Int): String {
 }
 
 /**
- * Gaya tampilan: DEFAULT = tema AmberLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass.
+ * Gaya tampilan: DEFAULT = tema RadeonLauncher sendiri, LIQUID = kaca buram (blur) ala liquid glass.
  * Gaya Simple yang dulu ada sudah digabung ke Default sebagai pilihan "Warna UI" (lihat [AmberUi.setTint]);
  * id "simple" di berkas lama dibaca sebagai Default.
  */

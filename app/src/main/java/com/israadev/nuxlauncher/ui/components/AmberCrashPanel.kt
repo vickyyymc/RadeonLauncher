@@ -83,7 +83,7 @@ private const val RECOVERY_DONE =
 private const val MAX_SHOWN_LOG_CHARS = 40_000
 
 /**
- * Panel crash AmberLauncher. Menjelaskan dari mana crash berasal (belum tentu dari launcher), lalu
+ * Panel crash RadeonLauncher. Menjelaskan dari mana crash berasal (belum tentu dari launcher), lalu
  * mengajak pemain mencari solusinya dulu dengan menyalin log ke AI (Claude, ChatGPT, Gemini)
  * sebelum melapor ke pengembang. Dipakai oleh dialog crash di Beranda dan halaman Error mandiri.
  *
@@ -175,7 +175,7 @@ fun AmberCrashPanel(
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         CrashHeader(
-            title = if (launcherCrash) "AmberLauncher berhenti" else "Minecraft berhenti mendadak",
+            title = if (launcherCrash) "RadeonLauncher berhenti" else "Minecraft berhenti mendadak",
             subtitle = if (launcherCrash) {
                 "Aplikasi tertutup karena kesalahan tak terduga"
             } else {
@@ -348,7 +348,7 @@ private fun CrashExplainContent(info: GameCrashInfo, source: CrashSource, modifi
             Spacer(modifier = Modifier.height(6.dp))
             if (launcherCrash) {
                 Text(
-                    text = "AmberLauncher",
+                    text = "RadeonLauncher",
                     color = Amber.Text,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
@@ -633,7 +633,7 @@ private fun CrashRule() {
 }
 
 private fun sourceLabel(source: CrashSource): String = when (source) {
-    CrashSource.LAUNCHER -> "Kesalahan di dalam AmberLauncher"
+    CrashSource.LAUNCHER -> "Kesalahan di dalam RadeonLauncher"
     CrashSource.MEMORY -> "Memori (RAM) HP habis"
     CrashSource.JAVA_MEMORY -> "Memori game (Java) habis"
     CrashSource.KILLED -> "Game dihentikan mendadak"

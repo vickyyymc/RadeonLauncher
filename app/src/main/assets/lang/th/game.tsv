@@ -46,7 +46,7 @@ Memuat Minecraft {0}	กำลังโหลด Minecraft {0}
 Tutup loading	ปิดการโหลด
 Menyiapkan mesin Java dan grafis...	กำลังเตรียมเอนจิน Java และกราฟิก...
 Izin penyimpanan	สิทธิ์เข้าถึงที่เก็บข้อมูล
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	Android จะเปิดหน้าการตั้งค่า ให้เปิดสิทธิ์เข้าถึงไฟล์ทั้งหมดสำหรับ AmberLauncher แล้วกลับมาที่นี่
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	Android จะเปิดหน้าการตั้งค่า ให้เปิดสิทธิ์เข้าถึงไฟล์ทั้งหมดสำหรับ RadeonLauncher แล้วกลับมาที่นี่
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	หากเลือกไว้ทีหลัง เกมก็ยังใช้งานได้ ข้อมูลจะถูกเก็บในโฟลเดอร์ส่วนตัวของแอป ซึ่งเปิดจากตัวจัดการไฟล์ได้ไม่ง่าย
 Hapus instance?	ลบ instance?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	โลก Mod เซฟ และการกำหนดค่าทั้งหมดใน instance นี้จะถูกลบถาวรและกู้คืนไม่ได้
@@ -74,7 +74,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	พื้นที่�
 Perekam mengalami kesalahan. Rekaman dihentikan.	ตัวบันทึกเกิดข้อผิดพลาด หยุดการบันทึกแล้ว
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	ระบบหยุดการจับภาพหน้าจอ บันทึกวิดีโอไว้แล้ว
 Rekaman terlalu singkat, tidak disimpan.	วิดีโอที่บันทึกสั้นเกินไป จึงไม่ได้บันทึกไว้
-Rekaman disimpan di Movies/AmberLauncher	บันทึกวิดีโอไว้ที่ Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	บันทึกวิดีโอไว้ที่ Movies/RadeonLauncher
 Rekaman disimpan: {0}	บันทึกวิดีโอแล้ว: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	มือถือร้อนเกินไป บันทึกและหยุดการบันทึกเพื่อให้เกมลื่นไหล
 Gagal memulai rekaman: {~0}	เริ่มการบันทึกไม่สำเร็จ: {0}

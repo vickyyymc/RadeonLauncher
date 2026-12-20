@@ -90,7 +90,7 @@ private val HELP_TOPICS = listOf(
         listOf(
             "Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data (\"Lokasi data\").",
             "Setiap instance punya folder sendiri. Tekan \"Buka folder instance\" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.",
-            "Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.",
+            "Data di folder RadeonLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.",
             "Bila datamu masih di folder nuxlauncher yang lama, tombol \"Pindahkan\" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file."
         )
     ),
@@ -98,7 +98,7 @@ private val HELP_TOPICS = listOf(
         "Cara memasang mod",
         listOf(
             "Buka Ubah instance > Mod & konten untuk mencari dan memasang mod, atau tambahkan file yang sudah kamu unduh.",
-            "Berkas .jar atau .mrpack juga bisa dibuka langsung dengan AmberLauncher dari pengelola file.",
+            "Berkas .jar atau .mrpack juga bisa dibuka langsung dengan RadeonLauncher dari pengelola file.",
             "Pastikan mod cocok dengan versi Minecraft dan loader (Fabric atau Forge) instance itu."
         )
     )

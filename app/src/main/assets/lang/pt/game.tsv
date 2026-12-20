@@ -46,7 +46,7 @@ Memuat Minecraft {0}	Carregando o Minecraft {0}
 Tutup loading	Fechar carregamento
 Menyiapkan mesin Java dan grafis...	Preparando o motor Java e gr\u00e1fico...
 Izin penyimpanan	Permiss\u00e3o de armazenamento
-Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk AmberLauncher, lalu kembali ke sini.	O Android abrir\u00e1 a p\u00e1gina de configura\u00e7\u00f5es. Ative a permiss\u00e3o de acesso a todos os arquivos para o AmberLauncher e volte aqui.
+Android akan membuka halaman pengaturan. Nyalakan izin akses ke semua file untuk RadeonLauncher, lalu kembali ke sini.	O Android abrir\u00e1 a p\u00e1gina de configura\u00e7\u00f5es. Ative a permiss\u00e3o de acesso a todos os arquivos para o RadeonLauncher e volte aqui.
 Kalau memilih Nanti, game tetap bisa dipakai. Datanya disimpan di folder privat aplikasi yang tidak mudah dibuka lewat pengelola file.	Se escolher Depois, o jogo continua funcionando. Os dados ficam na pasta privada do aplicativo, que n\u00e3o \u00e9 f\u00e1cil de abrir pelo gerenciador de arquivos.
 Hapus instance?	Excluir inst\u00e2ncia?
 Semua dunia, mod, savegame, dan konfigurasi di instance ini akan dihapus permanen dan tidak bisa dikembalikan.	Todos os mundos, mods, savegames e configura\u00e7\u00f5es desta inst\u00e2ncia ser\u00e3o exclu\u00eddos permanentemente e n\u00e3o poder\u00e3o ser recuperados.
@@ -75,7 +75,7 @@ Ruang penyimpanan penuh. Rekaman disimpan dan dihentikan.	Armazenamento cheio. A
 Perekam mengalami kesalahan. Rekaman dihentikan.	O gravador encontrou um erro. A grava\u00e7\u00e3o foi interrompida.
 Tangkap layar dihentikan oleh sistem. Rekaman disimpan.	A captura de tela foi interrompida pelo sistema. A grava\u00e7\u00e3o foi salva.
 Rekaman terlalu singkat, tidak disimpan.	Grava\u00e7\u00e3o muito curta, n\u00e3o foi salva.
-Rekaman disimpan di Movies/AmberLauncher	Grava\u00e7\u00e3o salva em Movies/AmberLauncher
+Rekaman disimpan di Movies/RadeonLauncher	Grava\u00e7\u00e3o salva em Movies/RadeonLauncher
 Rekaman disimpan: {0}	Grava\u00e7\u00e3o salva: {0}
 HP terlalu panas. Rekaman disimpan dan dihentikan agar game tetap lancar.	O celular est\u00e1 quente demais. A grava\u00e7\u00e3o foi salva e interrompida para o jogo continuar fluido.
 Gagal memulai rekaman: {~0}	Falha ao iniciar a grava\u00e7\u00e3o: {0}

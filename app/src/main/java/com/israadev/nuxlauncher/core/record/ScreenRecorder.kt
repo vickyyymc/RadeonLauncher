@@ -476,7 +476,7 @@ object ScreenRecorder {
                 ctx.contentResolver.update(out.uri, values, null, null)
             } catch (_: Throwable) {
             }
-            toast("Rekaman disimpan di Movies/AmberLauncher")
+            toast("Rekaman disimpan di Movies/RadeonLauncher")
         } else if (out.file != null) {
             try {
                 MediaScannerConnection.scanFile(ctx, arrayOf(out.file.absolutePath), arrayOf("video/mp4"), null)
@@ -517,7 +517,7 @@ object ScreenRecorder {
             val values = ContentValues().apply {
                 put(MediaStore.Video.Media.DISPLAY_NAME, name)
                 put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/AmberLauncher")
+                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_MOVIES + "/RadeonLauncher")
                 put(MediaStore.Video.Media.IS_PENDING, 1)
             }
             val resolver = ctx.contentResolver
@@ -535,14 +535,14 @@ object ScreenRecorder {
         }
 
         @Suppress("DEPRECATION")
-        val publicDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "AmberLauncher")
+        val publicDir = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "RadeonLauncher")
         val canWritePublic = ContextCompat.checkSelfPermission(
             ctx, android.Manifest.permission.WRITE_EXTERNAL_STORAGE
         ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         val dir = if (canWritePublic && (publicDir.isDirectory || publicDir.mkdirs())) {
             publicDir
         } else {
-            File(ctx.getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: ctx.filesDir, "AmberLauncher").also { it.mkdirs() }
+            File(ctx.getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: ctx.filesDir, "RadeonLauncher").also { it.mkdirs() }
         }
         return Output(null, File(dir, name), null, name)
     }

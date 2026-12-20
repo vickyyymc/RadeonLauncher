@@ -28,11 +28,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.israadev.nuxlauncher.ui.theme.Amber
 
-/** Gaya tombol AmberLauncher: utama (kuning), bahaya (merah), dan kaca (hanya garis tepi). */
+/** Gaya tombol RadeonLauncher: utama (kuning), bahaya (merah), dan kaca (hanya garis tepi). */
 enum class AmberButtonStyle { Primary, Danger, Ghost }
 
 /**
- * Tombol datar AmberLauncher. Tanpa bayangan, tanpa animasi pegas; umpan balik tekan hanya
+ * Tombol datar RadeonLauncher. Tanpa bayangan, tanpa animasi pegas; umpan balik tekan hanya
  * lapisan putih tipis yang digambar di fase gambar (lihat [amberTap]).
  */
 @Composable

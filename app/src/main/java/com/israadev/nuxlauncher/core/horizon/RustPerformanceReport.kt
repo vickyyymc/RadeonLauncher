@@ -32,7 +32,7 @@ object RustPerformanceReport {
     private const val MSG_NO_APP = "Tidak ada aplikasi untuk membagikan file ini."
     private const val MSG_FAILED = "Gagal membagikan file: "
     private const val CHOOSER_TITLE = "Bagikan laporan performa"
-    private const val SUBJECT = "Laporan performa AmberLauncher - "
+    private const val SUBJECT = "Laporan performa RadeonLauncher - "
 
     /**
      * Laporan terbaru di [dir], atau null. Urutannya sama dengan mesin: nama berkas memuat waktu pembuatan, jadi

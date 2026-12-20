@@ -85,7 +85,7 @@ object DataLocation {
 
     fun isLegacy(context: Context): Boolean = mode(context) == MODE_LEGACY
 
-    /** Folder tujuan pemindahan: folder baru milik AmberLauncher. */
+    /** Folder tujuan pemindahan: folder baru milik RadeonLauncher. */
     fun newDir(context: Context): File = candidates(context.applicationContext ?: context).newDir
 
     /** Folder lama yang masih berisi data dan bisa dipindahkan, atau null. Membaca isi folder: jangan di thread utama. */

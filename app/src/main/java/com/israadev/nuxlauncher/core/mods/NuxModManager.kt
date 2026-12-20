@@ -66,7 +66,7 @@ object NuxModManager {
         .followSslRedirects(false)
         .build()
 
-    internal const val USER_AGENT = "AmberLauncher/1.0 (+https://github.com/ItsVynzzzz/AmberLauncher)"
+    internal const val USER_AGENT = "RadeonLauncher/1.0 (+https://github.com/ItsVynzzzz/RadeonLauncher)"
 
     /** Batas total isi yang boleh diekstrak dari satu modpack (cegah arsip "bom" yang memenuhi penyimpanan). */
     private const val MAX_MODPACK_EXTRACT_BYTES = 1_500L * 1024L * 1024L
@@ -1626,7 +1626,7 @@ object NuxModManager {
         val loader = pack.loader
         if (loader == "quilt") {
             throw ModpackIncompatibleException(
-                "Modpack ini membutuhkan Quilt, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
+                "Modpack ini membutuhkan Quilt, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
             )
         }
         if ((loader == "forge" || loader == "fabric" || loader == "neoforge") &&
@@ -1666,7 +1666,7 @@ object NuxModManager {
 
         if (requiredLoader == null && otherLoader != null) {
             throw ModpackIncompatibleException(
-                "Modpack ini membutuhkan ${otherLoader.second}, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
+                "Modpack ini membutuhkan ${otherLoader.second}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge."
             )
         }
         if (requiredLoader != null && !instance.loader.equals(requiredLoader.first, ignoreCase = true)) {

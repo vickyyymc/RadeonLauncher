@@ -299,7 +299,7 @@ private fun PermissionDialog() {
         }
     ) {
         Text(
-            text = "Android perlu izin agar AmberLauncher bisa memasang pembaruannya sendiri.",
+            text = "Android perlu izin agar RadeonLauncher bisa memasang pembaruannya sendiri.",
             color = Amber.Text,
             fontSize = 14.sp,
             lineHeight = 21.sp

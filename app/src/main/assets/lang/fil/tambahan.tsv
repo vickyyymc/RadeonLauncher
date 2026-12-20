@@ -17,9 +17,9 @@ Nyalakan bila tampilan game terputar 90 derajat atau terlihat miring padahal lau
 {0} entri dilewati atau digabung karena tidak ada padanannya di Amber (misalnya laci, mouse virtual, layer tersembunyi, dan tombol scroll kedua).	{0} na entry ang nilaktawan o pinagsama dahil walang katumbas ang mga ito sa Amber (halimbawa ang drawer, virtual mouse, mga nakatagong layer, at ang pangalawang scroll button).
 Semua tombol berhasil diubah. Periksa posisinya di editor kontrol.	Matagumpay na na-convert ang lahat ng button. Suriin ang mga posisyon nila sa control editor.
 Layout ini berasal dari {0} dan diubah ke format Amber. {~1}	Galing sa {0} ang layout na ito at na-convert sa format ng Amber. {1}
-Log game AmberLauncher	Game log ng AmberLauncher
+Log game RadeonLauncher	Game log ng RadeonLauncher
 Bagikan log game	Ibahagi ang game log
-Log launcher AmberLauncher	Launcher log ng AmberLauncher
+Log launcher RadeonLauncher	Launcher log ng RadeonLauncher
 Bagikan log launcher	Ibahagi ang launcher log
 Batal dan keluar	Kanselahin at lumabas
 Ubah skin & jubah	Palitan ang skin at cape
@@ -159,7 +159,7 @@ Game belum bisa dimulai.	Hindi pa masimulan ang game.
 Game belum bisa dimulai: {0}. Rincian ada di log launcher.	Hindi pa masimulan ang game: {0}. Nasa launcher log ang mga detalye.
 Profil {0} ({1}) belum terpasang. Silakan tekan tombol UNDUH pada instance!	Hindi pa naka-install ang profile na {0} ({1}). Pindutin ang button na I-DOWNLOAD sa instance!
 {0} file library game hilang (unduhan belum lengkap atau terhapus). Tekan UNDUH pada instance ini untuk melengkapinya.	Nawawala ang {0} library file ng game (hindi kumpleto ang download o nabura ang mga ito). Pindutin ang I-DOWNLOAD sa instance na ito para makumpleto ang mga ito.
-Modpack ini membutuhkan Quilt, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Kailangan ng modpack na ito ang Quilt, pero sa ngayon Fabric, Forge, at NeoForge lang ang sinusuportahan ng AmberLauncher.
+Modpack ini membutuhkan Quilt, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Kailangan ng modpack na ito ang Quilt, pero sa ngayon Fabric, Forge, at NeoForge lang ang sinusuportahan ng RadeonLauncher.
 Daftar modpack terlalu besar	Masyadong malaki ang listahan ng modpack
 Gagal menyiapkan folder modpack	Hindi maihanda ang folder ng modpack
 Gagal menyimpan berkas modpack	Hindi ma-save ang file ng modpack
@@ -209,10 +209,10 @@ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasan
 Di mana dunia dan mod disimpan? Cara mencadangkan	Saan naka-save ang mga mundo at mod? Paano mag-back up
 Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	Tingnan ang lokasyon sa Mga Setting > Tungkol > Storage ng data ("Lokasyon ng data").
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	May sariling folder ang bawat instance. Pindutin ang "Buksan ang folder ng instance" sa I-edit ang instance para pumunta roon; nasa folder na saves ang mga mundo.
-Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Nabubura kasama ng app ang data sa sariling folder ng AmberLauncher (Android/data) kapag ina-uninstall ito, kaya kopyahin muna sa ibang lugar ang mahahalagang mundo.
+Data di folder RadeonLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	Nabubura kasama ng app ang data sa sariling folder ng RadeonLauncher (Android/data) kapag ina-uninstall ito, kaya kopyahin muna sa ibang lugar ang mahahalagang mundo.
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	Kung nasa lumang folder na nuxlauncher pa ang data mo, inililipat ito ng button na "Ilipat" sa Storage ng data papunta sa Android/data nang hindi kailangan ng access sa lahat ng file.
 Buka Ubah instance > Mod & konten untuk mencari dan memasang mod, atau tambahkan file yang sudah kamu unduh.	Buksan ang I-edit ang instance > Mga Mod at nilalaman para maghanap at mag-install ng mod, o magdagdag ng mga file na na-download mo na.
-Berkas .jar atau .mrpack juga bisa dibuka langsung dengan AmberLauncher dari pengelola file.	Maaari ring direktang buksan sa AmberLauncher ang mga .jar o .mrpack file mula sa file manager.
+Berkas .jar atau .mrpack juga bisa dibuka langsung dengan RadeonLauncher dari pengelola file.	Maaari ring direktang buksan sa RadeonLauncher ang mga .jar o .mrpack file mula sa file manager.
 Pastikan mod cocok dengan versi Minecraft dan loader (Fabric atau Forge) instance itu.	Siguraduhing tugma ang mod sa bersyon ng Minecraft at loader (Fabric o Forge) ng instance na iyon.
 Pertanyaan yang sering muncul	Mga madalas itanong
 Unduhan atau pemasangan instance masih berjalan. Tunggu sampai selesai, lalu coba lagi.	Tumatakbo pa ang download o pag-install ng instance. Hintayin hanggang matapos, saka subukan ulit.
@@ -245,8 +245,8 @@ Gagal memuat dari {0}	Hindi na-load mula sa {0}
 Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	Mga mod ng Rust: .hmod (nilalaman, o may native code) at .hnmod (native mod), hindi .jar ng Fabric o Forge. Hindi na tumatakbo sa Rust ang mga WebAssembly mod (mod.wasm). Epektibo lang sa game ang mga .hnmod pagkatapos i-compile mula sa loob ng game (Options > Mods > Compile). Ina-on ang mga built-in na module gamit ang switch sa listahan.
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	Ang pag-slide ng daliri mula sa isang button papunta sa iba (halimbawa mula W papuntang D) ay pipindot sa mga button sa pagitan nang hindi inaangat ang daliri. Hindi kasama ang mga button ng atake at gamit.
 Discord Rich Presence saat bermain	Discord Rich Presence habang naglalaro
-Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Ipinapakita ang AmberLauncher kasama ang bersyon ng Minecraft at loader (o ang Rust engine) sa Discord profile mo habang naglalaro. Hindi kasama ang pangalan ng instance at account mo. Kailangan ang Discord app na naka-install at naka-sign in sa phone na ito; walang ginagamit na login o token. Hindi para sa mga wala pang 13 taong gulang. Epektibo simula sa susunod na game.
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Kapag bukas ang launcher at hindi ka pa naglalaro, ipinapakita ng Discord profile mo ang AmberLauncher na may status na Inihahanda ang game. Epektibo sa susunod na pagbukas ng launcher. Ginagamit kasama ng Discord app na naka-sign in ka na; hindi para sa mga wala pang 13 taong gulang.
+Menampilkan RadeonLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	Ipinapakita ang RadeonLauncher kasama ang bersyon ng Minecraft at loader (o ang Rust engine) sa Discord profile mo habang naglalaro. Hindi kasama ang pangalan ng instance at account mo. Kailangan ang Discord app na naka-install at naka-sign in sa phone na ito; walang ginagamit na login o token. Hindi para sa mga wala pang 13 taong gulang. Epektibo simula sa susunod na game.
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Kapag bukas ang launcher at hindi ka pa naglalaro, ipinapakita ng Discord profile mo ang RadeonLauncher na may status na Inihahanda ang game. Epektibo sa susunod na pagbukas ng launcher. Ginagamit kasama ng Discord app na naka-sign in ka na; hindi para sa mga wala pang 13 taong gulang.
 Jawaban untuk masalah yang sering muncul: game tertutup, FPS rendah, unduhan gagal, login, dan lokasi data.	Mga sagot sa karaniwang problema: pagsasara ng game, mababang FPS, bigong download, sign-in, at kung saan naka-save ang data.
 Sebagian file game belum terunduh ({~0}), biasanya karena koneksi terputus. Tekan UNDUH lagi: hanya file yang kurang yang diunduh ulang.	May ilang game file na hindi pa na-download ({0}), kadalasan dahil naputol ang koneksyon. Pindutin ulit ang I-DOWNLOAD: ang mga kulang na file lang ang ida-download ulit.
 {0} library	{0} library
@@ -278,7 +278,7 @@ Tidak bisa terhubung ke Ely.by. Periksa koneksi internet.	Hindi makakonekta sa E
 \u25b7 [Layar] Meminta {0} Hz (modeId={1})	▷ [Display] Hinihiling ang {0} Hz (modeId={1})
 \u25b7 [Layar] Gagal mengunci refresh rate: {0}	▷ [Display] Hindi na-lock ang refresh rate: {0}
 \u25b7 [Kontrol] Tombol layar disembunyikan otomatis: {~0}	▷ [Controls] Awtomatikong itinago ang mga button sa screen: {0}
-[AmberLauncher] Menyiapkan environment JVM...	[AmberLauncher] Inihahanda ang JVM environment...
+[RadeonLauncher] Menyiapkan environment JVM...	[RadeonLauncher] Inihahanda ang JVM environment...
 [Amber Runtime] Mempersiapkan OpenJDK ({0})...	[Amber Runtime] Inihahanda ang OpenJDK ({0})...
 [ERROR] Gagal mengekstrak OpenJDK {0}: {1}	[ERROR] Hindi na-extract ang OpenJDK {0}: {1}
 [ERROR] Gagal mengekstrak OpenJDK: {0}	[ERROR] Hindi na-extract ang OpenJDK: {0}
@@ -431,7 +431,7 @@ MEMUAT	NILO-LOAD
 Datapack	Datapack
 Tampilkan server yang dimainkan	Ipakita ang server na nilalaro
 Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.	Kapag naglalaro sa multiplayer server (Java loader), ipinapakita ng Discord profile mo ang address ng server, halimbawa Playing on mc.halimbawa.com. Makikita ng sinumang nakakakita ng profile mo ang address na iyon. Hindi kailanman ipinapakita ang mga local network address. Binabasa ang address mula sa game log: pagkatapos mong sadyang umalis sa server, maaaring manatili ang address hanggang sa pumasok ka sa ibang server o magbukas ng singleplayer na mundo. Ginagamit kasama ng Discord Rich Presence habang naglalaro. Epektibo simula sa susunod na game.
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Kapag bukas ang launcher at hindi ka pa nagsisimulang maglaro, ipinapakita ng Discord profile mo ang AmberLauncher na may status na Getting ready to play. Epektibo sa susunod na pagbukas ng launcher. Ginagamit kasama ng Discord app na naka-sign in ka na; hindi para sa mga wala pang 13 taong gulang.
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	Kapag bukas ang launcher at hindi ka pa nagsisimulang maglaro, ipinapakita ng Discord profile mo ang RadeonLauncher na may status na Getting ready to play. Epektibo sa susunod na pagbukas ng launcher. Ginagamit kasama ng Discord app na naka-sign in ka na; hindi para sa mga wala pang 13 taong gulang.
 Perlihatkan aktivitas di launcher	Ipakita ang aktibidad sa launcher
 Bantuan	Tulong
 Gagal mengunduh. {~0}	Nabigo ang pag-download. {0}

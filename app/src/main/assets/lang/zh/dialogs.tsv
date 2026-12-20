@@ -17,7 +17,7 @@ LOG CRASH	崩溃日志
 Disalin ke papan klip!	已复制到剪贴板！
 Gagal membaca file log: {0}	读取日志文件失败：{0}
 Tidak ada rincian log yang tersedia.	没有可用的日志详情。
-Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang AmberLauncher.	启动器在界面组件或后台进程中发生内部错误。请将此堆栈跟踪日志反馈给 AmberLauncher 开发者。
+Peluncur mengalami kesalahan internal pada komponen UI atau proses background. Silakan laporkan log stacktrace ini ke pengembang RadeonLauncher.	启动器在界面组件或后台进程中发生内部错误。请将此堆栈跟踪日志反馈给 RadeonLauncher 开发者。
 Peluncur mengalami kesalahan tak terduga (Uncaught Exception).	启动器发生意外错误（Uncaught Exception）。
 JVM dihentikan karena sinyal fatal {0} ({1}).	JVM 因致命信号 {0}（{1}）而被终止。
 JVM keluar dengan kode {0} ({1}).	JVM 已退出，退出代码 {0}（{1}）。
@@ -26,7 +26,7 @@ GAME MENGALAMI CRASH	游戏崩溃了
 Rotasi Layar	屏幕旋转
 Tautan berhasil diunggah & disalin!	链接已上传并复制！
 Log berhasil disalin ke clipboard!	日志已复制到剪贴板！
-Aplikasi AmberLauncher	AmberLauncher 应用
+Aplikasi RadeonLauncher	RadeonLauncher 应用
 Lokasi Log: {0}	日志位置：{0}
 STATUS PENGHENTIAN PROSES	进程终止状态
 CATATAN ANALISIS LOG	日志分析备注
@@ -54,7 +54,7 @@ Kode Keluar {0}	退出代码 {0}
 Untuk detail penyebabnya, silahkan periksa file log. Jika Anda tidak bisa menyelesaikan masalah sendiri, silakan kirim file log kepada seseorang atau tim yang dapat menganalisisnya. Jangan hanya mengambil screenshot dari layar saat ini, karena screenshot tidak bisa memberikan informasi teknis yang cukup untuk menyelesaikan masalah.	如需了解具体原因，请查看日志文件。如果你无法自行解决问题，请把日志文件发给能够分析它的人或团队。不要只截取当前屏幕的截图，因为截图无法提供足够的技术信息来解决问题。
 JVM digugurkan karena sinyal fatal {0} ({1}).	JVM 因致命信号 {0}（{1}）而中止。
 File log tidak ditemukan.	未找到日志文件。
-Log Crash AmberLauncher - {0}	AmberLauncher 崩溃日志 - {0}
+Log Crash RadeonLauncher - {0}	RadeonLauncher 崩溃日志 - {0}
 Bagikan Log Crash: {0}	分享崩溃日志：{0}
 Tidak ada aplikasi untuk membagikan file ini.	没有可用于分享此文件的应用。
 Gagal membagikan file: {0}	分享文件失败：{0}

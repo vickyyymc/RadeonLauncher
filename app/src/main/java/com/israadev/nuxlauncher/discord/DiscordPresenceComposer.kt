@@ -22,15 +22,15 @@ internal sealed class ServerState {
  * Tampilan saat bermain, mengikuti contoh launcher lain:
  *  - baris atas  : nama instance (bila diizinkan) atau "Minecraft 1.21.11 · Fabric"
  *  - baris bawah : "On server: mc.contoh.com", "Singleplayer", atau (bila nama instance tampil) "Minecraft 1.21.11 · Fabric"
- *  - gambar besar: ikon server (bila server tampil dan diizinkan) dan logo AmberLauncher sebagai gambar kecil;
- *    selain itu logo AmberLauncher sebagai gambar besar.
+ *  - gambar besar: ikon server (bila server tampil dan diizinkan) dan logo RadeonLauncher sebagai gambar kecil;
+ *    selain itu logo RadeonLauncher sebagai gambar besar.
  */
 internal object PresenceComposer {
-    const val APP_NAME = "AmberLauncher"
+    const val APP_NAME = "RadeonLauncher"
 
     /** Logo launcher dari repo publik; Discord mengambilnya lewat URL, jadi tidak perlu mengunggah aset di Developer Portal. */
     const val LOGO_URL =
-        "https://raw.githubusercontent.com/ItsVynzzzz/AmberLauncher/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
+        "https://raw.githubusercontent.com/ItsVynzzzz/RadeonLauncher/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png"
 
     /** Layanan pihak ketiga yang mengembalikan ikon server (PNG 64x64) dari alamatnya. */
     const val SERVER_ICON_URL = "https://api.mcsrvstat.us/icon/"

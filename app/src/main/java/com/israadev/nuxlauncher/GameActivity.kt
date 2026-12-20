@@ -857,7 +857,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
 
         try {
             LoggerBridge.start(logFile.absolutePath)
-            LoggerBridge.appendTitle("AmberLauncher Game Session")
+            LoggerBridge.appendTitle("RadeonLauncher Game Session")
             LoggerBridge.append("▷ Starting $instanceName ($mcVersion) on $runtimeName")
         } catch (e: Throwable) {
             liveLogs.add("[LoggerBridge Init] ${e.message}")
@@ -1224,7 +1224,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 val gameDir = File(gameDirPath)
                 val assetsDir = File(assetsDirPath)
 
-                liveLogs.add("[AmberLauncher] Menyiapkan environment JVM...")
+                liveLogs.add("[RadeonLauncher] Menyiapkan environment JVM...")
 
                 val activeSettings = SettingsManager.settings.value
                 val (targetWidth, targetHeight) = getScaledDisplayDimensions()
@@ -1813,7 +1813,7 @@ class GameActivity : ComponentActivity(), SurfaceHolder.Callback {
                 jvmArgs.add("-Dos.name=Linux")
                 jvmArgs.add("-Dos.version=Android-${Build.VERSION.RELEASE}")
                 jvmArgs.add("-Duser.home=${gameDir.parentFile?.absolutePath ?: gameDir.absolutePath}")
-                jvmArgs.add("-Dnet.minecraft.clientmodname=AmberLauncher")
+                jvmArgs.add("-Dnet.minecraft.clientmodname=RadeonLauncher")
                 jvmArgs.add("-Dlog4j2.formatMsgNoLookups=true")
                 jvmArgs.add("-Djava.rmi.server.useCodebaseOnly=true")
                 jvmArgs.add("-Dcom.sun.jndi.rmi.object.trustURLCodebase=false")

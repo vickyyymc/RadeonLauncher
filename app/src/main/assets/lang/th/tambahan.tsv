@@ -19,9 +19,9 @@ Nyalakan bila tampilan game terputar 90 derajat atau terlihat miring padahal lau
 {0} entri dilewati atau digabung karena tidak ada padanannya di Amber (misalnya laci, mouse virtual, layer tersembunyi, dan tombol scroll kedua).	ข้าม {0} รายการหรือรวมเข้าด้วยกัน เพราะ Amber ไม่มีรายการที่เทียบเท่า (เช่น ลิ้นชัก เมาส์เสมือน เลเยอร์ที่ซ่อนอยู่ และปุ่มเลื่อนที่สอง)
 Semua tombol berhasil diubah. Periksa posisinya di editor kontrol.	แปลงปุ่มทั้งหมดสำเร็จแล้ว ตรวจสอบตำแหน่งของปุ่มในตัวแก้ไขการควบคุม
 Layout ini berasal dari {0} dan diubah ke format Amber. {~1}	เลย์เอาต์นี้มาจาก {0} และถูกแปลงเป็นรูปแบบของ Amber {1}
-Log game AmberLauncher	ล็อกเกมของ AmberLauncher
+Log game RadeonLauncher	ล็อกเกมของ RadeonLauncher
 Bagikan log game	แชร์ล็อกเกม
-Log launcher AmberLauncher	ล็อกตัวเปิดเกมของ AmberLauncher
+Log launcher RadeonLauncher	ล็อกตัวเปิดเกมของ RadeonLauncher
 Bagikan log launcher	แชร์ล็อกตัวเปิดเกม
 Batal dan keluar	ยกเลิกและออก
 Ubah skin & jubah	เปลี่ยนสกินและเคป
@@ -157,7 +157,7 @@ Game belum bisa dimulai.	ยังเริ่มเกมไม่ได้
 Game belum bisa dimulai: {0}. Rincian ada di log launcher.	ยังเริ่มเกมไม่ได้: {0} ดูรายละเอียดในล็อกของตัวเปิดเกม
 Profil {0} ({1}) belum terpasang. Silakan tekan tombol UNDUH pada instance!	ยังไม่ได้ติดตั้งโปรไฟล์ {0} ({1}) กรุณากดปุ่มดาวน์โหลดที่ instance!
 {0} file library game hilang (unduhan belum lengkap atau terhapus). Tekan UNDUH pada instance ini untuk melengkapinya.	ไฟล์ไลบรารีเกม {0} ไฟล์หายไป (ดาวน์โหลดไม่สมบูรณ์หรือถูกลบ) กดดาวน์โหลดที่ instance นี้เพื่อทำให้ครบ
-Modpack ini membutuhkan Quilt, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	modpack นี้ต้องใช้ Quilt แต่ตอนนี้ AmberLauncher รองรับเฉพาะ Fabric, Forge และ NeoForge
+Modpack ini membutuhkan Quilt, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	modpack นี้ต้องใช้ Quilt แต่ตอนนี้ RadeonLauncher รองรับเฉพาะ Fabric, Forge และ NeoForge
 Daftar modpack terlalu besar	รายการ modpack ใหญ่เกินไป
 Gagal menyiapkan folder modpack	เตรียมโฟลเดอร์ modpack ไม่สำเร็จ
 Gagal menyimpan berkas modpack	บันทึกไฟล์ modpack ไม่สำเร็จ
@@ -207,10 +207,10 @@ Sebagian besar server online hanya menerima akun resmi, jadi akun offline biasan
 Di mana dunia dan mod disimpan? Cara mencadangkan	โลกและมอดเก็บไว้ที่ไหน วิธีสำรองข้อมูล
 Lihat lokasinya di Pengaturan > Tentang > Penyimpanan data ("Lokasi data").	ดูตำแหน่งได้ที่ การตั้งค่า > เกี่ยวกับ > ที่เก็บข้อมูล ("ตำแหน่งข้อมูล")
 Setiap instance punya folder sendiri. Tekan "Buka folder instance" di Ubah instance untuk menuju ke sana; dunia ada di folder saves.	แต่ละ instance มีโฟลเดอร์ของตัวเอง กด "เปิดโฟลเดอร์ instance" ใน แก้ไข instance เพื่อไปที่นั่น โลกอยู่ในโฟลเดอร์ saves
-Data di folder AmberLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	ข้อมูลในโฟลเดอร์ของ AmberLauncher เอง (Android/data) จะถูกลบไปพร้อมแอปเมื่อถอนการติดตั้ง ดังนั้นควรคัดลอกโลกที่สำคัญไปเก็บที่อื่นก่อน
+Data di folder RadeonLauncher sendiri (Android/data) ikut terhapus bila aplikasi dihapus, jadi salin dunia yang penting ke tempat lain lebih dulu.	ข้อมูลในโฟลเดอร์ของ RadeonLauncher เอง (Android/data) จะถูกลบไปพร้อมแอปเมื่อถอนการติดตั้ง ดังนั้นควรคัดลอกโลกที่สำคัญไปเก็บที่อื่นก่อน
 Bila datamu masih di folder nuxlauncher yang lama, tombol "Pindahkan" di Penyimpanan data memindahkannya ke Android/data tanpa izin akses semua file.	หากข้อมูลของคุณยังอยู่ในโฟลเดอร์ nuxlauncher เดิม ปุ่ม "ย้าย" ในที่เก็บข้อมูลจะย้ายไปที่ Android/data โดยไม่ต้องใช้สิทธิ์เข้าถึงไฟล์ทั้งหมด
 Buka Ubah instance > Mod & konten untuk mencari dan memasang mod, atau tambahkan file yang sudah kamu unduh.	เปิด แก้ไข instance > Mod และเนื้อหา เพื่อค้นหาและติดตั้งมอด หรือเพิ่มไฟล์ที่คุณดาวน์โหลดไว้แล้ว
-Berkas .jar atau .mrpack juga bisa dibuka langsung dengan AmberLauncher dari pengelola file.	ไฟล์ .jar หรือ .mrpack ยังเปิดตรงๆ ด้วย AmberLauncher จากตัวจัดการไฟล์ได้
+Berkas .jar atau .mrpack juga bisa dibuka langsung dengan RadeonLauncher dari pengelola file.	ไฟล์ .jar หรือ .mrpack ยังเปิดตรงๆ ด้วย RadeonLauncher จากตัวจัดการไฟล์ได้
 Pastikan mod cocok dengan versi Minecraft dan loader (Fabric atau Forge) instance itu.	ตรวจสอบว่ามอดตรงกับเวอร์ชัน Minecraft และ loader (Fabric หรือ Forge) ของ instance นั้น
 Pertanyaan yang sering muncul	คำถามที่พบบ่อย
 Unduhan atau pemasangan instance masih berjalan. Tunggu sampai selesai, lalu coba lagi.	การดาวน์โหลดหรือติดตั้ง instance ยังทำงานอยู่ รอให้เสร็จแล้วลองอีกครั้ง
@@ -243,8 +243,8 @@ Gagal memuat dari {0}	โหลดจาก {0} ไม่สำเร็จ
 Mod Rust: .hmod (konten, atau berkode native) dan .hnmod (mod native), bukan .jar Fabric atau Forge. Mod WebAssembly (mod.wasm) tidak jalan lagi di Rust. Mod .hnmod baru ikut di game setelah dikompilasi dari dalam game (Options > Mods > Compile). Modul bawaan hidup lewat saklar di daftar.	มอด Rust: .hmod (เนื้อหา หรือมีโค้ดเนทีฟ) และ .hnmod (มอดเนทีฟ) ไม่ใช่ไฟล์ .jar ของ Fabric หรือ Forge มอด WebAssembly (mod.wasm) ไม่ทำงานบน Rust อีกต่อไป มอด .hnmod จะมีผลในเกมหลังคอมไพล์จากในเกมเท่านั้น (Options > Mods > Compile) โมดูลที่มาพร้อมเกมเปิดด้วยสวิตช์ในรายการ
 Menggeser jari dari satu tombol ke tombol lain (mis. dari W ke D) langsung menekan tombol yang dilewati, tanpa mengangkat jari. Tombol pukul dan pakai tidak ikut.	การลากนิ้วจากปุ่มหนึ่งไปอีกปุ่ม (เช่น จาก W ไป D) จะกดปุ่มที่ผ่านระหว่างทางโดยไม่ต้องยกนิ้ว ปุ่มโจมตีและใช้ไม่รวมอยู่ด้วย
 Discord Rich Presence saat bermain	Discord Rich Presence ขณะเล่น
-Menampilkan AmberLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	แสดง AmberLauncher พร้อมเวอร์ชัน Minecraft และ loader (หรือเอนจิน Rust) บนโปรไฟล์ Discord ขณะที่คุณเล่น ชื่อ instance และบัญชีของคุณจะไม่ถูกแชร์ ต้องติดตั้งและเข้าสู่ระบบแอป Discord บนมือถือเครื่องนี้ ไม่ใช้การเข้าสู่ระบบหรือโทเค็น ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี มีผลตั้งแต่เกมครั้งถัดไป
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	ขณะที่ตัวเปิดเกมเปิดอยู่และคุณยังไม่ได้เล่น โปรไฟล์ Discord จะแสดง AmberLauncher พร้อมสถานะ กำลังเตรียมเกม มีผลเมื่อเปิดตัวเปิดเกมครั้งถัดไป ใช้ร่วมกับแอป Discord ที่คุณเข้าสู่ระบบอยู่แล้ว ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี
+Menampilkan RadeonLauncher beserta versi Minecraft dan loader (atau mesin Rust) di profil Discord saat bermain. Nama instance dan akunmu tidak ikut. Butuh aplikasi Discord terpasang dan sudah login di HP ini; tidak memakai login atau token. Tidak untuk pengguna di bawah 13 tahun. Berlaku mulai game berikutnya.	แสดง RadeonLauncher พร้อมเวอร์ชัน Minecraft และ loader (หรือเอนจิน Rust) บนโปรไฟล์ Discord ขณะที่คุณเล่น ชื่อ instance และบัญชีของคุณจะไม่ถูกแชร์ ต้องติดตั้งและเข้าสู่ระบบแอป Discord บนมือถือเครื่องนี้ ไม่ใช้การเข้าสู่ระบบหรือโทเค็น ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี มีผลตั้งแต่เกมครั้งถัดไป
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Menyiapkan game. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	ขณะที่ตัวเปิดเกมเปิดอยู่และคุณยังไม่ได้เล่น โปรไฟล์ Discord จะแสดง RadeonLauncher พร้อมสถานะ กำลังเตรียมเกม มีผลเมื่อเปิดตัวเปิดเกมครั้งถัดไป ใช้ร่วมกับแอป Discord ที่คุณเข้าสู่ระบบอยู่แล้ว ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี
 Jawaban untuk masalah yang sering muncul: game tertutup, FPS rendah, unduhan gagal, login, dan lokasi data.	คำตอบสำหรับปัญหาที่พบบ่อย: เกมปิดเอง FPS ต่ำ ดาวน์โหลดไม่สำเร็จ การเข้าสู่ระบบ และที่เก็บข้อมูล
 Sebagian file game belum terunduh ({~0}), biasanya karena koneksi terputus. Tekan UNDUH lagi: hanya file yang kurang yang diunduh ulang.	ยังดาวน์โหลดไฟล์เกมไม่ครบ ({0}) มักเกิดจากการเชื่อมต่อหลุด กดดาวน์โหลดอีกครั้ง จะดาวน์โหลดซ้ำเฉพาะไฟล์ที่ขาด
 {0} library	ไลบรารี {0} รายการ
@@ -276,7 +276,7 @@ Tidak bisa terhubung ke Ely.by. Periksa koneksi internet.	เชื่อมต�
 \u25b7 [Layar] Meminta {0} Hz (modeId={1})	▷ [หน้าจอ] กำลังขอ {0} Hz (modeId={1})
 \u25b7 [Layar] Gagal mengunci refresh rate: {0}	▷ [หน้าจอ] ล็อกอัตรารีเฟรชไม่สำเร็จ: {0}
 \u25b7 [Kontrol] Tombol layar disembunyikan otomatis: {~0}	▷ [การควบคุม] ซ่อนปุ่มบนหน้าจออัตโนมัติ: {0}
-[AmberLauncher] Menyiapkan environment JVM...	[AmberLauncher] กำลังเตรียมสภาพแวดล้อม JVM...
+[RadeonLauncher] Menyiapkan environment JVM...	[RadeonLauncher] กำลังเตรียมสภาพแวดล้อม JVM...
 [Amber Runtime] Mempersiapkan OpenJDK ({0})...	[Amber Runtime] กำลังเตรียม OpenJDK ({0})...
 [ERROR] Gagal mengekstrak OpenJDK {0}: {1}	[ERROR] แตกไฟล์ OpenJDK {0} ไม่สำเร็จ: {1}
 [ERROR] Gagal mengekstrak OpenJDK: {0}	[ERROR] แตกไฟล์ OpenJDK ไม่สำเร็จ: {0}
@@ -429,7 +429,7 @@ MEMUAT	กำลังโหลด
 Datapack	Datapack
 Tampilkan server yang dimainkan	แสดงเซิร์ฟเวอร์ที่กำลังเล่น
 Saat bermain di server multiplayer (loader Java), profil Discord menampilkan alamat servernya, misalnya Playing on mc.contoh.com. Siapa pun yang bisa melihat profilmu bisa melihat alamat itu. Alamat jaringan lokal tidak pernah ditampilkan. Alamat dibaca dari log game: setelah keluar dari server dengan sengaja, alamatnya bisa bertahan sampai kamu masuk server lain atau membuka dunia singleplayer. Dipakai bersama Discord Rich Presence saat bermain. Berlaku mulai game berikutnya.	เมื่อเล่นบนเซิร์ฟเวอร์ผู้เล่นหลายคน (loader Java) โปรไฟล์ Discord ของคุณจะแสดงที่อยู่เซิร์ฟเวอร์ เช่น Playing on mc.example.com ใครก็ตามที่เห็นโปรไฟล์ของคุณจะเห็นที่อยู่นั้น ที่อยู่ในเครือข่ายภายในจะไม่ถูกแสดงเลย ที่อยู่อ่านจากล็อกเกม: หลังจากออกจากเซิร์ฟเวอร์ด้วยตัวเอง ที่อยู่อาจค้างอยู่จนกว่าคุณจะเข้าเซิร์ฟเวอร์อื่นหรือเปิดโลกเล่นคนเดียว ใช้ร่วมกับ Discord Rich Presence ขณะเล่น มีผลตั้งแต่เกมครั้งถัดไป
-Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan AmberLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	ขณะที่ตัวเปิดเกมเปิดอยู่และคุณยังไม่ได้เริ่มเล่น โปรไฟล์ Discord ของคุณจะแสดง AmberLauncher พร้อมสถานะ Getting ready to play มีผลเมื่อเปิดตัวเปิดเกมครั้งถัดไป ใช้ร่วมกับแอป Discord ที่คุณเข้าสู่ระบบอยู่แล้ว ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี
+Saat launcher terbuka dan kamu belum bermain, profil Discord menampilkan RadeonLauncher dengan keterangan Getting ready to play. Berlaku saat launcher dibuka lagi. Dipakai bersama aplikasi Discord yang sudah login; tidak untuk pengguna di bawah 13 tahun.	ขณะที่ตัวเปิดเกมเปิดอยู่และคุณยังไม่ได้เริ่มเล่น โปรไฟล์ Discord ของคุณจะแสดง RadeonLauncher พร้อมสถานะ Getting ready to play มีผลเมื่อเปิดตัวเปิดเกมครั้งถัดไป ใช้ร่วมกับแอป Discord ที่คุณเข้าสู่ระบบอยู่แล้ว ไม่เหมาะกับผู้ใช้ที่อายุต่ำกว่า 13 ปี
 Perlihatkan aktivitas di launcher	แสดงกิจกรรมในตัวเปิดเกม
 Bantuan	ช่วยเหลือ
 Gagal mengunduh. {~0}	ดาวน์โหลดไม่สำเร็จ {0}

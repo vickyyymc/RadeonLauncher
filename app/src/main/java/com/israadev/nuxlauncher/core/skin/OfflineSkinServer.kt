@@ -170,7 +170,7 @@ class OfflineSkinServer {
                 path == "/" || path == "/api" -> {
                     // Yggdrasil metadata conforming to authlib-injector specification
                     val pem = exportPublicKeyToPEM()
-                    val json = """{"skinDomains":["127.0.0.1","localhost"],"meta":{"serverName":"AmberLauncher_Offline","implementationName":"AmberLauncher","implementationVersion":"1.0","feature.non_email_login":true},"signaturePublickey":"$pem"}"""
+                    val json = """{"skinDomains":["127.0.0.1","localhost"],"meta":{"serverName":"RadeonLauncher_Offline","implementationName":"RadeonLauncher","implementationVersion":"1.0","feature.non_email_login":true},"signaturePublickey":"$pem"}"""
                     sendResponse(output, 200, "application/json", json.toByteArray(Charsets.UTF_8))
                 }
                 path == "/status" -> {

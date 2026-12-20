@@ -3,7 +3,7 @@ Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan
 Komponen arsitektur bridge JNI native (ZLBridge), integrasi SDL3 surface, direct gamepad input, penanganan resolusi DNS, dan optimasi eksekusi OpenJDK mobile.	Componentes da arquitetura da ponte JNI nativa (ZLBridge), integra\u00e7\u00e3o da superf\u00edcie SDL3, entrada direta de gamepad, tratamento de resolu\u00e7\u00e3o de DNS e otimiza\u00e7\u00f5es para executar o OpenJDK em dispositivos m\u00f3veis.
 Proyek pionir peluncuran Minecraft Java Edition di Android. Menyediakan porting LWJGL 3, GLFW Stubs, AWT stubs, dan integrasi grafis renderer mobile.	O projeto pioneiro para executar o Minecraft Java Edition no Android. Fornece o port do LWJGL 3, stubs de GLFW e AWT e a integra\u00e7\u00e3o de renderizadores gr\u00e1ficos para dispositivos m\u00f3veis.
 NUX Launcher (sumber asal fork)	NUX Launcher (origem do fork)
-Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	O projeto original do qual o AmberLauncher \u00e9 um fork. C\u00f3digo aberto sob a GNU GPL-3.0.
+Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	O projeto original do qual o RadeonLauncher \u00e9 um fork. C\u00f3digo aberto sob a GNU GPL-3.0.
 Arsitektur runtime JVM, ZLBridge JNI, integrasi SDL3, direct gamepad, dan optimasi Android	Arquitetura do runtime da JVM, ZLBridge JNI, integra\u00e7\u00e3o do SDL3, gamepad direto e otimiza\u00e7\u00f5es para Android
 Mesin peluncuran Java Minecraft Android, LWJGL 3 Android Natives, GLFW Stub	Motor de execu\u00e7\u00e3o do Minecraft Java no Android, bin\u00e1rios nativos do LWJGL 3 para Android e stub do GLFW
 Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+	Tradutor moderno de OpenGL 4.0 para OpenGL ES 3.2 para o Minecraft 1.17+
@@ -19,15 +19,15 @@ Viewer interaktif 3D skin & jubah Minecraft berbasis WebGL	Visualizador 3D inter
 Klien HTTP jaringan performa tinggi	Cliente HTTP de rede de alto desempenho
 Ringkasan	Resumo
 Pustaka ({0})	Bibliotecas ({0})
-Tentang AmberLauncher	Sobre o AmberLauncher
+Tentang RadeonLauncher	Sobre o RadeonLauncher
 Peluncur Minecraft Java untuk Android, ringan dan sederhana.	Um launcher de Minecraft Java para Android, leve e simples.
-AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	O AmberLauncher \u00e9 um launcher independente, modificado a partir do NUX Launcher, que por sua vez deriva do Zalith Launcher 2 e do PojavLauncher. Este aplicativo n\u00e3o \u00e9 um aplicativo oficial da equipe do Zalith Launcher, do NUX Launcher nem da Mojang Studios.
+RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	O RadeonLauncher \u00e9 um launcher independente, modificado a partir do NUX Launcher, que por sua vez deriva do Zalith Launcher 2 e do PojavLauncher. Este aplicativo n\u00e3o \u00e9 um aplicativo oficial da equipe do Zalith Launcher, do NUX Launcher nem da Mojang Studios.
 Proyek dan hak cipta	Projetos e direitos autorais
 Penafian Minecraft	Aviso sobre o Minecraft
 Bukan produk resmi Minecraft. Tidak disetujui oleh atau terkait dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang milik Mojang AB / Microsoft Corporation. Seluruh aset game diunduh langsung dari server distribusi resmi Mojang.	N\u00e3o \u00e9 um produto oficial do Minecraft. N\u00e3o \u00e9 aprovado pela Mojang Studios nem pela Microsoft, nem est\u00e1 associado a elas. Minecraft \u00e9 uma marca registrada da Mojang AB / Microsoft Corporation. Todos os recursos do jogo s\u00e3o baixados diretamente dos servidores de distribui\u00e7\u00e3o oficiais da Mojang.
 Pustaka open source	Bibliotecas de c\u00f3digo aberto
 Ketuk untuk membuka halaman proyeknya.	Toque para abrir a p\u00e1gina do projeto.
-Lisensi yang menaungi AmberLauncher.	A licen\u00e7a que ampara o AmberLauncher.
+Lisensi yang menaungi RadeonLauncher.	A licen\u00e7a que ampara o RadeonLauncher.
 Proyek ini dilisensikan di bawah ketentuan GNU General Public License versi 3.0.	Este projeto \u00e9 licenciado sob os termos da GNU General Public License vers\u00e3o 3.0.
 Empat kebebasan perangkat lunak bebas	As quatro liberdades do software livre
 Kebebasan untuk menjalankan program untuk keperluan apa pun.	A liberdade de executar o programa para qualquer finalidade.

@@ -55,7 +55,7 @@ import com.israadev.nuxlauncher.ui.theme.Amber
 import kotlin.math.roundToInt
 
 /**
- * Bahan dasar gaya AmberLauncher untuk dialog dan panel di dalam game. Semuanya digambar langsung
+ * Bahan dasar gaya RadeonLauncher untuk dialog dan panel di dalam game. Semuanya digambar langsung
  * di kanvas, tanpa ripple, tanpa blur, dan status tekan dibaca hanya saat menggambar, jadi
  * menyentuh sesuatu di menu tidak menyusun ulang layar sementara game masih berjalan.
  */

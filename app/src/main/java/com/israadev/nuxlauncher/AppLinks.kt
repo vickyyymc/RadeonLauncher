@@ -17,12 +17,12 @@ object AppLinks {
      */
     const val DISCORD_URL = "https://discord.gg/NHNf9T4kuf"
 
-    /** Akun TikTok AmberLauncher (ikon di dialog Tentang). Kalau dikosongkan, ikonnya otomatis disembunyikan. */
+    /** Akun TikTok RadeonLauncher (ikon di dialog Tentang). Kalau dikosongkan, ikonnya otomatis disembunyikan. */
     const val TIKTOK_URL = "https://www.tiktok.com/@itsvynzz_"
 
     /**
      * Repo GitHub tempat rilis APK diterbitkan ("pemilik/nama"). Dipakai pengecek pembaruan
      * (core/update/UpdateChecker) untuk membaca daftar Release.
      */
-    const val GITHUB_REPO = "ItsVynzzzz/AmberLauncher"
+    const val GITHUB_REPO = "ItsVynzzzz/RadeonLauncher"
 }

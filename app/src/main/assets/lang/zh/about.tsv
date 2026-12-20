@@ -3,7 +3,7 @@ Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan
 Komponen arsitektur bridge JNI native (ZLBridge), integrasi SDL3 surface, direct gamepad input, penanganan resolusi DNS, dan optimasi eksekusi OpenJDK mobile.	原生 JNI 桥接架构（ZLBridge）、SDL3 表面集成、直连手柄输入、DNS 解析处理，以及移动端 OpenJDK 运行优化。
 Proyek pionir peluncuran Minecraft Java Edition di Android. Menyediakan porting LWJGL 3, GLFW Stubs, AWT stubs, dan integrasi grafis renderer mobile.	在 Android 上运行 Minecraft Java 版的先驱项目。提供 LWJGL 3 移植、GLFW 存根、AWT 存根以及移动端图形渲染器集成。
 NUX Launcher (sumber asal fork)	NUX Launcher（分支的原始来源）
-Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	AmberLauncher 所派生的原始项目。基于 GNU GPL-3.0 开源。
+Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	RadeonLauncher 所派生的原始项目。基于 GNU GPL-3.0 开源。
 Arsitektur runtime JVM, ZLBridge JNI, integrasi SDL3, direct gamepad, dan optimasi Android	JVM 运行时架构、ZLBridge JNI、SDL3 集成、直连手柄，以及 Android 优化
 Mesin peluncuran Java Minecraft Android, LWJGL 3 Android Natives, GLFW Stub	Android 版 Minecraft Java 启动引擎、LWJGL 3 Android 原生库、GLFW 存根
 Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+	面向 Minecraft 1.17+ 的现代 OpenGL 4.0 到 OpenGL ES 3.2 转换器
@@ -19,15 +19,15 @@ Viewer interaktif 3D skin & jubah Minecraft berbasis WebGL	基于 WebGL 的 Mine
 Klien HTTP jaringan performa tinggi	高性能 HTTP 网络客户端
 Ringkasan	概览
 Pustaka ({0})	库（{0}）
-Tentang AmberLauncher	关于 AmberLauncher
+Tentang RadeonLauncher	关于 RadeonLauncher
 Peluncur Minecraft Java untuk Android, ringan dan sederhana.	适用于 Android 的 Minecraft Java 启动器，轻巧简洁。
-AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	AmberLauncher 是基于 NUX Launcher 修改而成的独立启动器，而 NUX Launcher 本身源自 Zalith Launcher 2 和 PojavLauncher。本应用不是 Zalith Launcher Team、NUX Launcher 或 Mojang Studios 的官方应用。
+RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	RadeonLauncher 是基于 NUX Launcher 修改而成的独立启动器，而 NUX Launcher 本身源自 Zalith Launcher 2 和 PojavLauncher。本应用不是 Zalith Launcher Team、NUX Launcher 或 Mojang Studios 的官方应用。
 Proyek dan hak cipta	项目与版权
 Penafian Minecraft	Minecraft 免责声明
 Bukan produk resmi Minecraft. Tidak disetujui oleh atau terkait dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang milik Mojang AB / Microsoft Corporation. Seluruh aset game diunduh langsung dari server distribusi resmi Mojang.	非 Minecraft 官方产品。未获 Mojang Studios 或 Microsoft 批准，也与其无关联。Minecraft 是 Mojang AB / Microsoft Corporation 的商标。所有游戏资源均直接从 Mojang 官方分发服务器下载。
 Pustaka open source	开源库
 Ketuk untuk membuka halaman proyeknya.	点按以打开其项目页面。
-Lisensi yang menaungi AmberLauncher.	适用于 AmberLauncher 的许可证。
+Lisensi yang menaungi RadeonLauncher.	适用于 RadeonLauncher 的许可证。
 Proyek ini dilisensikan di bawah ketentuan GNU General Public License versi 3.0.	本项目依据 GNU 通用公共许可证第 3 版的条款授权。
 Empat kebebasan perangkat lunak bebas	自由软件的四项自由
 Kebebasan untuk menjalankan program untuk keperluan apa pun.	为任何目的运行程序的自由。

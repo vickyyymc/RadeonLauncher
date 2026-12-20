@@ -1180,7 +1180,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     /**
-     * AmberLauncher: GameActivity dikunci sensorLandscape di manifest dan seluruh UI-nya (kontrol,
+     * RadeonLauncher: GameActivity dikunci sensorLandscape di manifest dan seluruh UI-nya (kontrol,
      * menu, perekam layar) dirancang landscape. SDL3 di Minecraft 26.x memanggil ini setiap kali
      * jendela dibuat; versi bawaan SDL lalu menimpa orientasi Activity sesuai ukuran jendela atau
      * hint (SENSOR_PORTRAIT bila lebar <= tinggi, USER_LANDSCAPE yang ikut kunci rotasi pengguna,
@@ -1209,7 +1209,7 @@ public class SDLActivity extends Activity implements View.OnSystemUiVisibilityCh
     }
 
     /**
-     * AmberLauncher: onCreate() SDLActivity asli mengirim orientasi bawaan layar dan rotasi saat
+     * RadeonLauncher: onCreate() SDLActivity asli mengirim orientasi bawaan layar dan rotasi saat
      * ini ke SDL, tetapi launcher tidak memakai onCreate itu sehingga SDL3 tidak pernah tahu
      * (orientasi bawaan UNKNOWN; di tablet/HP layar-landscape-alami orientasinya terbaca terbalik).
      * Dipanggil sekali begitu JNI SDL siap.

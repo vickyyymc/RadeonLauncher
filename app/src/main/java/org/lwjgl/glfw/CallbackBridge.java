@@ -93,7 +93,7 @@ public class CallbackBridge {
     @Keep
     public static boolean notifyLauncher(int type, int... action) {
         if (action == null || action.length == 0) {
-            LoggerBridge.append("AmberLauncher: SDL notification has no action");
+            LoggerBridge.append("RadeonLauncher: SDL notification has no action");
             return false;
         }
         switch (type) {
@@ -103,13 +103,13 @@ public class CallbackBridge {
                         return true;
                     }
                     try {
-                        LoggerBridge.append("AmberLauncher: loading SDL3");
+                        LoggerBridge.append("RadeonLauncher: loading SDL3");
                         System.loadLibrary("SDL3");
-                        LoggerBridge.append("AmberLauncher: loading SDL2");
+                        LoggerBridge.append("RadeonLauncher: loading SDL2");
                         System.loadLibrary("SDL2");
-                        LoggerBridge.append("AmberLauncher: setting up SDL JNI");
+                        LoggerBridge.append("RadeonLauncher: setting up SDL JNI");
                         SdlBridge.setupJNI();
-                        LoggerBridge.append("AmberLauncher: binding SDL surface");
+                        LoggerBridge.append("RadeonLauncher: binding SDL surface");
                         SdlBridge.setSdlEnabled(true);
                         // SDL harus tahu orientasi bawaan layar + rotasi saat ini sebelum jendela dibuat
                         SDLActivity.sendInitialOrientation();
@@ -120,14 +120,14 @@ public class CallbackBridge {
                                 surface.nativeResize(windowWidth, windowHeight);
                             }
                         }
-                        LoggerBridge.append("AmberLauncher: SDL support enabled!");
+                        LoggerBridge.append("RadeonLauncher: SDL support enabled!");
                         return true;
                     } catch (Throwable e) {
                         SdlBridge.setSdlEnabled(false);
                         SdlBridge.clearSdlInitialized();
                         StringWriter trace = new StringWriter();
                         e.printStackTrace(new PrintWriter(trace));
-                        LoggerBridge.append("AmberLauncher: SDL launcher integration is unavailable:\n" + trace);
+                        LoggerBridge.append("RadeonLauncher: SDL launcher integration is unavailable:\n" + trace);
                     }
                 }
                 break;
@@ -293,7 +293,7 @@ public class CallbackBridge {
                 try {
                     surface.nativeResize(w, h);
                 } catch (Throwable t) {
-                    LoggerBridge.append("AmberLauncher: gagal meneruskan ukuran jendela ke SDL: " + t);
+                    LoggerBridge.append("RadeonLauncher: gagal meneruskan ukuran jendela ke SDL: " + t);
                 }
             }
         }

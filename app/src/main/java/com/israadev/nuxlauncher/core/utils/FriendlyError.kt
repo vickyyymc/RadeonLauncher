@@ -72,7 +72,7 @@ object FriendlyError {
     }
 
     private fun header(): String =
-        "AmberLauncher ${BuildConfig.VERSION_NAME}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}"
+        "RadeonLauncher ${BuildConfig.VERSION_NAME}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}), ${Build.MANUFACTURER} ${Build.MODEL}"
 
     private fun buildDetail(chain: List<Throwable>): String {
         val sb = StringBuilder(header()).append('\n')

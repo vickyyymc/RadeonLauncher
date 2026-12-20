@@ -7,7 +7,7 @@ import java.io.File
  * hanya menyuplai folder-folder kandidat dan menyimpan hasilnya.
  *
  * Ada dua mode, disimpan di satu berkas penunjuk kecil di penyimpanan internal aplikasi:
- *  - [MODE_NEW]: folder milik AmberLauncher sendiri di Android/data (tanpa izin akses semua file).
+ *  - [MODE_NEW]: folder milik RadeonLauncher sendiri di Android/data (tanpa izin akses semua file).
  *  - [MODE_LEGACY]: lokasi lama (folder nuxlauncher di penyimpanan utama, atau cadangannya), dipakai
  *    pengguna lama sampai mereka memindahkan datanya.
  *

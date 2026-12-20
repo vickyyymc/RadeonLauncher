@@ -30,7 +30,7 @@ import com.israadev.nuxlauncher.core.settings.SettingsManager
 import kotlinx.coroutines.launch
 
 /**
- * Gerak antarmuka AmberLauncher: sedikit, singkat, dan murah, supaya launcher terasa hidup tanpa membebani HP low end.
+ * Gerak antarmuka RadeonLauncher: sedikit, singkat, dan murah, supaya launcher terasa hidup tanpa membebani HP low end.
  *
  * Aturan yang dijaga semua gerak di sini:
  * - Hanya mengubah transparansi, geseran, dan skala lewat graphicsLayer. Itu dikerjakan saat menggambar (tanpa

@@ -34,7 +34,7 @@ fun StorageSettingsSection() {
     if (legacy) {
         SettingActionRow(
             title = "Pindahkan ke Android/data",
-            desc = "Pindahkan data ke folder AmberLauncher sendiri tanpa izin akses semua file. " +
+            desc = "Pindahkan data ke folder RadeonLauncher sendiri tanpa izin akses semua file. " +
                 "Untung-ruginya dijelaskan dulu sebelum dimulai, dan bisa dibatalkan.",
             actionLabel = "Pindahkan",
             onClick = { StorageMigrationRunner.offer(context) }
@@ -42,7 +42,7 @@ fun StorageSettingsSection() {
     } else {
         SettingRowText(
             title = "Penyimpanan aplikasi",
-            desc = "Data disimpan di folder AmberLauncher sendiri (Android/data). " +
+            desc = "Data disimpan di folder RadeonLauncher sendiri (Android/data). " +
                 "Data ikut terhapus bila aplikasi dihapus, jadi cadangkan dunia yang penting."
         )
     }

@@ -3,7 +3,7 @@ Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan
 Komponen arsitektur bridge JNI native (ZLBridge), integrasi SDL3 surface, direct gamepad input, penanganan resolusi DNS, dan optimasi eksekusi OpenJDK mobile.	Th\u00e0nh ph\u1ea7n ki\u1ebfn tr\u00fac c\u1ea7u n\u1ed1i JNI g\u1ed1c (ZLBridge), t\u00edch h\u1ee3p b\u1ec1 m\u1eb7t SDL3, nh\u1eadp li\u1ec7u tay c\u1ea7m tr\u1ef1c ti\u1ebfp, x\u1eed l\u00fd ph\u00e2n gi\u1ea3i DNS v\u00e0 t\u1ed1i \u01b0u th\u1ef1c thi OpenJDK tr\u00ean di \u0111\u1ed9ng.
 Proyek pionir peluncuran Minecraft Java Edition di Android. Menyediakan porting LWJGL 3, GLFW Stubs, AWT stubs, dan integrasi grafis renderer mobile.	D\u1ef1 \u00e1n ti\u00ean phong ch\u1ea1y Minecraft Java Edition tr\u00ean Android. Cung c\u1ea5p b\u1ea3n port LWJGL 3, GLFW stubs, AWT stubs v\u00e0 t\u00edch h\u1ee3p tr\u00ecnh k\u1ebft xu\u1ea5t \u0111\u1ed3 h\u1ecda di \u0111\u1ed9ng.
 NUX Launcher (sumber asal fork)	NUX Launcher (ngu\u1ed3n g\u1ed1c c\u1ee7a b\u1ea3n fork)
-Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	D\u1ef1 \u00e1n g\u1ed1c m\u00e0 AmberLauncher \u0111\u01b0\u1ee3c fork t\u1eeb \u0111\u00f3. M\u00e3 ngu\u1ed3n m\u1edf theo GNU GPL-3.0.
+Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.	D\u1ef1 \u00e1n g\u1ed1c m\u00e0 RadeonLauncher \u0111\u01b0\u1ee3c fork t\u1eeb \u0111\u00f3. M\u00e3 ngu\u1ed3n m\u1edf theo GNU GPL-3.0.
 Arsitektur runtime JVM, ZLBridge JNI, integrasi SDL3, direct gamepad, dan optimasi Android	Ki\u1ebfn tr\u00fac runtime JVM, ZLBridge JNI, t\u00edch h\u1ee3p SDL3, tay c\u1ea7m tr\u1ef1c ti\u1ebfp v\u00e0 t\u1ed1i \u01b0u cho Android
 Mesin peluncuran Java Minecraft Android, LWJGL 3 Android Natives, GLFW Stub	C\u00f4ng c\u1ee5 kh\u1edfi ch\u1ea1y Minecraft Java tr\u00ean Android, LWJGL 3 Android natives, GLFW stub
 Penerjemah modern OpenGL 4.0 ke OpenGL ES 3.2 untuk Minecraft 1.17+	Tr\u00ecnh d\u1ecbch OpenGL 4.0 hi\u1ec7n \u0111\u1ea1i sang OpenGL ES 3.2 cho Minecraft 1.17+
@@ -19,15 +19,15 @@ Viewer interaktif 3D skin & jubah Minecraft berbasis WebGL	Tr\u00ecnh xem 3D t\u
 Klien HTTP jaringan performa tinggi	\u1ee8ng d\u1ee5ng kh\u00e1ch m\u1ea1ng HTTP hi\u1ec7u n\u0103ng cao
 Ringkasan	T\u00f3m t\u1eaft
 Pustaka ({0})	Th\u01b0 vi\u1ec7n ({0})
-Tentang AmberLauncher	Gi\u1edbi thi\u1ec7u AmberLauncher
+Tentang RadeonLauncher	Gi\u1edbi thi\u1ec7u RadeonLauncher
 Peluncur Minecraft Java untuk Android, ringan dan sederhana.	Launcher Minecraft Java cho Android, nh\u1eb9 v\u00e0 \u0111\u01a1n gi\u1ea3n.
-AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	AmberLauncher l\u00e0 launcher \u0111\u1ed9c l\u1eadp \u0111\u01b0\u1ee3c ch\u1ec9nh s\u1eeda t\u1eeb NUX Launcher, v\u1ed1n b\u1eaft ngu\u1ed3n t\u1eeb Zalith Launcher 2 v\u00e0 PojavLauncher. \u1ee8ng d\u1ee5ng n\u00e0y kh\u00f4ng ph\u1ea3i \u1ee9ng d\u1ee5ng ch\u00ednh th\u1ee9c c\u1ee7a Zalith Launcher Team, NUX Launcher hay Mojang Studios.
+RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.	RadeonLauncher l\u00e0 launcher \u0111\u1ed9c l\u1eadp \u0111\u01b0\u1ee3c ch\u1ec9nh s\u1eeda t\u1eeb NUX Launcher, v\u1ed1n b\u1eaft ngu\u1ed3n t\u1eeb Zalith Launcher 2 v\u00e0 PojavLauncher. \u1ee8ng d\u1ee5ng n\u00e0y kh\u00f4ng ph\u1ea3i \u1ee9ng d\u1ee5ng ch\u00ednh th\u1ee9c c\u1ee7a Zalith Launcher Team, NUX Launcher hay Mojang Studios.
 Proyek dan hak cipta	D\u1ef1 \u00e1n v\u00e0 b\u1ea3n quy\u1ec1n
 Penafian Minecraft	Tuy\u00ean b\u1ed1 mi\u1ec5n tr\u1eeb v\u1ec1 Minecraft
 Bukan produk resmi Minecraft. Tidak disetujui oleh atau terkait dengan Mojang Studios atau Microsoft. Minecraft adalah merek dagang milik Mojang AB / Microsoft Corporation. Seluruh aset game diunduh langsung dari server distribusi resmi Mojang.	Kh\u00f4ng ph\u1ea3i s\u1ea3n ph\u1ea9m ch\u00ednh th\u1ee9c c\u1ee7a Minecraft. Kh\u00f4ng \u0111\u01b0\u1ee3c Mojang Studios ho\u1eb7c Microsoft ch\u1ea5p thu\u1eadn hay li\u00ean k\u1ebft. Minecraft l\u00e0 nh\u00e3n hi\u1ec7u c\u1ee7a Mojang AB / Microsoft Corporation. To\u00e0n b\u1ed9 t\u00e0i nguy\u00ean game \u0111\u01b0\u1ee3c t\u1ea3i tr\u1ef1c ti\u1ebfp t\u1eeb m\u00e1y ch\u1ee7 ph\u00e2n ph\u1ed1i ch\u00ednh th\u1ee9c c\u1ee7a Mojang.
 Pustaka open source	Th\u01b0 vi\u1ec7n m\u00e3 ngu\u1ed3n m\u1edf
 Ketuk untuk membuka halaman proyeknya.	Ch\u1ea1m \u0111\u1ec3 m\u1edf trang c\u1ee7a d\u1ef1 \u00e1n.
-Lisensi yang menaungi AmberLauncher.	Gi\u1ea5y ph\u00e9p \u00e1p d\u1ee5ng cho AmberLauncher.
+Lisensi yang menaungi RadeonLauncher.	Gi\u1ea5y ph\u00e9p \u00e1p d\u1ee5ng cho RadeonLauncher.
 Proyek ini dilisensikan di bawah ketentuan GNU General Public License versi 3.0.	D\u1ef1 \u00e1n n\u00e0y \u0111\u01b0\u1ee3c c\u1ea5p ph\u00e9p theo c\u00e1c \u0111i\u1ec1u kho\u1ea3n c\u1ee7a GNU General Public License phi\u00ean b\u1ea3n 3.0.
 Empat kebebasan perangkat lunak bebas	B\u1ed1n quy\u1ec1n t\u1ef1 do thi\u1ebft y\u1ebfu c\u1ee7a ph\u1ea7n m\u1ec1m
 Kebebasan untuk menjalankan program untuk keperluan apa pun.	Quy\u1ec1n t\u1ef1 do ch\u1ea1y ch\u01b0\u01a1ng tr\u00ecnh cho b\u1ea5t k\u1ef3 m\u1ee5c \u0111\u00edch n\u00e0o.

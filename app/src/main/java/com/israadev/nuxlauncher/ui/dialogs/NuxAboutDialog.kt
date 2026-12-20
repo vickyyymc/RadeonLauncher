@@ -85,11 +85,11 @@ private data class OpenSourceLibrary(
 
 private val PROJECTS = listOf(
     AboutProject(
-        title = "AmberLauncher",
+        title = "RadeonLauncher",
         copyright = "$COPY 2026 ItsVynzzzz",
         license = "GNU General Public License v3.0 (GPL-3.0)",
         description = "Peluncur ini. Kode sumbernya terbuka dan boleh dipelajari, diubah, dan dibagikan lagi dengan syarat GPL-3.0 yang sama.",
-        url = "https://github.com/ItsVynzzzz/AmberLauncher"
+        url = "https://github.com/ItsVynzzzz/RadeonLauncher"
     ),
     AboutProject(
         title = "Zalith Launcher 2",
@@ -109,7 +109,7 @@ private val PROJECTS = listOf(
         title = "NUX Launcher (sumber asal fork)",
         copyright = "$COPY 2026 IsraaDeveloper & Contributors",
         license = "GNU General Public License v3.0 (GPL-3.0)",
-        description = "Proyek asal yang di-fork oleh AmberLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.",
+        description = "Proyek asal yang di-fork oleh RadeonLauncher. Kode sumber terbuka di bawah GNU GPL-3.0.",
         url = "https://github.com/IsraaDeveloper/nuxlabs"
     )
 )
@@ -378,13 +378,13 @@ private fun AboutContent(
 @Composable
 private fun OverviewTab(onOpen: (String) -> Unit, columns: Int) {
     AboutTitle(
-        title = "Tentang AmberLauncher",
+        title = "Tentang RadeonLauncher",
         subtitle = "Peluncur Minecraft Java untuk Android, ringan dan sederhana.",
         trailing = { SocialLinks(onOpen) }
     )
     AboutNotice(
         title = "Unofficial Modified Version",
-        body = "AmberLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.",
+        body = "RadeonLauncher adalah peluncur independen hasil modifikasi dari NUX Launcher, yang sendirinya berasal dari Zalith Launcher 2 dan PojavLauncher. Aplikasi ini bukan aplikasi resmi Zalith Launcher Team, NUX Launcher, maupun Mojang Studios.",
         highlight = true
     )
     Column {
@@ -438,7 +438,7 @@ private fun LibrariesTab(onOpen: (String) -> Unit, columns: Int) {
 private fun LicenseTab(onOpen: (String) -> Unit) {
     AboutTitle(
         title = "GNU GPL-3.0",
-        subtitle = "Lisensi yang menaungi AmberLauncher."
+        subtitle = "Lisensi yang menaungi RadeonLauncher."
     )
     AmberPanel {
         Text(
@@ -538,7 +538,7 @@ private fun BrandCard(version: String) {
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "AmberLauncher",
+                    text = "RadeonLauncher",
                     color = AmberUi.Text,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Black,

@@ -48,7 +48,7 @@ object CrashUtils {
     fun shareLogFile(
         context: Context,
         file: File,
-        subjectPrefix: String = "Log Crash AmberLauncher",
+        subjectPrefix: String = "Log Crash RadeonLauncher",
         chooserTitle: String = "Bagikan Log Crash"
     ) {
         try {

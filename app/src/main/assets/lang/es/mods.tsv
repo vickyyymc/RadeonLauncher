@@ -118,7 +118,7 @@ Mengekstrak konfigurasi modpack...	Extrayendo la configuraci\u00f3n del modpack.
 Mengekstrak file arsip modpack...	Extrayendo los archivos del modpack...
 Selesai! {0} mod berhasil dipasang.	\u00a1Listo! {0} mods instalados.
 Selesai dengan catatan: {0} mod terpasang, {1} file gagal atau dilewati. Coba pasang ulang bila ada mod yang kurang.	Terminado con avisos: {0} mods instalados, {1} archivos fallaron o se omitieron. Vuelve a instalar si falta alg\u00fan mod.
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric.	Este modpack requiere {0}, pero AmberLauncher por ahora solo es compatible con Fabric.
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric.	Este modpack requiere {0}, pero RadeonLauncher por ahora solo es compatible con Fabric.
 Modpack ini membutuhkan Fabric. Buat instance Fabric dulu, lalu pasang modpack di instance itu.	Este modpack requiere Fabric. Crea primero una instancia de Fabric y luego instala el modpack en ella.
 Modpack ini untuk Minecraft {0}, sedangkan instance ini memakai {1}. Pilih atau buat instance dengan versi yang sama.	Este modpack es para Minecraft {0}, pero esta instancia usa {1}. Elige o crea una instancia con la misma versi\u00f3n.
 Alamat unduhan ditolak karena tidak memakai HTTPS	Direcci\u00f3n de descarga rechazada porque no usa HTTPS
@@ -127,7 +127,7 @@ Body stream kosong	Flujo de datos vac\u00edo
 Gagal menyimpan file unduhan	No se pudo guardar el archivo descargado
 Berkas {0} rusak atau berubah di jalan (sidik jari tidak cocok), jadi tidak dipasang.	El archivo {0} est\u00e1 da\u00f1ado o se alter\u00f3 durante la descarga (la huella no coincide), as\u00ed que no se instal\u00f3.
 Isi modpack terlalu besar, pemasangan dibatalkan.	El contenido del modpack es demasiado grande, se cancel\u00f3 la instalaci\u00f3n.
-Modpack ini membutuhkan {0}, sedangkan AmberLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Este modpack requiere {0}, pero AmberLauncher por ahora solo es compatible con Fabric, Forge y NeoForge.
+Modpack ini membutuhkan {0}, sedangkan RadeonLauncher saat ini hanya mendukung Fabric, Forge, dan NeoForge.	Este modpack requiere {0}, pero RadeonLauncher por ahora solo es compatible con Fabric, Forge y NeoForge.
 Modpack ini membutuhkan Forge. Buat instance Forge dulu, lalu pasang modpack di instance itu.	Este modpack requiere Forge. Crea primero una instancia de Forge y luego instala el modpack en ella.
 Modpack ini membutuhkan NeoForge. Buat instance NeoForge dulu, lalu pasang modpack di instance itu.	Este modpack requiere NeoForge. Crea primero una instancia de NeoForge y luego instala el modpack en ella.
 # Tampilan baru layar Mod: filter, sumber, dan label kartu

@@ -247,7 +247,7 @@ object ForgeService {
     private fun httpGet(url: String): String {
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "AmberLauncher/1.0 (Android)")
+            .header("User-Agent", "RadeonLauncher/1.0 (Android)")
             .build()
         FabricService.client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code} dari $url")

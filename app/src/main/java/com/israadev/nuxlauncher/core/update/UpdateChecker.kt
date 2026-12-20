@@ -76,7 +76,7 @@ object UpdateChecker {
         val cache = UpdateStore.readCache(app)?.takeIf { isReadable(it.body) }
         val url = "https://api.github.com/repos/${AppLinks.GITHUB_REPO}/releases?per_page=$PER_PAGE"
 
-        when (val fetched = ReleaseFetcher.fetch(client, url, "AmberLauncher/$name", cache?.etag)) {
+        when (val fetched = ReleaseFetcher.fetch(client, url, "RadeonLauncher/$name", cache?.etag)) {
             is ReleaseFetcher.Result.Fresh -> {
                 val evaluation = try {
                     ReleaseParser.evaluateJson(fetched.body, current, wants32BitApk())
