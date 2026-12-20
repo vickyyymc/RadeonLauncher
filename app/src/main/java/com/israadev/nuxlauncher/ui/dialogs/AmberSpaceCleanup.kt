@@ -208,7 +208,7 @@ private fun ReportBody(report: SpaceCleaner.Report, onDelete: (SpaceCleaner.Item
     if (report.rust.isNotEmpty() || report.data.isNotEmpty() || report.app.isNotEmpty()) {
         SectionTitle("Rincian isi folder (hanya untuk dilihat)", topPadding = 20)
         FolderList("Data mesin Rust", report.rust)
-        FolderList("Data Amber", report.data)
+        FolderList("Data RadeonLauncher", report.data)
         FolderList("Folder aplikasi", report.app)
     }
 }
