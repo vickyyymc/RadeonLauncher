@@ -138,7 +138,7 @@ fun NuxInstanceControlsDialog(
                 if (StarlingEngine.isEngine(instance.loader)) {
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "Mesin Rust memakai layout ini hanya bila \"Kontrol Amber\" menyala di Pengaturan.",
+                        text = "Mesin Rust memakai layout ini hanya bila \"Kontrol Radeon\" menyala di Pengaturan.",
                         color = AmberUi.TextDim,
                         fontSize = 12.sp,
                         lineHeight = 16.sp
