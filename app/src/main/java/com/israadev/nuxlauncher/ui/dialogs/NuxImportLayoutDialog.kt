@@ -56,12 +56,12 @@ fun NuxImportLayoutDialog(
         if (sourceName.isNotEmpty()) {
             // Diterjemahkan dulu sendiri: kalau digabung ke kalimat di bawah, pola "{0} entri dilewati..." bisa ikut menelan kalimat induknya.
             val note = Tr.t(if (skipped > 0) {
-                "$skipped entri dilewati atau digabung karena tidak ada padanannya di Amber (misalnya laci, mouse virtual, layer tersembunyi, dan tombol scroll kedua)."
+                "$skipped entri dilewati atau digabung karena tidak ada padanannya di RadeonLauncher (misalnya laci, mouse virtual, layer tersembunyi, dan tombol scroll kedua)."
             } else {
                 "Semua tombol berhasil diubah. Periksa posisinya di editor kontrol."
             })
             Text(
-                text = "Layout ini berasal dari $sourceName dan diubah ke format Amber. $note",
+                text = "Layout ini berasal dari $sourceName dan diubah ke format Radeon. $note",
                 color = Amber.TextDim,
                 fontSize = 14.sp,
                 lineHeight = 21.sp,
