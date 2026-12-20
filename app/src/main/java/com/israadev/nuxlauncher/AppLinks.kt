@@ -15,7 +15,7 @@ object AppLinks {
      * membuka tautan di peramban. Tautan undangan ini dibuat tanpa masa berlaku; kalau diganti,
      * cukup ubah di sini. Kalau dikosongkan, ikonnya otomatis disembunyikan.
      */
-    const val SALURANWA_URL = "https://whatsapp.com/channel/0029VbCaAOfI7BeNrg5u8q1w"
+    const val DISCORD_URL = "https://whatsapp.com/channel/0029VbCaAOfI7BeNrg5u8q1w"
 
     /** Akun TikTok RadeonLauncher (ikon di dialog Tentang). Kalau dikosongkan, ikonnya otomatis disembunyikan. */
     const val TIKTOK_URL = "https://www.tiktok.com/@v_forvickyy?_r=1&_t=ZS-9CNlRefusTd"
