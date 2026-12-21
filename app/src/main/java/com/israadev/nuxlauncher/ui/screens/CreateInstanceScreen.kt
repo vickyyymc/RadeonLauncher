@@ -199,7 +199,7 @@ fun CreateInstanceScreen(
         }
     }
 
-    val packPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+    val loadPack: (Uri?) -> Unit = { uri ->
         if (uri != null && !packReading) {
             scope.launch {
                 packReading = true
@@ -233,6 +233,7 @@ fun CreateInstanceScreen(
             }
         }
     }
+    val packPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { loadPack(it) }
 
     // Versi loader untuk modpack: pakai versi yang diminta modpack bila server menyediakannya; kalau tidak,
     // versi bawaan (terbaru/disarankan) dan pengguna diberi tahu.
@@ -530,7 +531,7 @@ fun CreateInstanceScreen(
                 modifier = Modifier
                     .width(156.dp)
                     .fillMaxHeight()
-                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(8.dp))
                     .padding(4.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
@@ -565,7 +566,7 @@ fun CreateInstanceScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(8.dp))
                     .padding(8.dp)
             ) {
                 // Jenis versi + pencarian. Mesin Rust hanya punya satu versi dan modpack tidak memakai daftar
@@ -614,6 +615,7 @@ fun CreateInstanceScreen(
                         loaderFailed = packLoaderFailed,
                         loaderNote = packLoaderNote,
                         onPick = { packPicker.launch(arrayOf("*/*")) },
+                        onOnline = loadPack,
                         onRetryLoader = { packReloadTick += 1 }
                     )
                     listLoading -> CiNote(
@@ -685,7 +687,7 @@ fun CreateInstanceScreen(
                 fontSize = 13.sp,
                 modifier = Modifier
                     .clip(RoundedCornerShape(6.dp))
-                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(6.dp))
                     .clickable(onClick = onNavigateBack)
                     .padding(horizontal = 24.dp, vertical = 10.dp)
             )
@@ -761,7 +763,7 @@ private fun CiNavPill(onBack: () -> Unit) {
                 .height(40.dp)
                 .clip(RoundedCornerShape(6.dp))
                 .background(AmberUi.SurfaceRaised, RoundedCornerShape(6.dp))
-                .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(6.dp))
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -1059,7 +1061,7 @@ private fun CiVersionCard(
                     .size(52.dp)
                     .clip(iconShape)
                     .background(if (selected) AmberUi.AccentBrush else SolidColor(AmberUi.SurfaceRaised), iconShape)
-                    .border(1.dp, AmberUi.Outline, iconShape),
+                    .border(1.dp, AmberUi.RadeonEdge, iconShape),
                 contentAlignment = Alignment.Center
             ) {
                 if (hasLoaderGlyph(loaderId)) {
@@ -1318,6 +1320,7 @@ private fun ColumnScope.CiModpackPane(
     loaderFailed: Boolean,
     loaderNote: String,
     onPick: () -> Unit,
+    onOnline: (Uri) -> Unit,
     onRetryLoader: () -> Unit
 ) {
     val shape = RoundedCornerShape(20.dp)
@@ -1328,6 +1331,10 @@ private fun ColumnScope.CiModpackPane(
             .verticalScroll(rememberScrollState())
             .padding(bottom = 12.dp)
     ) {
+        if (info == null && !reading) {
+            CiOnlinePacks(onOnline)
+            Spacer(modifier = Modifier.height(10.dp))
+        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1460,6 +1467,169 @@ private fun ColumnScope.CiModpackPane(
                     enabled = !reading,
                     onClick = onPick
                 )
+            }
+        }
+    }
+}
+
+private data class CiOnlinePack(val id: String, val title: String, val info: String)
+
+private fun ciOpen(url: String) = (java.net.URL(url).openConnection() as java.net.HttpURLConnection).apply {
+    setRequestProperty("User-Agent", "vickyyymc/RadeonLauncher")
+    connectTimeout = 15000
+    readTimeout = 30000
+}
+
+private fun ciSearchPacks(query: String): List<CiOnlinePack> {
+    val url = "https://api.modrinth.com/v2/search?limit=15&facets=" +
+        java.net.URLEncoder.encode("[[\"project_type:modpack\"]]", "UTF-8") +
+        "&query=" + java.net.URLEncoder.encode(query, "UTF-8")
+    val text = ciOpen(url).inputStream.bufferedReader().use { it.readText() }
+    val hits = org.json.JSONObject(text).getJSONArray("hits")
+    return List(hits.length()) {
+        val hit = hits.getJSONObject(it)
+        CiOnlinePack(hit.getString("project_id"), hit.getString("title"), hit.optString("description"))
+    }
+}
+
+private data class CiPackVersion(val label: String, val url: String, val fileName: String)
+
+/** Daftar rilis modpack, terbaru dulu, beserta versi Minecraft dan loader-nya. */
+private fun ciPackVersions(id: String): List<CiPackVersion> {
+    val text = ciOpen("https://api.modrinth.com/v2/project/$id/version").inputStream.bufferedReader().use { it.readText() }
+    val versions = org.json.JSONArray(text)
+    fun join(a: org.json.JSONArray) = List(a.length()) { a.getString(it) }.joinToString(", ")
+    return List(versions.length()) {
+        val v = versions.getJSONObject(it)
+        val files = v.getJSONArray("files")
+        var chosen = files.getJSONObject(0)
+        for (n in 0 until files.length()) {
+            if (files.getJSONObject(n).optBoolean("primary")) chosen = files.getJSONObject(n)
+        }
+        val type = v.optString("version_type")
+        CiPackVersion(
+            label = "Minecraft " + join(v.getJSONArray("game_versions")) + " - " + join(v.getJSONArray("loaders")) +
+                " (" + v.optString("version_number") + (if (type == "release") "" else ", " + type) + ")",
+            url = chosen.getString("url"),
+            fileName = chosen.getString("filename")
+        )
+    }
+}
+
+/** Mengunduh .mrpack rilis yang dipilih ke cache. */
+private fun ciDownloadPack(context: Context, version: CiPackVersion): File {
+    val dir = File(context.cacheDir, "modpack-online")
+    dir.deleteRecursively()
+    dir.mkdirs()
+    val file = File(dir, SafePaths.fileName(version.fileName))
+    ciOpen(version.url).inputStream.use { input -> file.outputStream().use { input.copyTo(it) } }
+    return file
+}
+
+/** Cari modpack di Modrinth; "Pilih" mengunduh lalu menyerahkannya ke proses impor biasa. */
+@Composable
+private fun CiOnlinePacks(onPicked: (Uri) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var query by remember { mutableStateOf("") }
+    var results by remember { mutableStateOf<List<CiOnlinePack>>(emptyList()) }
+    var status by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var openId by remember { mutableStateOf("") }
+    var versions by remember { mutableStateOf<List<CiPackVersion>>(emptyList()) }
+
+    fun search() {
+        if (busy) return
+        scope.launch {
+            busy = true
+            status = "Mencari..."
+            openId = ""
+            try {
+                results = withContext(Dispatchers.IO) { ciSearchPacks(query.trim()) }
+                status = if (results.isEmpty()) "Tidak ada modpack yang cocok." else ""
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                status = "Gagal mencari. Periksa internet."
+            }
+            busy = false
+        }
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AmberSearchPill(
+                value = query,
+                onValueChange = { query = it },
+                placeholder = "Cari modpack online...",
+                modifier = Modifier.weight(1f)
+            )
+            AmberPillButton(text = "Cari", enabled = !busy, onClick = { search() })
+        }
+        if (status.isNotEmpty()) Text(text = status, color = AmberUi.TextDim, fontSize = 13.sp)
+        results.forEach { item ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(8.dp))
+                    .padding(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                    Text(text = item.title, color = AmberUi.Text, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    Text(text = item.info, color = AmberUi.TextDim, fontSize = 11.sp, maxLines = 2)
+                }
+                AmberPillButton(
+                    text = "Pilih",
+                    enabled = !busy,
+                    onClick = {
+                        scope.launch {
+                            busy = true
+                            openId = ""
+                            status = "Memuat versi ${item.title}..."
+                            try {
+                                versions = withContext(Dispatchers.IO) { ciPackVersions(item.id) }
+                                openId = item.id
+                                status = ""
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                status = "Gagal memuat daftar versi."
+                            }
+                            busy = false
+                        }
+                    }
+                )
+            }
+            if (openId == item.id) {
+                // Yang teratas = rilis stabil terbaru, ditandai disarankan.
+                val best = versions.firstOrNull { !it.label.endsWith("beta)") && !it.label.endsWith("alpha)") }
+                versions.take(25).forEach { version ->
+                    AmberPickRow(
+                        label = version.label + (if (version == best) "  • disarankan" else ""),
+                        selected = false,
+                        onClick = {
+                            if (!busy) scope.launch {
+                                busy = true
+                                status = "Mengunduh ${item.title}..."
+                                try {
+                                    val file = withContext(Dispatchers.IO) { ciDownloadPack(context, version) }
+                                    status = ""
+                                    openId = ""
+                                    onPicked(Uri.fromFile(file))
+                                } catch (e: CancellationException) {
+                                    throw e
+                                } catch (e: Exception) {
+                                    status = "Gagal mengunduh modpack."
+                                }
+                                busy = false
+                            }
+                        }
+                    )
+                }
             }
         }
     }

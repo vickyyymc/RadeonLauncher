@@ -493,7 +493,7 @@ fun SettingsScreen(
                 modifier = Modifier
                     .width(if (embedded) 148.dp else 176.dp)
                     .fillMaxHeight()
-                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(8.dp))
                     .padding(4.dp)
                     .verticalScroll(rememberScrollState())
             ) {
@@ -536,7 +536,7 @@ fun SettingsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
-                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(8.dp))
                     .padding(8.dp)
             ) {
                 Text(
@@ -2429,7 +2429,7 @@ private fun SettingBackgroundRow(onChange: () -> Unit) {
                     .width(132.dp)
                     .height(80.dp)
                     .clip(shape)
-                    .border(1.dp, AmberUi.OutlineStrong, shape)
+                    .border(1.dp, AmberUi.RadeonEdge, shape)
             ) {
                 if (thumb != null) {
                     Image(

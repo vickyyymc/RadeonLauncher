@@ -106,7 +106,7 @@ internal fun AmberNavPill(
                         .height(40.dp)
                         .clip(RoundedCornerShape(6.dp))
                         .background(AmberUi.SurfaceRaised, RoundedCornerShape(6.dp))
-                        .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
+                        .border(1.dp, AmberUi.RadeonEdge, RoundedCornerShape(6.dp))
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
