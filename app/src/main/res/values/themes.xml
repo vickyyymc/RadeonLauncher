@@ -1,17 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.NuxLauncher" parent="android:Theme.Material.Light.NoActionBar.Fullscreen">
-        <item name="android:statusBarColor">#FFF6E5</item>
-        <item name="android:navigationBarColor">#FFF6E5</item>
-        <item name="android:windowBackground">#FFF6E5</item>
-        <item name="android:windowFullscreen">true</item>
+    <!-- Pertahankan nama lama agar AndroidManifest & Compose Dialog tidak rusak -->
+    <style name="Theme.NuxLauncher" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:statusBarColor">@color/prism_bg_window</item>
+        <item name="android:navigationBarColor">@color/prism_bg_window</item>
+        <item name="android:windowBackground">@color/prism_bg_window</item>
         <item name="android:windowContentOverlay">@null</item>
-        <!-- Dialog (Compose Dialog/AlertDialog ikut memakai ini) muncul dan hilang tanpa animasi jendela. -->
         <item name="android:dialogTheme">@style/Theme.NuxLauncher.Dialog</item>
     </style>
 
-    <style name="Theme.NuxLauncher.Dialog" parent="android:Theme.Material.Light.Dialog">
+    <style name="Theme.NuxLauncher.Dialog" parent="android:Theme.Material.Dialog">
         <item name="android:windowAnimationStyle">@null</item>
-        <!-- Bar status tidak sempat muncul saat dialog dibuka; bar navigasi disembunyikan lewat SystemBars. -->
+        <item name="android:windowBackground">@color/prism_bg_surface</item>
         <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Tambahan gaya Prism x Radeon (opsional bila ada View/XML yang memanggilnya) -->
+    <style name="Theme.RadeonLauncher.Prism" parent="Theme.NuxLauncher">
+        <item name="android:colorAccent">@color/radeon_accent</item>
     </style>
 </resources>
