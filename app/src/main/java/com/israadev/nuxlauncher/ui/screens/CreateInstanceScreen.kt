@@ -514,51 +514,6 @@ fun CreateInstanceScreen(
                         modifier = Modifier.fillMaxWidth().textPointer()
                     )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                AmberPillButton(
-                    text = "Install",
-                    icon = Icons.Outlined.Download,
-                    enabled = canInstall,
-                    onClick = {
-                        val mc = selectedVersion
-                        val readPack = pack
-                        val packFile = packHolder.file
-                        if (isModpack) {
-                            if (readPack != null && packFile != null && !packHolder.handedOff) {
-                                // Dari sini berkasnya dipegang Home; layar ini tidak boleh menghapusnya lagi
-                                packHolder.handedOff = true
-                                onModpackImport(
-                                    Instance(
-                                        id = "inst_${UUID.randomUUID()}",
-                                        name = instanceName.trim().ifBlank { defaultName },
-                                        mcVersion = readPack.minecraft,
-                                        loader = readPack.loader,
-                                        loaderVersion = if (readPack.loader == "vanilla") "" else packLoaderVersion,
-                                        icon = if (readPack.loader == "fabric") "fabric" else "crafting_table",
-                                        isDownloaded = false
-                                    ),
-                                    packFile,
-                                    ModpackStaging.archiveName(packName, readPack.source)
-                                )
-                            }
-                        } else if (mc != null) {
-                            val label = loaderInfo.label
-                            onInstanceCreated(
-                                Instance(
-                                    id = "inst_${UUID.randomUUID()}",
-                                    name = instanceName.trim().ifBlank { "$mc $label" },
-                                    mcVersion = mc,
-                                    loader = selectedLoader,
-                                    loaderVersion = if (noLoaderVersions) "" else loaderVersion,
-                                    icon = if (selectedLoader == "fabric") "fabric" else "crafting_table",
-                                    // Mesin Rust tidak mengunduh apa pun lewat launcher (sumber dayanya diunduh
-                                    // mesinnya sendiri): langsung siap dimainkan.
-                                    isDownloaded = isEngine
-                                )
-                            )
-                        }
-                    }
-                )
             }
         }
 
@@ -573,8 +528,10 @@ fun CreateInstanceScreen(
         ) {
             Column(
                 modifier = Modifier
-                    .width(148.dp)
+                    .width(156.dp)
                     .fillMaxHeight()
+                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .padding(4.dp)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(7.dp)
             ) {
@@ -608,6 +565,8 @@ fun CreateInstanceScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
+                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .padding(8.dp)
             ) {
                 // Jenis versi + pencarian. Mesin Rust hanya punya satu versi dan modpack tidak memakai daftar
                 // versi, jadi keduanya tidak perlu.
@@ -710,6 +669,70 @@ fun CreateInstanceScreen(
                     }
                 }
             }
+        }
+
+        // Bilah bawah ala Prism: Batal dan OK di kanan.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "Batal",
+                color = AmberUi.Text,
+                fontSize = 13.sp,
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                    .clickable(onClick = onNavigateBack)
+                    .padding(horizontal = 24.dp, vertical = 10.dp)
+            )
+                AmberPillButton(
+                    text = "OK",
+                    icon = Icons.Outlined.Download,
+                    enabled = canInstall,
+                    onClick = {
+                        val mc = selectedVersion
+                        val readPack = pack
+                        val packFile = packHolder.file
+                        if (isModpack) {
+                            if (readPack != null && packFile != null && !packHolder.handedOff) {
+                                // Dari sini berkasnya dipegang Home; layar ini tidak boleh menghapusnya lagi
+                                packHolder.handedOff = true
+                                onModpackImport(
+                                    Instance(
+                                        id = "inst_${UUID.randomUUID()}",
+                                        name = instanceName.trim().ifBlank { defaultName },
+                                        mcVersion = readPack.minecraft,
+                                        loader = readPack.loader,
+                                        loaderVersion = if (readPack.loader == "vanilla") "" else packLoaderVersion,
+                                        icon = if (readPack.loader == "fabric") "fabric" else "crafting_table",
+                                        isDownloaded = false
+                                    ),
+                                    packFile,
+                                    ModpackStaging.archiveName(packName, readPack.source)
+                                )
+                            }
+                        } else if (mc != null) {
+                            val label = loaderInfo.label
+                            onInstanceCreated(
+                                Instance(
+                                    id = "inst_${UUID.randomUUID()}",
+                                    name = instanceName.trim().ifBlank { "$mc $label" },
+                                    mcVersion = mc,
+                                    loader = selectedLoader,
+                                    loaderVersion = if (noLoaderVersions) "" else loaderVersion,
+                                    icon = if (selectedLoader == "fabric") "fabric" else "crafting_table",
+                                    // Mesin Rust tidak mengunduh apa pun lewat launcher (sumber dayanya diunduh
+                                    // mesinnya sendiri): langsung siap dimainkan.
+                                    isDownloaded = isEngine
+                                )
+                            )
+                        }
+                    }
+                )
         }
     }
 }
