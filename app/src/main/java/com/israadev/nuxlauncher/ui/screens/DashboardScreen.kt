@@ -1092,7 +1092,10 @@ private fun HomeScene(
                 ) {
                     PrismMenu("Tambah", highlight = true, onClick = onCreateInstance)
                     PrismMenu("Mod") { onNavigate("mods") }
-                    PrismMenu("Folder") { instance?.let(onOpenFolder) }
+                    PrismMenu("Folder") {
+                        if (instance != null) onOpenFolder(instance)
+                        else Toast.makeText(context, "Belum ada instance. Tambah instance dulu.", Toast.LENGTH_SHORT).show()
+                    }
                     PrismMenu("Pengaturan") { onNavigate("settings") }
                     PrismMenu("Bantuan", onClick = onOpenAbout)
                 }
