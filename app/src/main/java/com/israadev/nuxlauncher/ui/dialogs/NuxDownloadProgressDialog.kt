@@ -136,7 +136,7 @@ fun NuxDownloadProgressDialog(
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val stacked = maxWidth < 440.dp && maxHeight >= 330.dp
             // Layar lebar: tinggi kartu mengikuti perbandingan 908:380 seperti tampilan sebelumnya.
-            val fixedRatio = !stacked
+            val fixedRatio = false // tinggi mengikuti isi supaya teks tidak terpotong
 
             Box(
                 modifier = Modifier
@@ -210,7 +210,7 @@ fun NuxDownloadProgressDialog(
 
                     val rowModifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 20.dp, vertical = 6.dp)
+                        .padding(horizontal = 20.dp, vertical = 10.dp)
                     Row(
                         modifier = if (fixedRatio) rowModifier.weight(1f) else rowModifier,
                         verticalAlignment = Alignment.CenterVertically
@@ -253,7 +253,7 @@ fun NuxDownloadProgressDialog(
                                 color = BrandText,
                                 fontSize = 12.sp,
                                 lineHeight = 16.sp,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.padding(top = 3.dp)
                             )
