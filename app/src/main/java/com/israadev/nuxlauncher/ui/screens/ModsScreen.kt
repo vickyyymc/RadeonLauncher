@@ -790,18 +790,8 @@ fun ModsScreen(
                         }
                     )
                 }
-            } else {
-                ModsActionPill(
-                    onAdd = { onOpenBrowse(activeType) },
-                    onImport = {
-                        if (selectedInstance == null) {
-                            Toast.makeText(context, "Pilih instance terlebih dahulu!", Toast.LENGTH_SHORT).show()
-                        } else {
-                            filePicker.launch(getMimeTypesForType(activeType, rustInstance))
-                        }
-                    }
-                )
             }
+            // Mode terpasang: tombol Tambah dan Impor pindah ke panel aksi di kanan (gaya Prism).
             AmberSearchPill(
                 value = if (mainMode == "browse") browseQuery else installedSearch,
                 onValueChange = { if (mainMode == "browse") onQueryChanged(it) else installedSearch = it },
@@ -1181,6 +1171,20 @@ fun ModsScreen(
                         }
                     }
                 }
+            }
+
+            // Panel aksi kanan (gaya Prism), hanya di daftar terpasang
+            if (mainMode == "installed") {
+                ModsActionPanel(
+                    count = installedItems.size,
+                    instanceName = currentInst.name,
+                    onAdd = { onOpenBrowse(activeType) },
+                    onImport = { filePicker.launch(getMimeTypesForType(activeType, rustInstance)) },
+                    onRefresh = { reloadInstalled() },
+                    modifier = Modifier
+                        .width(176.dp)
+                        .fillMaxHeight()
+                )
             }
         }
     }
@@ -1927,6 +1931,72 @@ private fun ModsActionPill(
     ) {
         AmberPillButton(text = "Tambah", icon = Icons.Outlined.Add, onClick = onAdd)
         AmberPillButton(text = "Impor", icon = Icons.Outlined.FileUpload, filled = false, onClick = onImport)
+    }
+}
+
+/** Panel aksi di sisi kanan daftar terpasang: tombol utama Tambah, lalu Impor dan Segarkan, plus ringkasan jumlah item. */
+@Composable
+private fun ModsActionPanel(
+    count: Int,
+    instanceName: String,
+    onAdd: () -> Unit,
+    onImport: () -> Unit,
+    onRefresh: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(22.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .amberGlass(shape)
+            .verticalScroll(rememberScrollState())
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Text(
+            text = "AKSI",
+            color = AmberUi.AccentSoft,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 11.sp,
+            letterSpacing = 2.sp
+        )
+        ModsPanelButton(text = "Tambah", icon = Icons.Outlined.Add, primary = true, onClick = onAdd)
+        ModsPanelButton(text = "Impor berkas", icon = Icons.Outlined.FileUpload, primary = false, onClick = onImport)
+        ModsPanelButton(text = "Segarkan", icon = Icons.Outlined.Refresh, primary = false, onClick = onRefresh)
+        Text(
+            text = "$count item",
+            color = Color.White.copy(alpha = 0.9f),
+            fontWeight = FontWeight.Bold,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(top = 6.dp)
+        )
+        Text(
+            text = instanceName,
+            color = Color.White.copy(alpha = 0.65f),
+            fontSize = 11.sp,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
+}
+
+/** Tombol penuh lebar di panel aksi. [primary] = isian beraksen, selain itu kaca gelap. */
+@Composable
+private fun ModsPanelButton(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, primary: Boolean, onClick: () -> Unit) {
+    val base = Modifier
+        .fillMaxWidth()
+        .height(42.dp)
+        .clip(CircleShape)
+    Row(
+        modifier = (if (primary) base.background(AmberUi.AccentBrush, CircleShape) else base.amberGlass(CircleShape))
+            .clickable { onClick() }
+            .padding(horizontal = 12.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = Color.White, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(text = text, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
     }
 }
 
