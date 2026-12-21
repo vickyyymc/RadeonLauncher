@@ -55,6 +55,13 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.outlined.ContentCopy
+import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.foundation.clickable as scrimClickable
 import com.israadev.nuxlauncher.ui.components.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -644,6 +651,23 @@ fun DashboardScreen() {
                             rendererLabel = rendererLabel,
                             onOpenAbout = { showAboutDialog = true },
                             onPickInstance = { showInstancePicker = true },
+                            instances = instances,
+                            onSelectInstance = { InstanceManager.selectInstance(it) },
+                            onOpenFolder = { inst ->
+                                Toast.makeText(context, "Membuka folder instance...", Toast.LENGTH_SHORT).show()
+                                InstanceManager.openInstanceFolder(context, inst)
+                            },
+                            onDuplicate = { inst ->
+                                Toast.makeText(context, "Menyalin instance... bisa lama bila dunianya besar", Toast.LENGTH_LONG).show()
+                                InstanceManager.duplicateInstance(context, inst) { result ->
+                                    val msg = when (result) {
+                                        is InstanceManager.DuplicateResult.Done -> "Instance digandakan."
+                                        is InstanceManager.DuplicateResult.Failed -> result.message
+                                    }
+                                    Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
+                                }
+                            },
+                            onDeleteInstance = { instanceToDelete = it },
                             onPlay = { selectedInstance?.let { startInstance(it) } },
                             onCreateInstance = { currentTab = "create_instance" },
                             onEditInstance = { showEditInstanceDialog = true },
@@ -958,6 +982,11 @@ private fun HomeScene(
     rendererLabel: String,
     onOpenAbout: () -> Unit,
     onPickInstance: () -> Unit,
+    instances: List<Instance>,
+    onSelectInstance: (Instance) -> Unit,
+    onOpenFolder: (Instance) -> Unit,
+    onDuplicate: (Instance) -> Unit,
+    onDeleteInstance: (Instance) -> Unit,
     onPlay: () -> Unit,
     onCreateInstance: () -> Unit,
     onEditInstance: () -> Unit,
@@ -977,7 +1006,7 @@ private fun HomeScene(
     val designHeightDp = config.screenHeightDp / uiScale
     val compact = designWidthDp < 760f
     val nameSize = if (designHeightDp < 372f) 40.sp else 48.sp
-    val skinShown = showSkin && account != null
+    val skinShown = false // tata letak gaya Prism: panel aksi menggantikan figur skin
     val textShadow = remember { Shadow(NuxColors.Ink.copy(alpha = 0.40f), Offset(0f, 2f), 12f) }
 
     // Menu akun cepat di bawah pil pemain: ganti, hapus, dan tambah akun tanpa membuka tab Akun
@@ -1136,196 +1165,54 @@ private fun HomeScene(
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(12.dp))
 
-            // ---- KIRI BAWAH: instance aktif, lalu navigasi + PLAY ----
-            Column(modifier = Modifier.fillMaxWidth().amberEnter(delayMs = 60, riseDp = 14.dp)) {
-                if (instance != null) {
-                    val javaLabel = remember(instance.id, instance.mcVersion, instance.javaRuntime, instance.loader) {
-                        if (StarlingEngine.isEngine(instance.loader)) {
-                            "Tanpa Java"
-                        } else {
-                            val rt = if (instance.javaRuntime != "auto") instance.javaRuntime
-                            else JavaRuntimeManager.getRecommendedRuntime(instance.mcVersion)
-                            rt.replace("jre-", "Java ")
-                        }
-                    }
-                    val textStyle = LocalTextStyle.current.copy(shadow = textShadow)
-
-                    Text(
-                        text = "INSTANCE AKTIF",
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 11.sp,
-                        letterSpacing = 2.6.sp,
-                        maxLines = 1,
-                        style = textStyle
-                    )
-
-                    // Nama besar + dropdown (ganti instance) + pensil (ubah instance)
-                    Row(
-                        modifier = Modifier
-                            .padding(top = 4.dp)
-                            // Dengan figur skin di kanan, nama panjang tidak boleh menjalar ke bawah figur itu
-                            .fillMaxWidth(if (!compact) 0.7f else if (skinShown) 0.64f else 1f),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = instance.name,
-                            color = Color.White,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = nameSize,
-                            lineHeight = nameSize * 1.1f,
-                            letterSpacing = (-1.5).sp,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = textStyle,
-                            // Mengetuk nama instance langsung membuka "Pilih instance" (sama seperti tombol panah di sebelahnya).
-                            modifier = Modifier
-                                .weight(1f, fill = false)
-                                .clickable(onClick = onPickInstance)
-                        )
-                        Spacer(modifier = Modifier.width(14.dp))
-                        HomeInstanceButton(
-                            icon = Icons.Default.KeyboardArrowDown,
-                            description = "Ganti instance",
-                            onClick = onPickInstance
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        HomeInstanceButton(
-                            icon = Icons.Outlined.Edit,
-                            description = "Ubah instance",
-                            onClick = onEditInstance
-                        )
-                    }
-
-                    // Versi | loader (biru muda) | Java
-                    Row(
-                        modifier = Modifier.padding(top = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            text = instance.mcVersion,
-                            color = Color.White.copy(alpha = 0.92f),
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            maxLines = 1,
-                            style = textStyle
-                        )
-                        HomeMetaDivider()
-                        Text(
-                            text = com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(instance.loader),
-                            color = AmberUi.AccentSoft,
-                            fontWeight = FontWeight.SemiBold,
-                            fontSize = 14.sp,
-                            maxLines = 1
-                        )
-                        HomeMetaDivider()
-                        Text(
-                            text = javaLabel,
-                            color = Color.White.copy(alpha = 0.92f),
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 14.sp,
-                            maxLines = 1,
-                            style = textStyle
-                        )
-                    }
-
-                    // Status RAM dan renderer
-                    val ramColor = when (HomeInfo.ramLevel(freeRamMb)) {
-                        2 -> AmberUi.AccentSoft
-                        1 -> NuxColors.Amber
-                        else -> NuxColors.ErrorRed
-                    }
-                    Row(
-                        modifier = Modifier.padding(top = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(7.dp)
-                                .background(ramColor, CircleShape)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = HomeInfo.ramText(freeRamMb),
-                            color = Color.White.copy(alpha = 0.85f),
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 13.sp,
-                            maxLines = 1,
-                            style = textStyle
-                        )
-                        if (!compact) {
-                            Spacer(modifier = Modifier.width(18.dp))
-                            Text(
-                                text = "Renderer $rendererLabel",
-                                color = Color.White.copy(alpha = 0.85f),
-                                fontWeight = FontWeight.Medium,
-                                fontSize = 13.sp,
-                                maxLines = 1,
-                                style = textStyle
-                            )
-                        }
-                    }
-                } else {
-                    // Belum ada instance
-                    val textStyle = LocalTextStyle.current.copy(shadow = textShadow)
-                    Text(
-                        text = "Belum ada instance",
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = nameSize,
-                        lineHeight = nameSize * 1.1f,
-                        letterSpacing = (-1.5).sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        style = textStyle
-                    )
-                    Text(
-                        text = "Buat instance Minecraft pertamamu untuk mulai bermain.",
-                        color = Color.White.copy(alpha = 0.88f),
-                        fontWeight = FontWeight.Medium,
-                        fontSize = 14.sp,
-                        maxLines = 2,
-                        style = textStyle,
-                        modifier = Modifier.padding(top = 8.dp)
-                    )
-                }
-
-                // Bar navigasi + tombol utama. Ukuran keduanya tetap: bar pil pendek di kiri, tombol utama di kanan, dan
-                // ruang kosong di antaranya (bukan bar yang melebar mengisi sisa ruang). Hanya bila ruangnya benar-benar
-                // kurang, keduanya mengecil bersama dengan perbandingan yang sama, paling kecil 70%.
-                BoxWithConstraints(
+            // ---- TENGAH: daftar instance (kiri) dan panel aksi instance terpilih (kanan), gaya Prism ----
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .weight(1f)
+                    .amberEnter(delayMs = 60, riseDp = 14.dp),
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                LazyVerticalGrid(
+                    columns = GridCells.Adaptive(if (compact) 120.dp else 144.dp),
                     modifier = Modifier
-                        .padding(top = 16.dp)
-                        .fillMaxWidth()
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(bottom = 4.dp)
                 ) {
-                    val ideal = HOME_MAIN_BUTTON_DP.toFloat()
-                    val fit = ((maxWidth.value - HOME_MIN_GAP_DP) / ideal).coerceIn(0.7f, 1f)
-                    val mainWidth = (HOME_MAIN_BUTTON_DP * fit).dp
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.End,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        if (instance != null) {
-                            HomeMainButton(
-                                text = if (launching) "MEMUAT" else if (isReady) "PLAY" else "UNDUH",
-                                icon = if (isReady) Icons.Default.PlayArrow else Icons.Default.Download,
-                                onClick = onPlay,
-                                enabled = !launching,
-                                modifier = Modifier.width(mainWidth)
-                            )
-                        } else {
-                            HomeMainButton(
-                                text = "TAMBAH",
-                                icon = Icons.Default.Add,
-                                onClick = onCreateInstance,
-                                modifier = Modifier.width(mainWidth)
-                            )
-                        }
+                    gridItems(instances, key = { it.id }) { inst ->
+                        HomeInstanceCard(
+                            inst = inst,
+                            selected = inst.id == instance?.id,
+                            onClick = { onSelectInstance(inst) }
+                        )
+                    }
+                    item(key = "tambah-instance") {
+                        HomeAddInstanceCard(onClick = onCreateInstance)
                     }
                 }
+
+                HomeInstancePanel(
+                    instance = instance,
+                    isReady = isReady,
+                    launching = launching,
+                    freeRamMb = freeRamMb,
+                    rendererLabel = rendererLabel,
+                    onPlay = onPlay,
+                    onCreateInstance = onCreateInstance,
+                    onEdit = onEditInstance,
+                    onContent = { onNavigate("instance_content") },
+                    onOpenFolder = onOpenFolder,
+                    onDuplicate = onDuplicate,
+                    onDelete = onDeleteInstance,
+                    modifier = Modifier
+                        .width(if (compact) 232.dp else 272.dp)
+                        .fillMaxHeight()
+                )
             }
         }
 
@@ -1375,6 +1262,234 @@ private fun HomeScene(
             target = target,
             onDismiss = { accountToDelete = null }
         )
+    }
+}
+
+/** Kartu satu instance di grid Home: ikon huruf awal, nama, versi dan loader. Terpilih = bingkai beraksen. */
+@Composable
+private fun HomeInstanceCard(inst: Instance, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(136.dp)
+            .amberPress()
+            .clip(shape)
+            .amberGlass(shape)
+            .then(if (selected) Modifier.border(2.dp, AmberUi.AccentBrush, shape) else Modifier)
+            .clickable { onClick() }
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .size(54.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(
+                    if (selected) AmberUi.AccentBrush
+                    else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.18f), Color.White.copy(alpha = 0.08f)))
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = inst.name.firstOrNull()?.uppercase() ?: "?",
+                color = Color.White,
+                fontWeight = FontWeight.Black,
+                fontSize = 26.sp,
+                maxLines = 1
+            )
+        }
+        Text(
+            text = inst.name,
+            color = Color.White,
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 10.dp)
+        )
+        Text(
+            text = inst.mcVersion + " \u00B7 " + com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(inst.loader),
+            color = Color.White.copy(alpha = 0.70f),
+            fontSize = 11.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+    }
+}
+
+/** Kartu "Tambah instance" di akhir grid. */
+@Composable
+private fun HomeAddInstanceCard(onClick: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(136.dp)
+            .amberPress()
+            .clip(shape)
+            .amberGlass(shape)
+            .clickable { onClick() }
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = Icons.Default.Add,
+            contentDescription = null,
+            tint = Color.White.copy(alpha = 0.85f),
+            modifier = Modifier.size(34.dp)
+        )
+        Text(
+            text = "Tambah instance",
+            color = Color.White.copy(alpha = 0.85f),
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 13.sp,
+            maxLines = 1,
+            modifier = Modifier.padding(top = 8.dp)
+        )
+    }
+}
+
+/** Panel kanan: info instance terpilih, tombol utama (PLAY / UNDUH), dan aksi (edit, mod, folder, salin, hapus). */
+@Composable
+private fun HomeInstancePanel(
+    instance: Instance?,
+    isReady: Boolean,
+    launching: Boolean,
+    freeRamMb: Int,
+    rendererLabel: String,
+    onPlay: () -> Unit,
+    onCreateInstance: () -> Unit,
+    onEdit: () -> Unit,
+    onContent: () -> Unit,
+    onOpenFolder: (Instance) -> Unit,
+    onDuplicate: (Instance) -> Unit,
+    onDelete: (Instance) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(22.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .amberGlass(shape)
+            .verticalScroll(rememberScrollState())
+            .padding(14.dp)
+    ) {
+        if (instance == null) {
+            Text(
+                text = "Belum ada instance",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp
+            )
+            Text(
+                text = "Buat instance Minecraft pertamamu untuk mulai bermain.",
+                color = Color.White.copy(alpha = 0.8f),
+                fontSize = 13.sp,
+                modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)
+            )
+            HomeMainButton(
+                text = "TAMBAH",
+                icon = Icons.Default.Add,
+                onClick = onCreateInstance,
+                modifier = Modifier.fillMaxWidth()
+            )
+            return@Column
+        }
+        val javaLabel = remember(instance.id, instance.mcVersion, instance.javaRuntime, instance.loader) {
+            if (StarlingEngine.isEngine(instance.loader)) {
+                "Tanpa Java"
+            } else {
+                val rt = if (instance.javaRuntime != "auto") instance.javaRuntime
+                else JavaRuntimeManager.getRecommendedRuntime(instance.mcVersion)
+                rt.replace("jre-", "Java ")
+            }
+        }
+        Text(
+            text = instance.name,
+            color = Color.White,
+            fontWeight = FontWeight.Black,
+            fontSize = 22.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        Text(
+            text = instance.mcVersion + " \u00B7 " + com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(instance.loader) + " \u00B7 " + javaLabel,
+            color = AmberUi.AccentSoft,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp)
+        )
+        val ramColor = when (HomeInfo.ramLevel(freeRamMb)) {
+            2 -> AmberUi.AccentSoft
+            1 -> NuxColors.Amber
+            else -> NuxColors.ErrorRed
+        }
+        Row(modifier = Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(modifier = Modifier.size(7.dp).background(ramColor, CircleShape))
+            Spacer(modifier = Modifier.width(7.dp))
+            Text(
+                text = HomeInfo.ramText(freeRamMb) + " \u00B7 " + rendererLabel,
+                color = Color.White.copy(alpha = 0.8f),
+                fontSize = 11.5.sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        HomeMainButton(
+            text = if (launching) "MEMUAT" else if (isReady) "PLAY" else "UNDUH",
+            icon = if (isReady) Icons.Default.PlayArrow else Icons.Default.Download,
+            onClick = onPlay,
+            enabled = !launching,
+            modifier = Modifier.padding(top = 14.dp).fillMaxWidth()
+        )
+        Row(modifier = Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            HomeActionChip(Icons.Outlined.Edit, "Edit", onEdit, Modifier.weight(1f))
+            HomeActionChip(Icons.Outlined.Extension, "Mod", onContent, Modifier.weight(1f))
+        }
+        Row(modifier = Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            HomeActionChip(Icons.Outlined.Folder, "Folder", { onOpenFolder(instance) }, Modifier.weight(1f))
+            HomeActionChip(Icons.Outlined.ContentCopy, "Salin", { onDuplicate(instance) }, Modifier.weight(1f))
+        }
+        HomeActionChip(
+            icon = Icons.Outlined.DeleteOutline,
+            text = "Hapus",
+            onClick = { onDelete(instance) },
+            modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
+            danger = true
+        )
+    }
+}
+
+/** Tombol aksi kecil berikon di panel instance. */
+@Composable
+private fun HomeActionChip(
+    icon: ImageVector,
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    danger: Boolean = false
+) {
+    val shape = RoundedCornerShape(12.dp)
+    val tint = if (danger) NuxColors.ErrorRed else Color.White.copy(alpha = 0.92f)
+    Row(
+        modifier = modifier
+            .height(38.dp)
+            .clip(shape)
+            .background(Color.White.copy(alpha = 0.07f), shape)
+            .clickable { onClick() }
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(17.dp))
+        Spacer(modifier = Modifier.width(6.dp))
+        Text(text = text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, maxLines = 1)
     }
 }
 
