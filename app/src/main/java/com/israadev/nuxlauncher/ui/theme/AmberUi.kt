@@ -256,6 +256,14 @@ object AmberUi {
 
     /** Tepi panel, kartu, dan tombol: ikut saklar, kekuatan, dan warna tepi di Pengaturan > Tampilan. */
     val Outline: Color get() = outlineOf(Border)
+
+    /** Tepi bingkai gradasi khas RadeonLauncher (kuning, oranye, merah). */
+    val RadeonEdge: Brush get() {
+        val alpha = (0.75f * outlineStrength).coerceIn(0f, 1f)
+        return Brush.linearGradient(
+            listOf(Color(0xFFFFE14D), Color(0xFFFF8A1F), Color(0xFFE0151F)).map { it.copy(alpha = alpha) }
+        )
+    }
     val OutlineStrong: Color get() = outlineOf(BorderStrong)
 
     val Text = Color(0xFFF4F3EE)

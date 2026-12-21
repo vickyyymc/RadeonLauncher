@@ -78,12 +78,12 @@ fun Modifier.amberGlass(shape: Shape, kind: AmberGlassKind = AmberGlassKind.Pane
                 drawRect(Color.Black.copy(alpha = shade))
                 drawRect(glow)
             }
-            .then(if (AmberUi.outlineOn) Modifier.border(0.8.dp, rim, shape) else Modifier)
+            .then(if (AmberUi.outlineOn) Modifier.border(1.dp, AmberUi.RadeonEdge, shape) else Modifier)
     } else {
         val fill = if (kind == AmberGlassKind.Home) AmberUi.HomeGlass else AmberUi.Surface
         val edge = if (kind == AmberGlassKind.Home) AmberUi.HomeGlassEdge else AmberUi.Outline
         this
             .background(fill, shape)
-            .border(1.dp, edge, shape)
+            .then(if (AmberUi.outlineOn) Modifier.border(1.dp, AmberUi.RadeonEdge, shape) else Modifier)
     }
 }
