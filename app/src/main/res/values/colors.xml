@@ -1,7 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Pertahankan nama lama agar tidak break reference -->
     <color name="ic_launcher_background">#111111</color>
-    <color name="mint">#CDE8D0</color>
-    <color name="forest_dark">#1F2421</color>
-    <color name="cream">#F4F6F0</color>
+    <color name="mint">#FF6B00</color>
+    <color name="forest_dark">#1E1E1E</color>
+    <color name="cream">#E6E6E6</color>
+
+    <!-- Palet Prism Launcher Dark + Aksen Oranye RadeonLauncher -->
+    <color name="prism_bg_window">#1A1A1A</color>
+    <color name="prism_bg_surface">#242424</color>
+    <color name="prism_bg_card">#2B2B2B</color>
+    <color name="prism_bg_card_selected">#33261D</color>
+    <color name="prism_border">#3C3C3C</color>
+    <color name="prism_border_active">#FF6B00</color>
+
+    <color name="prism_text_primary">#E6E6E6</color>
+    <color name="prism_text_secondary">#A0A0A0</color>
+    <color name="prism_text_muted">#707070</color>
+
+    <color name="radeon_accent">#FF6B00</color>
+    <color name="radeon_accent_pressed">#D95700</color>
+    <color name="radeon_progress_track">#3A3A3A</color>
 </resources>
