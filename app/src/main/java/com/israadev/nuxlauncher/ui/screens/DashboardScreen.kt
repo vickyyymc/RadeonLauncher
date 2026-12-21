@@ -1,5 +1,6 @@
 package com.israadev.nuxlauncher.ui.screens
 
+import androidx.compose.foundation.horizontalScroll
 import com.israadev.nuxlauncher.ui.components.amberPress
 import com.israadev.nuxlauncher.ui.components.amberEnter
 import androidx.compose.runtime.key
@@ -1062,41 +1063,45 @@ private fun HomeScene(
             )
         }
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(
-                    start = startInset + 16.dp,
-                    end = endInset + 16.dp,
-                    top = 16.dp,
-                    bottom = 16.dp
-                )
-        ) {
-            // ---- BARIS ATAS: navigasi di kiri, pil pemain dan tombol Tentang di kanan ----
+        var query by remember { mutableStateOf("") }
+        val shown = instances.filter { it.name.contains(query.trim(), ignoreCase = true) }
+        Column(modifier = Modifier.fillMaxSize()) {
+            // ---- BILAH ATAS: logo, menu, akun ----
             Row(
-                modifier = Modifier.fillMaxWidth().amberEnter(riseDp = (-10).dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(PrismPanel)
+                    .padding(start = startInset + 14.dp, end = endInset + 14.dp, top = 8.dp, bottom = 8.dp)
+                    .height(40.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Lebar navigasi mengecil bila ruang kiri-atas kurang (sisakan ~260dp untuk pil akun dan tombol Tentang)
-                val topNavFit = ((designWidthDp - startInset.value - endInset.value - 32f - 260f) /
-                    (HOME_NAV_ITEM_DP * 4 + HOME_NAV_CHROME_DP).toFloat()).coerceIn(0.55f, 1f)
-                HomeNavBar(
-                    selected = "home",
-                    onSelect = onNavigate,
-                    itemWidth = (HOME_NAV_ITEM_DP * topNavFit).dp
+                RadeonMark(Modifier.size(28.dp))
+                if (!compact) Text(
+                    text = "RadeonLauncher",
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    modifier = Modifier.padding(start = 8.dp)
                 )
-
-                Spacer(modifier = Modifier.weight(1f))
-
-                // Pil pemain (ketuk = menu akun cepat)
                 Row(
                     modifier = Modifier
-                        .height(42.dp)
-                        .amberPress()
+                        .weight(1f)
+                        .padding(horizontal = 12.dp)
+                        .horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    PrismMenu("Tambah", highlight = true, onClick = onCreateInstance)
+                    PrismMenu("Mod") { onNavigate("mods") }
+                    PrismMenu("Folder") { instance?.let(onOpenFolder) }
+                    PrismMenu("Pengaturan") { onNavigate("settings") }
+                    PrismMenu("Bantuan", onClick = onOpenAbout)
+                }
+                Row(
+                    modifier = Modifier
+                        .height(38.dp)
                         .clip(CircleShape)
-                        .amberGlass(CircleShape)
+                        .background(Color.White.copy(alpha = 0.08f))
                         .clickable {
-                            // Belum ada akun: langsung buka dialog tambah akun
                             if (accounts.isEmpty()) showAddAccount = true
                             else accountMenuOpen = !accountMenuOpen
                         }
@@ -1104,96 +1109,72 @@ private fun HomeScene(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (account != null) {
-                        NuxAccountAvatar(
-                            account = account,
-                            modifier = Modifier
-                                .size(30.dp)
-                                .clip(CircleShape)
-                        )
-                    } else {
-                        Box(
-                            modifier = Modifier
-                                .size(30.dp)
-                                .background(AmberUi.AccentBrush, CircleShape),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Add,
-                                contentDescription = null,
-                                tint = AmberUi.Text,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
+                        NuxAccountAvatar(account = account, modifier = Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)))
+                        Spacer(modifier = Modifier.width(8.dp))
                     }
-                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
-                        text = account?.username ?: "Tambah akun",
-                        color = AmberUi.Text,
+                        text = (account?.username ?: "Tambah akun") + " \u25BE",
+                        color = Color.White,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.widthIn(max = 150.dp)
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Icon(
-                        imageVector = if (accountMenuOpen) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-                        contentDescription = Tr.t("Ganti akun"),
-                        tint = AmberUi.Text.copy(alpha = 0.8f),
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-
-                Spacer(modifier = Modifier.width(8.dp))
-
-                // Tentang & Lisensi (memuat pemberitahuan versi modifikasi tidak resmi dan lisensi GPL-3.0)
-                Box(
-                    modifier = Modifier
-                        .size(43.dp)
-                        .amberPress()
-                        .clip(CircleShape)
-                        .amberGlass(CircleShape)
-                        .clickable { onOpenAbout() },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.Info,
-                        contentDescription = Tr.t("Tentang & Lisensi"),
-                        tint = AmberUi.Text,
-                        modifier = Modifier.size(22.dp)
+                        fontSize = 13.sp,
+                        maxLines = 1
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // ---- TENGAH: daftar instance (kiri) dan panel aksi instance terpilih (kanan), gaya Prism ----
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
-                    .amberEnter(delayMs = 60, riseDp = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 LazyVerticalGrid(
-                    columns = GridCells.Adaptive(if (compact) 120.dp else 144.dp),
+                    columns = GridCells.Adaptive(if (compact) 112.dp else 132.dp),
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxHeight(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                    contentPadding = PaddingValues(bottom = 4.dp)
+                        .fillMaxHeight()
+                        .padding(start = startInset + 12.dp, end = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(vertical = 10.dp)
                 ) {
-                    gridItems(instances, key = { it.id }) { inst ->
+                    item(key = "cari", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                        Column {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(36.dp)
+                                    .background(PrismPanel, CircleShape)
+                                    .padding(horizontal = 16.dp),
+                                contentAlignment = Alignment.CenterStart
+                            ) {
+                                if (query.isEmpty()) Text("Cari instance...", color = Color.White.copy(alpha = 0.5f), fontSize = 13.sp)
+                                androidx.compose.foundation.text.BasicTextField(
+                                    value = query,
+                                    onValueChange = { query = it },
+                                    singleLine = true,
+                                    textStyle = androidx.compose.ui.text.TextStyle(color = Color.White, fontSize = 13.sp),
+                                    cursorBrush = androidx.compose.ui.graphics.SolidColor(RadeonOrange),
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                            }
+                            Text(
+                                text = "TANPA KELOMPOK",
+                                color = RadeonOrange,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp,
+                                letterSpacing = 2.sp,
+                                modifier = Modifier.padding(top = 10.dp)
+                            )
+                        }
+                    }
+                    gridItems(shown, key = { it.id }) { inst ->
                         HomeInstanceCard(
                             inst = inst,
                             selected = inst.id == instance?.id,
                             onClick = { onSelectInstance(inst) }
                         )
                     }
-                    item(key = "tambah-instance") {
-                        HomeAddInstanceCard(onClick = onCreateInstance)
-                    }
+                    item(key = "tambah-instance") { HomeAddInstanceCard(onClick = onCreateInstance) }
                 }
 
                 HomeInstancePanel(
@@ -1210,8 +1191,10 @@ private fun HomeScene(
                     onDuplicate = onDuplicate,
                     onDelete = onDeleteInstance,
                     modifier = Modifier
-                        .width(if (compact) 232.dp else 272.dp)
+                        .width((if (compact) 224.dp else 264.dp) + endInset)
                         .fillMaxHeight()
+                        .background(PrismPanel)
+                        .padding(end = endInset)
                 )
             }
         }
@@ -1241,7 +1224,7 @@ private fun HomeScene(
                 },
                 modifier = Modifier
                     .align(Alignment.TopEnd)
-                    .padding(end = endInset + 16.dp + 43.dp + 8.dp, top = 16.dp + 61.dp + 4.dp)
+                    .padding(end = endInset + 14.dp, top = 60.dp)
                     .width(280.dp)
             )
         }
@@ -1265,41 +1248,68 @@ private fun HomeScene(
     }
 }
 
-/** Kartu satu instance di grid Home: ikon huruf awal, nama, versi dan loader. Terpilih = bingkai beraksen. */
+private val PrismPanel = Color(0xFF161314).copy(alpha = 0.72f)
+private val RadeonYellow = Color(0xFFFFE14D)
+private val RadeonOrange = Color(0xFFFF8A1F)
+private val RadeonRed = Color(0xFFE0151F)
+private val RadeonBrush = Brush.horizontalGradient(listOf(RadeonYellow, RadeonOrange, RadeonRed))
+
+/** Huruf R RadeonLauncher bergradasi (abu-abu bila tidak terpilih). */
+@Composable
+private fun RadeonMark(modifier: Modifier, lit: Boolean = true) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val path = androidx.compose.ui.graphics.Path().apply {
+            fillType = androidx.compose.ui.graphics.PathFillType.EvenOdd
+            moveTo(w * .12f, 0f); lineTo(w * .66f, 0f); lineTo(w * .88f, h * .24f); lineTo(w * .88f, h * .48f)
+            lineTo(w * .70f, h * .66f); lineTo(w * .90f, h); lineTo(w * .60f, h); lineTo(w * .42f, h * .70f)
+            lineTo(w * .36f, h * .70f); lineTo(w * .36f, h); lineTo(w * .12f, h); close()
+            moveTo(w * .36f, h * .20f); lineTo(w * .58f, h * .20f); lineTo(w * .65f, h * .30f)
+            lineTo(w * .65f, h * .40f); lineTo(w * .56f, h * .50f); lineTo(w * .36f, h * .50f); close()
+        }
+        drawPath(
+            path,
+            if (lit) Brush.verticalGradient(listOf(RadeonYellow, RadeonOrange, RadeonRed))
+            else androidx.compose.ui.graphics.SolidColor(Color.White.copy(alpha = 0.25f))
+        )
+    }
+}
+
+@Composable
+private fun PrismMenu(text: String, highlight: Boolean = false, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .height(36.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (highlight) Color.White.copy(alpha = 0.08f) else Color.Transparent)
+            .clickable { onClick() }
+            .padding(horizontal = 10.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(8.dp).background(if (highlight) RadeonOrange else Color.White.copy(alpha = 0.45f), CircleShape))
+        Spacer(Modifier.width(7.dp))
+        Text(text = text, color = Color.White, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, maxLines = 1)
+    }
+}
+
+/** Kartu satu instance: logo R, nama, versi dan loader. Terpilih = bingkai gradasi. */
 @Composable
 private fun HomeInstanceCard(inst: Instance, selected: Boolean, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(136.dp)
-            .amberPress()
+            .height(132.dp)
             .clip(shape)
-            .amberGlass(shape)
-            .then(if (selected) Modifier.border(2.dp, AmberUi.AccentBrush, shape) else Modifier)
+            .background(PrismPanel)
+            .border(if (selected) 2.dp else 1.dp, if (selected) RadeonBrush else androidx.compose.ui.graphics.SolidColor(Color.White.copy(alpha = 0.10f)), shape)
             .clickable { onClick() }
-            .padding(12.dp),
+            .padding(10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Box(
-            modifier = Modifier
-                .size(54.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(
-                    if (selected) AmberUi.AccentBrush
-                    else Brush.linearGradient(listOf(Color.White.copy(alpha = 0.18f), Color.White.copy(alpha = 0.08f)))
-                ),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(
-                text = inst.name.firstOrNull()?.uppercase() ?: "?",
-                color = Color.White,
-                fontWeight = FontWeight.Black,
-                fontSize = 26.sp,
-                maxLines = 1
-            )
-        }
+        RadeonMark(Modifier.size(52.dp), lit = selected)
         Text(
             text = inst.name,
             color = Color.White,
@@ -1311,11 +1321,10 @@ private fun HomeInstanceCard(inst: Instance, selected: Boolean, onClick: () -> U
         )
         Text(
             text = inst.mcVersion + " \u00B7 " + com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(inst.loader),
-            color = Color.White.copy(alpha = 0.70f),
+            color = Color.White.copy(alpha = 0.65f),
             fontSize = 11.sp,
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 2.dp)
+            overflow = TextOverflow.Ellipsis
         )
     }
 }
@@ -1323,37 +1332,23 @@ private fun HomeInstanceCard(inst: Instance, selected: Boolean, onClick: () -> U
 /** Kartu "Tambah instance" di akhir grid. */
 @Composable
 private fun HomeAddInstanceCard(onClick: () -> Unit) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(12.dp)
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(136.dp)
-            .amberPress()
+            .height(132.dp)
             .clip(shape)
-            .amberGlass(shape)
-            .clickable { onClick() }
-            .padding(12.dp),
+            .border(1.dp, Color.White.copy(alpha = 0.22f), shape)
+            .clickable { onClick() },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Icon(
-            imageVector = Icons.Default.Add,
-            contentDescription = null,
-            tint = Color.White.copy(alpha = 0.85f),
-            modifier = Modifier.size(34.dp)
-        )
-        Text(
-            text = "Tambah instance",
-            color = Color.White.copy(alpha = 0.85f),
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 13.sp,
-            maxLines = 1,
-            modifier = Modifier.padding(top = 8.dp)
-        )
+        Text(text = "+", color = Color.White.copy(alpha = 0.7f), fontSize = 30.sp)
+        Text(text = "Tambah instance", color = Color.White.copy(alpha = 0.7f), fontSize = 12.sp, maxLines = 1)
     }
 }
 
-/** Panel kanan: info instance terpilih, tombol utama (PLAY / UNDUH), dan aksi (edit, mod, folder, salin, hapus). */
+/** Panel kanan: instance terpilih, tombol MULAI, dan daftar aksi. */
 @Composable
 private fun HomeInstancePanel(
     instance: Instance?,
@@ -1370,125 +1365,87 @@ private fun HomeInstancePanel(
     onDelete: (Instance) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(22.dp)
     Column(
         modifier = modifier
-            .clip(shape)
-            .amberGlass(shape)
             .verticalScroll(rememberScrollState())
-            .padding(14.dp)
+            .padding(12.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
         if (instance == null) {
-            Text(
-                text = "Belum ada instance",
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp
-            )
-            Text(
-                text = "Buat instance Minecraft pertamamu untuk mulai bermain.",
-                color = Color.White.copy(alpha = 0.8f),
-                fontSize = 13.sp,
-                modifier = Modifier.padding(top = 6.dp, bottom = 14.dp)
-            )
-            HomeMainButton(
-                text = "TAMBAH",
-                icon = Icons.Default.Add,
-                onClick = onCreateInstance,
-                modifier = Modifier.fillMaxWidth()
-            )
+            Text(text = "Belum ada instance", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+            PrismPlayButton("TAMBAH", true, onCreateInstance)
             return@Column
         }
-        val javaLabel = remember(instance.id, instance.mcVersion, instance.javaRuntime, instance.loader) {
-            if (StarlingEngine.isEngine(instance.loader)) {
-                "Tanpa Java"
-            } else {
-                val rt = if (instance.javaRuntime != "auto") instance.javaRuntime
-                else JavaRuntimeManager.getRecommendedRuntime(instance.mcVersion)
-                rt.replace("jre-", "Java ")
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            RadeonMark(Modifier.size(40.dp))
+            Column(modifier = Modifier.padding(start = 10.dp)) {
+                Text(
+                    text = instance.name,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = instance.mcVersion + " \u00B7 " + com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(instance.loader),
+                    color = Color.White.copy(alpha = 0.65f),
+                    fontSize = 11.sp,
+                    maxLines = 1
+                )
             }
         }
+        PrismPlayButton(
+            if (launching) "MEMUAT" else if (isReady) "\u25B6  MULAI" else "UNDUH",
+            !launching,
+            onPlay
+        )
+        HomeActionChip("Edit instance", onEdit)
+        HomeActionChip("Mod", onContent)
+        HomeActionChip("Buka folder", { onOpenFolder(instance) })
+        HomeActionChip("Salin", { onDuplicate(instance) })
+        HomeActionChip("Hapus", { onDelete(instance) }, danger = true)
         Text(
-            text = instance.name,
-            color = Color.White,
-            fontWeight = FontWeight.Black,
-            fontSize = 22.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            text = instance.mcVersion + " \u00B7 " + com.israadev.nuxlauncher.core.forge.ForgeFlavor.label(instance.loader) + " \u00B7 " + javaLabel,
-            color = AmberUi.AccentSoft,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 12.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(top = 2.dp)
-        )
-        val ramColor = when (HomeInfo.ramLevel(freeRamMb)) {
-            2 -> AmberUi.AccentSoft
-            1 -> NuxColors.Amber
-            else -> NuxColors.ErrorRed
-        }
-        Row(modifier = Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(7.dp).background(ramColor, CircleShape))
-            Spacer(modifier = Modifier.width(7.dp))
-            Text(
-                text = HomeInfo.ramText(freeRamMb) + " \u00B7 " + rendererLabel,
-                color = Color.White.copy(alpha = 0.8f),
-                fontSize = 11.5.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-        HomeMainButton(
-            text = if (launching) "MEMUAT" else if (isReady) "PLAY" else "UNDUH",
-            icon = if (isReady) Icons.Default.PlayArrow else Icons.Default.Download,
-            onClick = onPlay,
-            enabled = !launching,
-            modifier = Modifier.padding(top = 14.dp).fillMaxWidth()
-        )
-        Row(modifier = Modifier.padding(top = 14.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            HomeActionChip(Icons.Outlined.Edit, "Edit", onEdit, Modifier.weight(1f))
-            HomeActionChip(Icons.Outlined.Extension, "Mod", onContent, Modifier.weight(1f))
-        }
-        Row(modifier = Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            HomeActionChip(Icons.Outlined.Folder, "Folder", { onOpenFolder(instance) }, Modifier.weight(1f))
-            HomeActionChip(Icons.Outlined.ContentCopy, "Salin", { onDuplicate(instance) }, Modifier.weight(1f))
-        }
-        HomeActionChip(
-            icon = Icons.Outlined.DeleteOutline,
-            text = "Hapus",
-            onClick = { onDelete(instance) },
-            modifier = Modifier.padding(top = 6.dp).fillMaxWidth(),
-            danger = true
+            text = HomeInfo.ramText(freeRamMb) + " \u00B7 " + rendererLabel,
+            color = Color.White.copy(alpha = 0.6f),
+            fontSize = 11.sp
         )
     }
 }
 
-/** Tombol aksi kecil berikon di panel instance. */
 @Composable
-private fun HomeActionChip(
-    icon: ImageVector,
-    text: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    danger: Boolean = false
-) {
-    val shape = RoundedCornerShape(12.dp)
-    val tint = if (danger) NuxColors.ErrorRed else Color.White.copy(alpha = 0.92f)
-    Row(
-        modifier = modifier
-            .height(38.dp)
-            .clip(shape)
-            .background(Color.White.copy(alpha = 0.07f), shape)
-            .clickable { onClick() }
-            .padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+private fun PrismPlayButton(text: String, enabled: Boolean, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .padding(vertical = 5.dp)
+            .fillMaxWidth()
+            .height(46.dp)
+            .alpha(if (enabled) 1f else 0.6f)
+            .clip(CircleShape)
+            .background(RadeonBrush)
+            .clickable(enabled = enabled) { onClick() },
+        contentAlignment = Alignment.Center
     ) {
-        Icon(imageVector = icon, contentDescription = null, tint = tint, modifier = Modifier.size(17.dp))
-        Spacer(modifier = Modifier.width(6.dp))
+        Text(text = text, color = Color(0xFF1A0A05), fontWeight = FontWeight.Black, fontSize = 17.sp)
+    }
+}
+
+/** Baris aksi di panel instance. */
+@Composable
+private fun HomeActionChip(text: String, onClick: () -> Unit, danger: Boolean = false) {
+    val tint = if (danger) NuxColors.ErrorRed else Color.White.copy(alpha = 0.9f)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(34.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(Color.White.copy(alpha = 0.06f))
+            .clickable { onClick() }
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(8.dp).background(tint.copy(alpha = 0.7f), CircleShape))
+        Spacer(Modifier.width(10.dp))
         Text(text = text, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, maxLines = 1)
     }
 }

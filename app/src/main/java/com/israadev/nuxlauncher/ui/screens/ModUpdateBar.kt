@@ -213,7 +213,7 @@ internal fun ModUpdateBar(
     onAutoChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(8.dp)
     val phase = state.phase
     val check = state.check
     val pending = state.pendingCount
@@ -289,7 +289,7 @@ internal fun ModUpdateBar(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(3.dp)
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(6.dp))
                             .background(AmberUi.Border)
                     ) {
                         Box(
@@ -306,7 +306,7 @@ internal fun ModUpdateBar(
         // Sakelar mode otomatis
         Row(
             modifier = Modifier
-                .clip(CircleShape)
+                .clip(RoundedCornerShape(6.dp))
                 .clickable { onAutoChange(!autoEnabled) }
                 .padding(start = 6.dp),
             verticalAlignment = Alignment.CenterVertically

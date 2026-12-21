@@ -79,7 +79,7 @@ import java.text.DecimalFormat
 // POP UP DETAIL PROYEK (Modrinth / CurseForge) + PENAMPIL SCREENSHOT
 // =============================================================================
 
-private val PopupShape = RoundedCornerShape(28.dp)
+private val PopupShape = RoundedCornerShape(10.dp)
 private val PopupFill = Color(0xFF18171C)
 private val TypePurple = Color(0xFFC084FC)
 private val TypeBlue = Color(0xFF6CB6FF)
@@ -336,8 +336,8 @@ private fun PopupClose(enabled: Boolean, onClick: () -> Unit) {
         modifier = Modifier
             .size(40.dp)
             .alpha(if (enabled) 1f else 0.4f)
-            .clip(CircleShape)
-            .amberGlass(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .amberGlass(RoundedCornerShape(6.dp))
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
     ) {
@@ -355,8 +355,8 @@ private fun PopupClose(enabled: Boolean, onClick: () -> Unit) {
 private fun DownloadsChip(count: Long) {
     Row(
         modifier = Modifier
-            .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.09f), CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .background(Color.White.copy(alpha = 0.09f), RoundedCornerShape(6.dp))
             .padding(horizontal = 9.dp, vertical = 3.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -385,7 +385,7 @@ private fun IdentityCard(
     selectedVersion: ModrinthVersion?,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(8.dp)
     Column(
         modifier = modifier
             .clip(shape)
@@ -463,9 +463,9 @@ private fun InstallCta(
         Row(
             modifier = modifier
                 .defaultMinSize(minHeight = 46.dp)
-                .clip(CircleShape)
-                .background(AmberUi.Accent.copy(alpha = 0.28f), CircleShape)
-                .border(1.dp, AmberUi.AccentEdge, CircleShape)
+                .clip(RoundedCornerShape(6.dp))
+                .background(AmberUi.Accent.copy(alpha = 0.28f), RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.AccentEdge, RoundedCornerShape(6.dp))
                 .padding(horizontal = 14.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -489,9 +489,9 @@ private fun InstallCta(
         Row(
             modifier = modifier
                 .height(46.dp)
-                .clip(CircleShape)
-                .background(AmberUi.AccentSoft.copy(alpha = 0.12f), CircleShape)
-                .border(1.dp, AmberUi.AccentSoft.copy(alpha = 0.5f), CircleShape),
+                .clip(RoundedCornerShape(6.dp))
+                .background(AmberUi.AccentSoft.copy(alpha = 0.12f), RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.AccentSoft.copy(alpha = 0.5f), RoundedCornerShape(6.dp)),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -586,7 +586,7 @@ private fun ModPopupBody(
             }
         } else {
             if (versions.isEmpty()) {
-                val warnShape = RoundedCornerShape(20.dp)
+                val warnShape = RoundedCornerShape(8.dp)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -639,7 +639,7 @@ private fun ModPopupBody(
 /** Gambar mini screenshot 16:9; ketuk untuk membuka penampil layar penuh. */
 @Composable
 private fun ScreenshotThumb(shot: ModrinthGalleryItem, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(8.dp)
     Box(
         modifier = Modifier
             .height(96.dp)
@@ -661,8 +661,8 @@ private fun ScreenshotThumb(shot: ModrinthGalleryItem, onClick: () -> Unit) {
                 .align(Alignment.BottomEnd)
                 .padding(6.dp)
                 .size(22.dp)
-                .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.55f), CircleShape),
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(6.dp)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -680,7 +680,7 @@ private fun LoaderChip(text: String) {
     Box(
         modifier = Modifier
             .height(26.dp)
-            .border(1.dp, AmberUi.Outline, CircleShape)
+            .border(1.dp, AmberUi.Outline, RoundedCornerShape(6.dp))
             .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
@@ -701,7 +701,7 @@ private fun VersionRow(
     picked: Boolean,
     onClick: () -> Unit
 ) {
-    val rowShape = RoundedCornerShape(20.dp)
+    val rowShape = RoundedCornerShape(8.dp)
     val verColor = when (ver.versionType) {
         "release" -> AmberUi.AccentSoft
         "beta" -> TypeAmber
@@ -727,12 +727,12 @@ private fun VersionRow(
         Box(
             modifier = Modifier
                 .size(20.dp)
-                .clip(CircleShape)
-                .background(if (picked) AmberUi.AccentSoft else Color.Transparent, CircleShape)
+                .clip(RoundedCornerShape(6.dp))
+                .background(if (picked) AmberUi.AccentSoft else Color.Transparent, RoundedCornerShape(6.dp))
                 .border(
                     1.5.dp,
                     if (picked) AmberUi.AccentSoft else AmberUi.TextDim,
-                    CircleShape
+                    RoundedCornerShape(6.dp)
                 ),
             contentAlignment = Alignment.Center
         ) {
@@ -810,7 +810,7 @@ internal fun ModGalleryViewer(
                     model = shots[page].url,
                     contentDescription = shots[page].title ?: "Pratinjau gambar",
                     modifier = Modifier.fillMaxSize(),
-                    shape = RoundedCornerShape(14.dp),
+                    shape = RoundedCornerShape(8.dp),
                     contentScale = ContentScale.Fit,
                     maxSidePx = 1600,
                     showSpinner = true
@@ -826,9 +826,9 @@ internal fun ModGalleryViewer(
                 .padding(12.dp)
                 .height(40.dp)
                 .widthIn(max = 280.dp)
-                .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                .border(1.dp, AmberUi.Outline, CircleShape)
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.Outline, RoundedCornerShape(6.dp))
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -857,9 +857,9 @@ internal fun ModGalleryViewer(
                 .align(Alignment.TopEnd)
                 .padding(12.dp)
                 .size(40.dp)
-                .clip(CircleShape)
-                .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-                .border(1.dp, AmberUi.Outline, CircleShape)
+                .clip(RoundedCornerShape(6.dp))
+                .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.Outline, RoundedCornerShape(6.dp))
                 .clickable { onClose() },
             contentAlignment = Alignment.Center
         ) {
@@ -904,9 +904,9 @@ private fun GalleryArrow(
         modifier = modifier
             .size(44.dp)
             .alpha(if (enabled) 1f else 0.3f)
-            .clip(CircleShape)
-            .background(Color.Black.copy(alpha = 0.55f), CircleShape)
-            .border(1.dp, AmberUi.Outline, CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .background(Color.Black.copy(alpha = 0.55f), RoundedCornerShape(6.dp))
+            .border(1.dp, AmberUi.Outline, RoundedCornerShape(6.dp))
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
     ) {

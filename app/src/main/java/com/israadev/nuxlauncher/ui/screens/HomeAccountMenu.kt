@@ -65,7 +65,7 @@ internal fun HomeAccountMenu(
         ) {
             accounts.forEach { acc ->
                 val isCurrent = acc.id == currentAccountId
-                val shape = RoundedCornerShape(24.dp)
+                val shape = RoundedCornerShape(8.dp)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -106,7 +106,7 @@ internal fun HomeAccountMenu(
                     Box(
                         modifier = Modifier
                             .size(38.dp)
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(6.dp))
                             .clickable { onDelete(acc) },
                         contentAlignment = Alignment.Center
                     ) {
@@ -122,7 +122,7 @@ internal fun HomeAccountMenu(
         }
 
         // Tambah akun
-        val addShape = RoundedCornerShape(24.dp)
+        val addShape = RoundedCornerShape(8.dp)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
