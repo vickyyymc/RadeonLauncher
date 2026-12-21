@@ -298,6 +298,18 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+
+        <provider
+            android:name="com.israadev.nuxlauncher.core.files.RadeonFolderProvider"
+            android:authorities="${applicationId}.folders"
+            android:exported="true"
+            android:grantUriPermissions="true"
+            android:permission="android.permission.MANAGE_DOCUMENTS">
+            <intent-filter>
+                <action android:name="android.content.action.DOCUMENTS_PROVIDER" />
+            </intent-filter>
+        </provider>
+
     </application>
 
     <queries>
