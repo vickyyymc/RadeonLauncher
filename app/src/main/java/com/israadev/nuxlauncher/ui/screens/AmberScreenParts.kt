@@ -50,7 +50,7 @@ internal fun AmberRoundIcon(
     Box(
         modifier = Modifier
             .size(40.dp)
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
             .clickable { onClick() },
         contentAlignment = Alignment.Center
     ) {
@@ -88,8 +88,8 @@ internal fun AmberNavPill(
     Row(
         modifier = Modifier
             .height(48.dp)
-            .clip(CircleShape)
-            .amberGlass(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .amberGlass(RoundedCornerShape(6.dp))
             .padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -104,9 +104,9 @@ internal fun AmberNavPill(
                 Row(
                     modifier = Modifier
                         .height(40.dp)
-                        .clip(CircleShape)
-                        .background(AmberUi.SurfaceRaised, CircleShape)
-                        .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(AmberUi.SurfaceRaised, RoundedCornerShape(6.dp))
+                        .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
                         .padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -142,7 +142,7 @@ internal fun AmberCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(8.dp)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -178,8 +178,8 @@ internal fun AmberSearchPill(
     Row(
         modifier = modifier
             .height(48.dp)
-            .clip(CircleShape)
-            .amberGlass(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .amberGlass(RoundedCornerShape(6.dp))
             .padding(start = 16.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -220,7 +220,7 @@ internal fun AmberSearchPill(
             Box(
                 modifier = Modifier
                     .size(34.dp)
-                    .clip(CircleShape)
+                    .clip(RoundedCornerShape(6.dp))
                     .clickable { onValueChange("") },
                 contentAlignment = Alignment.Center
             ) {
@@ -251,14 +251,14 @@ internal fun AmberSideItem(
             .fillMaxWidth()
             .height(44.dp)
             .amberPress()
-            .clip(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
             .then(
                 if (selected) {
                     Modifier
-                        .background(AmberUi.AccentBrush, CircleShape)
-                        .border(1.dp, AmberUi.AccentEdge, CircleShape)
+                        .background(AmberUi.AccentBrush, RoundedCornerShape(6.dp))
+                        .border(1.dp, AmberUi.AccentEdge, RoundedCornerShape(6.dp))
                 } else {
-                    Modifier.amberGlass(CircleShape)
+                    Modifier.amberGlass(RoundedCornerShape(6.dp))
                 }
             )
             .clickable { onClick() }
@@ -300,8 +300,8 @@ internal fun AmberFilterPill(
     Row(
         modifier = modifier
             .height(40.dp)
-            .clip(CircleShape)
-            .amberGlass(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .amberGlass(RoundedCornerShape(6.dp))
             .clickable { onClick() }
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -354,9 +354,9 @@ internal fun AmberPillButton(
             .alpha(if (enabled) 1f else 0.4f)
             .height(40.dp)
             .amberPress(enabled = enabled)
-            .clip(CircleShape)
-            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), CircleShape)
-            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .background(if (filled) AmberUi.AccentBrush else SolidColor(AmberUi.GhostFill), RoundedCornerShape(6.dp))
+            .border(1.dp, if (danger) AmberUi.Danger.copy(alpha = 0.6f) else if (filled) AmberUi.AccentEdge else AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
             .clickable(enabled = enabled) { onClick() }
             .padding(horizontal = 18.dp),
         horizontalArrangement = Arrangement.Center,
@@ -389,7 +389,7 @@ internal fun AmberPickRow(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(6.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()

@@ -454,8 +454,8 @@ fun CreateInstanceScreen(
                 modifier = Modifier
                     .weight(1f)
                     .height(48.dp)
-                    .clip(CircleShape)
-                    .amberGlass(CircleShape)
+                    .clip(RoundedCornerShape(6.dp))
+                    .amberGlass(RoundedCornerShape(6.dp))
                     .padding(start = 18.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -684,8 +684,8 @@ fun CreateInstanceScreen(
                 color = AmberUi.Text,
                 fontSize = 13.sp,
                 modifier = Modifier
-                    .clip(CircleShape)
-                    .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                    .clip(RoundedCornerShape(6.dp))
+                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
                     .clickable(onClick = onNavigateBack)
                     .padding(horizontal = 24.dp, vertical = 10.dp)
             )
@@ -745,8 +745,8 @@ private fun CiNavPill(onBack: () -> Unit) {
     Row(
         modifier = Modifier
             .height(48.dp)
-            .clip(CircleShape)
-            .amberGlass(CircleShape)
+            .clip(RoundedCornerShape(6.dp))
+            .amberGlass(RoundedCornerShape(6.dp))
             .padding(horizontal = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -759,9 +759,9 @@ private fun CiNavPill(onBack: () -> Unit) {
         Row(
             modifier = Modifier
                 .height(40.dp)
-                .clip(CircleShape)
-                .background(AmberUi.SurfaceRaised, CircleShape)
-                .border(1.dp, AmberUi.OutlineStrong, CircleShape)
+                .clip(RoundedCornerShape(6.dp))
+                .background(AmberUi.SurfaceRaised, RoundedCornerShape(6.dp))
+                .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(6.dp))
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
