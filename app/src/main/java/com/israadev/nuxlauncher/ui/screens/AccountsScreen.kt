@@ -81,9 +81,9 @@ import java.util.UUID
 import com.israadev.nuxlauncher.ui.components.AmberSpinner
 
 /**
- * Layar Akun gaya baru: kiri daftar akun berupa kartu panjang (ketuk untuk berganti, akun aktif
- * diberi lencana "Aktif"), kanan detail akun terpilih dengan pratinjau skin 3D yang ringan (diam, bisa diputar manual).
- * Tombol tambah akun ada di kanan atas, navigasi di pil kiri atas yang sama dengan layar lain.
+ * Layar Akun gaya Prism: kiri tabel akun (ketuk baris untuk memilih akun aktif), kanan panel detail
+ * dengan pratinjau skin 3D yang ringan dan deretan tombol aksi (Tambah akun, Skin & Jubah, Segarkan, Hapus).
+ * Navigasi di pil kiri atas sama dengan layar lain. Logika akun tidak diubah, hanya tata letak.
  */
 @Composable
 fun AccountsScreen(
@@ -121,7 +121,7 @@ fun AccountsScreen(
             .fillMaxSize()
             .padding(start = 14.dp, end = 14.dp, top = 12.dp, bottom = 10.dp)
     ) {
-        // Baris atas: navigasi di kiri, tambah akun di kanan
+        // Baris atas: hanya navigasi (tombol tambah akun pindah ke panel aksi)
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -136,119 +136,76 @@ fun AccountsScreen(
                 onAccounts = {},
                 onSettings = onOpenSettings
             )
-            Spacer(modifier = Modifier.weight(1f))
-            AmberPillButton(
-                text = "Tambah akun",
-                icon = Icons.Outlined.Add,
-                onClick = { showAddAccountDialog = true }
-            )
         }
 
-        if (accounts.isEmpty()) {
-            Box(
+        Row(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // KIRI: tabel akun
+            AcctTable(
+                accounts = accounts,
+                isCurrent = { it.id == currentAccount?.id },
+                onSelect = { AccountManager.selectAccount(it) },
+                onAdd = { showAddAccountDialog = true },
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Outlined.AccountCircle,
-                        contentDescription = null,
-                        tint = AmberUi.TextDim,
-                        modifier = Modifier.size(40.dp)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "Belum ada akun",
-                        color = AmberUi.Text,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 15.sp
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Tambahkan akun Offline, Microsoft, atau Ely.by.",
-                        color = AmberUi.TextDim,
-                        fontSize = 12.sp
-                    )
-                }
-            }
-        } else {
-            Row(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                // KIRI: daftar akun
-                LazyColumn(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                    contentPadding = PaddingValues(bottom = 8.dp)
-                ) {
-                    items(accounts, key = { it.id }) { acc ->
-                        AccountListCard(
-                            account = acc,
-                            isCurrent = acc.id == currentAccount?.id,
-                            onClick = { AccountManager.selectAccount(acc) }
-                        )
-                    }
-                }
+                    .weight(1.25f)
+                    .fillMaxHeight()
+            )
 
-                // KANAN: detail akun terpilih
-                val acc = currentAccount
-                if (acc != null) {
-                    AccountDetailCard(
-                        account = acc,
-                        refreshing = refreshing,
-                        onEdit = { openWardrobe(acc) },
-                        onOpenSkin = { openWardrobe(acc) },
-                        onRefresh = {
-                            val accType = acc.safeAccountType
-                            if (accType != "microsoft" && accType != "elyby") return@AccountDetailCard
-                            coroutineScope.launch {
-                                refreshing = true
-                                val refreshResult = if (accType == "elyby") {
-                                    ElyByAuthService.refreshElyByAccount(acc)
-                                } else {
-                                    MicrosoftAuthService.refreshMicrosoftAccount(acc)
-                                }
-                                refreshResult
-                                    .onSuccess { fresh ->
-                                        AccountManager.updateAccount(context, fresh)
-                                        if (accType == "microsoft") SkinUtils.refreshMojangTextures(fresh.uuid)
-                                        Toast.makeText(context, "Login berhasil disegarkan", Toast.LENGTH_SHORT).show()
-                                    }
-                                    .onFailure { e ->
-                                        Toast.makeText(
-                                            context,
-                                            e.message ?: "Gagal menyegarkan login",
-                                            Toast.LENGTH_LONG
-                                        ).show()
-                                    }
-                                refreshing = false
+            // KANAN: panel detail dan aksi
+            val acc = currentAccount
+            if (acc != null) {
+                AccountDetailCard(
+                    account = acc,
+                    refreshing = refreshing,
+                    onAdd = { showAddAccountDialog = true },
+                    onOpenSkin = { openWardrobe(acc) },
+                    onRefresh = {
+                        val accType = acc.safeAccountType
+                        if (accType != "microsoft" && accType != "elyby") return@AccountDetailCard
+                        coroutineScope.launch {
+                            refreshing = true
+                            val refreshResult = if (accType == "elyby") {
+                                ElyByAuthService.refreshElyByAccount(acc)
+                            } else {
+                                MicrosoftAuthService.refreshMicrosoftAccount(acc)
                             }
-                        },
-                        onDelete = { accountToDelete = acc },
-                        modifier = Modifier
-                            .weight(1.7f)
-                            .fillMaxHeight()
+                            refreshResult
+                                .onSuccess { fresh ->
+                                    AccountManager.updateAccount(context, fresh)
+                                    if (accType == "microsoft") SkinUtils.refreshMojangTextures(fresh.uuid)
+                                    Toast.makeText(context, "Login berhasil disegarkan", Toast.LENGTH_SHORT).show()
+                                }
+                                .onFailure { e ->
+                                    Toast.makeText(
+                                        context,
+                                        e.message ?: "Gagal menyegarkan login",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
+                            refreshing = false
+                        }
+                    },
+                    onDelete = { accountToDelete = acc },
+                    modifier = Modifier
+                        .weight(1.45f)
+                        .fillMaxHeight()
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .weight(1.45f)
+                        .fillMaxHeight(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = if (accounts.isEmpty()) "Tambahkan akun untuk mulai bermain" else "Pilih akun untuk bermain",
+                        color = AmberUi.TextDim,
+                        fontSize = 14.sp
                     )
-                } else {
-                    Box(
-                        modifier = Modifier
-                            .weight(1.7f)
-                            .fillMaxHeight(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = "Pilih akun untuk bermain",
-                            color = AmberUi.TextDim,
-                            fontSize = 14.sp
-                        )
-                    }
                 }
             }
         }
@@ -284,14 +241,119 @@ fun AccountsScreen(
     }
 }
 
-/** Kartu satu akun di daftar kiri: avatar bulat, nama, jenis akun, dan lencana "Aktif". */
+/** Tabel akun ala Prism: baris judul (Akun, Jenis) lalu satu baris per akun. */
 @Composable
-private fun AccountListCard(
+private fun AcctTable(
+    accounts: List<UserAccount>,
+    isCurrent: (UserAccount) -> Boolean,
+    onSelect: (UserAccount) -> Unit,
+    onAdd: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(26.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .amberGlass(shape)
+            .padding(12.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Spacer(modifier = Modifier.width(54.dp))
+            Text(
+                text = "Akun",
+                color = AmberUi.TextDim,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+                modifier = Modifier.weight(1f)
+            )
+            Box(modifier = Modifier.width(84.dp)) {
+                Text(
+                    text = "Jenis",
+                    color = AmberUi.TextDim,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 12.sp
+                )
+            }
+            Spacer(modifier = Modifier.width(34.dp))
+        }
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(AmberUi.Border)
+        )
+
+        if (accounts.isEmpty()) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(
+                        imageVector = Icons.Outlined.AccountCircle,
+                        contentDescription = null,
+                        tint = AmberUi.TextDim,
+                        modifier = Modifier.size(40.dp)
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "Belum ada akun",
+                        color = AmberUi.Text,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = "Tambahkan akun Offline, Microsoft, atau Ely.by.",
+                        color = AmberUi.TextDim,
+                        fontSize = 12.sp
+                    )
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Box(modifier = Modifier.width(190.dp)) {
+                        AcctActionButton(
+                            text = "Tambah akun",
+                            icon = Icons.Outlined.Add,
+                            filled = true,
+                            onClick = onAdd
+                        )
+                    }
+                }
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(top = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                items(accounts, key = { it.id }) { acc ->
+                    AcctTableRow(
+                        account = acc,
+                        isCurrent = isCurrent(acc),
+                        onClick = { onSelect(acc) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** Satu baris tabel: avatar bulat, nama, lencana jenis akun, dan tanda centang untuk akun aktif. */
+@Composable
+private fun AcctTableRow(
     account: UserAccount,
     isCurrent: Boolean,
     onClick: () -> Unit
 ) {
-    val shape = RoundedCornerShape(26.dp)
+    val shape = RoundedCornerShape(18.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -302,72 +364,112 @@ private fun AccountListCard(
                         .background(AmberUi.SurfaceRaised, shape)
                         .border(1.5.dp, AmberUi.OutlineStrong, shape)
                 } else {
-                    Modifier.amberGlass(shape)
+                    Modifier
                 }
             )
             .clickable { onClick() }
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(horizontal = 10.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         NuxAccountAvatar(
             account = account,
             modifier = Modifier
-                .size(46.dp)
+                .size(40.dp)
                 .clip(CircleShape)
         )
         Spacer(modifier = Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = account.username,
-                color = AmberUi.Text,
-                fontWeight = FontWeight.Bold,
-                fontSize = 17.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = acctTypeLabel(account.safeAccountType),
-                color = AmberUi.TextDim,
-                fontSize = 14.sp,
-                maxLines = 1
-            )
+        Text(
+            text = account.username,
+            color = AmberUi.Text,
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f)
+        )
+        Box(modifier = Modifier.width(84.dp)) {
+            AccountTypePill(account.safeAccountType)
         }
-        if (isCurrent) {
-            Spacer(modifier = Modifier.width(8.dp))
-            Row(
-                modifier = Modifier
-                    .height(30.dp)
-                    .clip(CircleShape)
-                    .background(AmberUi.AccentBrush, CircleShape)
-                    .border(1.dp, AmberUi.AccentEdge, CircleShape)
-                    .padding(horizontal = 11.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Outlined.Check,
-                    contentDescription = null,
-                    tint = AmberUi.Text,
-                    modifier = Modifier.size(15.dp)
-                )
-                Spacer(modifier = Modifier.width(5.dp))
-                Text(
-                    text = "Aktif",
-                    color = AmberUi.Text,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp,
-                    maxLines = 1
-                )
+        Box(
+            modifier = Modifier.width(34.dp),
+            contentAlignment = Alignment.CenterEnd
+        ) {
+            if (isCurrent) {
+                Box(
+                    modifier = Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(AmberUi.AccentBrush, CircleShape)
+                        .border(1.dp, AmberUi.AccentEdge, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Outlined.Check,
+                        contentDescription = "Aktif",
+                        tint = AmberUi.Text,
+                        modifier = Modifier.size(14.dp)
+                    )
+                }
             }
         }
     }
 }
 
-/** Kartu detail akun aktif: pratinjau skin di kiri, info dan aksi di kanan. */
+/** Tombol aksi selebar panel (gaya panel aksi Prism). `filled` = tombol utama bergradasi. */
+@Composable
+private fun AcctActionButton(
+    text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    filled: Boolean = false,
+    danger: Boolean = false,
+    enabled: Boolean = true
+) {
+    val shape = RoundedCornerShape(20.dp)
+    val baseColor = if (danger) Color(0xFFFF6B5E) else AmberUi.Text
+    val contentColor = baseColor.copy(alpha = if (enabled) 1f else 0.4f)
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(40.dp)
+            .clip(shape)
+            .then(
+                if (filled) {
+                    Modifier
+                        .background(AmberUi.AccentBrush, shape)
+                        .border(1.dp, AmberUi.AccentEdge, shape)
+                } else {
+                    Modifier.amberGlass(shape)
+                }
+            )
+            .then(if (enabled) Modifier.clickable { onClick() } else Modifier)
+            .padding(horizontal = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = contentColor,
+            modifier = Modifier.size(18.dp)
+        )
+        Spacer(modifier = Modifier.width(8.dp))
+        Text(
+            text = text,
+            color = contentColor,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            maxLines = 1
+        )
+    }
+}
+
+/** Panel detail akun aktif: pratinjau skin di kiri, nama, status, dan tombol aksi bertumpuk di kanan. */
 @Composable
 private fun AccountDetailCard(
     account: UserAccount,
     refreshing: Boolean,
-    onEdit: () -> Unit,
+    onAdd: () -> Unit,
     onOpenSkin: () -> Unit,
     onRefresh: () -> Unit,
     onDelete: () -> Unit,
@@ -392,7 +494,7 @@ private fun AccountDetailCard(
         // Pratinjau skin: gambar diam, tanpa animasi dan tanpa WebView supaya ringan
         Box(
             modifier = Modifier
-                .weight(0.85f)
+                .weight(0.8f)
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
@@ -406,42 +508,25 @@ private fun AccountDetailCard(
             modifier = Modifier
                 .weight(1.2f)
                 .fillMaxHeight()
+                .verticalScroll(rememberScrollState())
         ) {
-            Row(verticalAlignment = Alignment.Top) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = account.username,
-                        color = AmberUi.Text,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 26.sp,
-                        letterSpacing = (-0.5).sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                    Text(
-                        text = "Akun aktif untuk bermain",
-                        color = AmberUi.TextDim,
-                        fontSize = 14.sp,
-                        maxLines = 1
-                    )
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                AmberRoundIcon(
-                    icon = Icons.Outlined.Edit,
-                    description = "Ubah skin & jubah",
-                    onClick = onEdit
-                )
-            }
+            Text(
+                text = account.username,
+                color = AmberUi.Text,
+                fontWeight = FontWeight.Bold,
+                fontSize = 24.sp,
+                letterSpacing = (-0.5).sp,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = "Akun aktif untuk bermain",
+                color = AmberUi.TextDim,
+                fontSize = 13.sp,
+                maxLines = 1
+            )
 
-            Spacer(modifier = Modifier.height(10.dp))
-            AccountInfoRow(label = "Jenis akun") {
-                Text(
-                    text = acctTypeLabel(type),
-                    color = AmberUi.Text,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp
-                )
-            }
+            Spacer(modifier = Modifier.height(6.dp))
             AccountInfoRow(label = "Status login") {
                 Box(
                     modifier = Modifier
@@ -456,40 +541,34 @@ private fun AccountDetailCard(
                     fontSize = 15.sp
                 )
             }
-            AccountInfoRow(label = "Skin", onClick = onOpenSkin) {
-                Text(
-                    text = if (account.safeSkinModel == "slim") "Slim" else "Klasik",
-                    color = AmberUi.Text,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Icon(
-                    imageVector = Icons.Outlined.ChevronRight,
-                    contentDescription = null,
-                    tint = AmberUi.TextDim,
-                    modifier = Modifier.size(18.dp)
-                )
-            }
+            Spacer(modifier = Modifier.height(4.dp))
 
-            Spacer(modifier = Modifier.weight(1f))
-
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                AmberPillButton(
-                    text = if (refreshing) "Menyegarkan..." else "Segarkan login",
-                    icon = Icons.Outlined.Refresh,
-                    filled = false,
-                    enabled = (type == "microsoft" || type == "elyby") && !refreshing,
-                    onClick = onRefresh
-                )
-                AmberPillButton(
-                    text = "Hapus akun",
-                    icon = Icons.Outlined.Delete,
-                    filled = false,
-                    danger = true,
-                    onClick = onDelete
-                )
-            }
+            AcctActionButton(
+                text = "Tambah akun",
+                icon = Icons.Outlined.Add,
+                filled = true,
+                onClick = onAdd
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            AcctActionButton(
+                text = "Skin & Jubah",
+                icon = Icons.Outlined.Edit,
+                onClick = onOpenSkin
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            AcctActionButton(
+                text = if (refreshing) "Menyegarkan..." else "Segarkan login",
+                icon = Icons.Outlined.Refresh,
+                enabled = (type == "microsoft" || type == "elyby") && !refreshing,
+                onClick = onRefresh
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            AcctActionButton(
+                text = "Hapus akun",
+                icon = Icons.Outlined.Delete,
+                danger = true,
+                onClick = onDelete
+            )
         }
     }
 }
