@@ -400,6 +400,21 @@ fun SettingsScreen(
     )
     val chipNav = embedded && compactNav
 
+    // Gaya Prism: semua halaman langsung tampil di daftar kiri (kategori, tab, label, ikon).
+    val pages = remember {
+        fun group(section: Int, tabs: List<Pair<androidx.compose.ui.graphics.vector.ImageVector, String>>) =
+            tabs.mapIndexed { tab, (icon, label) -> PrismPage(section, tab, label, icon) }
+        group(0, gameTabs) + group(4, rustTabs) + group(1, controlTabs) + group(2, displayTabs) +
+            PrismPage(3, 0, "Tentang", Icons.Outlined.Info)
+    }
+    val currentTab = when (section) {
+        0 -> gameTab
+        1 -> controlTab
+        2 -> displayTab
+        4 -> rustTab
+        else -> 0
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -473,34 +488,45 @@ fun SettingsScreen(
                 .fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(if (embedded) 10.dp else 12.dp)
         ) {
-            // Kategori (sidebar)
+            // Daftar halaman (kiri), dikelompokkan per kategori.
             if (!chipNav) Column(
                 modifier = Modifier
-                    .width(if (embedded) 132.dp else 148.dp)
+                    .width(if (embedded) 148.dp else 176.dp)
                     .fillMaxHeight()
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(7.dp)
+                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .padding(4.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
-                categories.forEach { (index, label, icon) ->
-                    AmberSideItem(
-                        icon = icon,
-                        label = label,
-                        selected = !searching && section == index,
+                pages.forEachIndexed { i, page ->
+                    if (page.section != 3 && pages.getOrNull(i - 1)?.section != page.section) {
+                        Text(
+                            text = categories.first { it.first == page.section }.second,
+                            color = AmberUi.TextDim,
+                            fontSize = 11.sp,
+                            modifier = Modifier.padding(start = 8.dp, top = 8.dp, bottom = 2.dp)
+                        )
+                    }
+                    PrismPageRow(
+                        page = page,
+                        selected = !searching && section == page.section && currentTab == page.tab,
                         onClick = {
-                            section = index
+                            section = page.section
+                            when (page.section) {
+                                0 -> gameTab = page.tab
+                                1 -> controlTab = page.tab
+                                2 -> displayTab = page.tab
+                                4 -> rustTab = page.tab
+                            }
                             query = ""
                         }
                     )
                 }
-                if (!searching) {
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "${totalRamMb / 1024} GB RAM · $cpuCores inti CPU",
-                        color = AmberUi.TextDim,
-                        fontSize = 11.sp,
-                        modifier = Modifier.padding(horizontal = 6.dp)
-                    )
-                }
+                Text(
+                    text = "${totalRamMb / 1024} GB RAM · $cpuCores inti CPU",
+                    color = AmberUi.TextDim,
+                    fontSize = 11.sp,
+                    modifier = Modifier.padding(8.dp)
+                )
             }
 
             // Isi kategori. Tab (bila ada) tetap di atas dan tidak ikut tergulir, supaya pindah halaman tidak perlu
@@ -510,8 +536,26 @@ fun SettingsScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
+                    .border(1.dp, AmberUi.OutlineStrong, RoundedCornerShape(8.dp))
+                    .padding(8.dp)
             ) {
-                val activeTabs = if (searching) null else when (section) {
+                Text(
+                    text = when {
+                        searching -> "Hasil pencarian"
+                        else -> pages.firstOrNull { it.section == section && it.tab == currentTab }?.label ?: "Pengaturan"
+                    },
+                    color = AmberUi.Text,
+                    fontSize = 17.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Box(
+                    modifier = Modifier
+                        .padding(top = 4.dp, bottom = 8.dp)
+                        .fillMaxWidth()
+                        .height(2.dp)
+                        .background(AmberUi.Accent)
+                )
+                val activeTabs = if (searching || !chipNav) null else when (section) {
                     0 -> gameTabs
                     1 -> controlTabs
                     2 -> displayTabs
@@ -1889,6 +1933,26 @@ fun SettingsScreen(
             }
         }
 
+        if (!embedded) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp),
+                horizontalArrangement = Arrangement.End
+            ) {
+                Text(
+                    text = "Tutup",
+                    color = AmberUi.Text,
+                    fontSize = 13.sp,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(6.dp))
+                        .border(1.dp, AmberUi.AccentEdge, RoundedCornerShape(6.dp))
+                        .clickable(onClick = onNavigateBack)
+                        .padding(horizontal = 24.dp, vertical = 7.dp)
+                )
+            }
+        }
+
         // Pilih bahasa
         if (showLanguageDialog) {
             AmberPickerDialog(
@@ -2271,6 +2335,35 @@ private const val CONTROLLER_INPUT_DESC =
         "A lompat, RT pukul, LT pasang, Y inventaris, Start = Esc. Di menu stick menggerakkan kursor. " +
         "Tombol layar tersembunyi sendiri saat controller dipakai. " +
         "Bila mod controller (mis. Controlify) terdeteksi, controller langsung diserahkan ke mod."
+
+private data class PrismPage(
+    val section: Int,
+    val tab: Int,
+    val label: String,
+    val icon: androidx.compose.ui.graphics.vector.ImageVector
+)
+
+@Composable
+private fun PrismPageRow(page: PrismPage, selected: Boolean, onClick: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(6.dp))
+            .background(if (selected) AmberUi.Accent.copy(alpha = 0.28f) else androidx.compose.ui.graphics.Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        androidx.compose.material3.Icon(
+            imageVector = page.icon,
+            contentDescription = null,
+            tint = if (selected) AmberUi.Accent else AmberUi.TextDim,
+            modifier = Modifier.size(18.dp)
+        )
+        Text(text = page.label, color = AmberUi.Text, fontSize = 13.sp)
+    }
+}
 
 /** Satu kelompok pengaturan: judul kecil + kartu panjang. Saat mencari, baris tampil sendiri-sendiri. */
 @Composable
