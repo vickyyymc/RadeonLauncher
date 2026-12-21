@@ -46,8 +46,10 @@ private fun accentOf(id: String, label: String, base: Color, end: Color? = null)
     )
 }
 
-/** Pilihan aksen yang tampil di Pengaturan > Tampilan. Navy adalah bawaan. */
+/** Pilihan aksen yang tampil di Pengaturan > Tampilan. Radeon adalah bawaan. */
 val AMBER_ACCENTS = listOf(
+    // Warna khas RadeonLauncher: oranye ke merah (gradient halus). Jadi bawaan bila setelan belum dipilih.
+    accentOf("radeon", "Radeon", Color(0xFFFF9A1F), Color(0xFFE0161F)),
     AmberAccent("navy", "Navy", Color(0xFF1F3380), Color(0xFF8F99C0), Color(0xFFA9BDFF), Color(0xFF0F1A4D)),
     AmberAccent("green", "Hijau", Color(0xFF2FB86C), Color(0xFF9ADDB8), Color(0xFF8DF0B8), Color(0xFF14603A)),
     AmberAccent("purple", "Ungu", Color(0xFF6B4BD1), Color(0xFFB9A8EC), Color(0xFFC9B8FF), Color(0xFF39257D)),
@@ -75,7 +77,7 @@ val AMBER_ACCENTS = listOf(
  * (pengguna lama yang sudah memilihnya tidak berubah), dan warna apa pun bisa dipilih lewat tombol +.
  */
 val AMBER_QUICK_SOLID_IDS = listOf("navy", "green", "purple", "red", "amber")
-val AMBER_QUICK_GRADIENT_IDS = listOf("dusk", "dawn", "ocean", "aurora")
+val AMBER_QUICK_GRADIENT_IDS = listOf("radeon", "dusk", "dawn", "ocean", "aurora")
 
 private const val CUSTOM_SOLID_PREFIX = "c:"
 private const val CUSTOM_GRADIENT_PREFIX = "g:"
