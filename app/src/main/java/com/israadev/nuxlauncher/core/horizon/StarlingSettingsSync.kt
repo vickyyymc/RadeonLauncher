@@ -37,7 +37,7 @@ import org.json.JSONObject
 object StarlingSettingsSync {
 
     private const val TAG = "RustSettings"
-    const val GRAPHICS_FILE = "horizon-graphics.txt"
+    const val GRAPHICS_FILE = "sunrise-graphics.txt"
     private const val APPLIED_FILE = "amber-applied.json"
     private const val TEMP_SUFFIX = ".amber-tmp"
 

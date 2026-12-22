@@ -36,8 +36,8 @@ import org.json.JSONObject
 object HorizonMods {
 
     const val TYPE = "mods"
-    const val FOLDER = "horizon-mods"
-    const val LIST_FILE = "horizon-mods.txt"
+    const val FOLDER = "sunrise-mods"
+    const val LIST_FILE = "sunrise-mods.txt"
     const val EXTENSION = ".hmod"
 
     /** Awalan nama berkas untuk modul bawaan di daftar Terpasang (bukan berkas sungguhan). */
@@ -46,7 +46,7 @@ object HorizonMods {
     const val MAX_FILE_BYTES = 32L shl 20
 
     // Starling: mod native (.hnmod). Aturannya mengikuti horizon_mods::index::native::Bundle::read milik mesin.
-    const val NATIVE_FOLDER = "horizon-native-mods"
+    const val NATIVE_FOLDER = "sunrise-native-mods"
     const val NATIVE_EXTENSION = ".hnmod"
 
     /** Awalan nama berkas untuk mod native di daftar Terpasang (menandai berkas di [NATIVE_FOLDER]). */
