@@ -43,7 +43,7 @@ object HorizonContent {
     private const val MAX_META_BYTES = 1L shl 20
 
     private const val OPTIONS_FILE = "options.txt"
-    private const val GRAPHICS_FILE = "horizon-graphics.txt"
+    private const val GRAPHICS_FILE = "sunrise-graphics.txt"
     private const val LAUNCHER_CONFIG = "android-launcher.json"
     private const val KEY_SHADER = "pickedShaderPack"
     private const val KEY_RESOURCES = "resourcePacks"
@@ -146,7 +146,7 @@ object HorizonContent {
             val name = file.name
             if (name.startsWith(".") || name.endsWith(".part")) continue
             val lower = name.lowercase()
-            val listed = lower.endsWith(".zip") || (itemType == TYPE_SHADERS && lower.endsWith(".hshader"))
+            val listed = lower.endsWith(".zip") || (itemType == TYPE_SHADERS && (lower.endsWith(".hshader") || lower.endsWith(".sshader")))
             if (!listed) continue
             result.add(
                 InstalledModItem(
