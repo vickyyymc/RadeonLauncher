@@ -621,6 +621,23 @@ jobs:
               --repo-url "https://github.com/${GITHUB_REPOSITORY}" \
               || echo "Tidak ada catatan baru dari changelog (kode $?), Release memakai judul commit."
           fi
+          # GitHub menolak isi Release lebih dari 125000 karakter (HTTP 422). Rilis pertama tanpa tag sebelumnya
+          # membawa SELURUH changelog, jadi isinya dipotong: dulu komentar JSON terjemahan (hanya dipakai
+          # pop-up pembaruan versi lama), lalu daftar yang terlalu panjang.
+          if [ -f "$RUNNER_TEMP/whatsnew.md" ]; then
+            python3 - "$RUNNER_TEMP/whatsnew.md" <<'PY'
+          import sys
+          p = sys.argv[1]
+          s = open(p, encoding="utf-8").read()
+          LIMIT = 60000
+          if len(s) > LIMIT:
+              lines = [l for l in s.splitlines() if not l.startswith("<!-- amber-whatsnew")]
+              s = "\n".join(lines) + "\n"
+          if len(s) > LIMIT:
+              s = s[:LIMIT].rsplit("\n", 1)[0] + "\n\n- ...and many more changes (see the full commit history).\n"
+          open(p, "w", encoding="utf-8", newline="\n").write(s)
+          PY
+          fi
 
       # SDK Discord (untuk Rich Presence) berlisensi dan tidak boleh ada di repo publik. Bila Secrets SDK_TOKEN diisi,
       # SDK diunduh dari repo privat <pemilik>/amber-private-libs (berkas discord_partner_sdk.aar di akar repo itu)
@@ -696,12 +713,12 @@ jobs:
           # Nama berkas sengaja panjang dan jelas supaya pengguna tidak salah pilih 32-bit/64-bit.
           # Aplikasi memilih APK pembaruan lewat kata "32bit" di nama (lihat ReleaseParser): APK 64-bit
           # tidak boleh memuat "32bit", APK 32-bit wajib memuatnya.
-          cp "$APK" "dist/RadeonLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk"
+          cp "$APK" "dist/VyLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk"
           ls -lh dist
           APKSIGNER=$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/apksigner 2>/dev/null | sort -V | tail -n 1)
           if [ -n "$APKSIGNER" ]; then
             echo "Sidik jari tanda tangan APK:"
-            "$APKSIGNER" verify --print-certs "dist/RadeonLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk" | grep -i "SHA-256" || true
+            "$APKSIGNER" verify --print-certs "dist/VyLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk" | grep -i "SHA-256" || true
           fi
 
       # APK 32-bit dibangun terpisah (scripts/build-arm32.sh, ada setelah patch 32-bit diterapkan) dan
@@ -720,9 +737,9 @@ jobs:
       # Tanpa APK 32-bit (langkah di atas gagal atau tidak ada) langkah ini tidak melakukan apa-apa.
       - name: Beri nama jelas pada APK 32-bit
         run: |
-          SRC="dist/RadeonLauncher-${VERSION_NAME}-32bit.apk"
-          if [ -f "$SRC" ]; then
-            mv "$SRC" "dist/RadeonLauncher-${VERSION_NAME}-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk"
+          SRC="$(ls dist/*-${VERSION_NAME}-32bit.apk 2>/dev/null | head -n 1 || true)"
+          if [ -n "$SRC" ] && [ -f "$SRC" ]; then
+            mv "$SRC" "dist/VyLauncher-${VERSION_NAME}-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk"
           else
             echo "Tidak ada APK 32-bit pada build ini (build uji tidak membuatnya); hanya APK 64-bit."
           fi
@@ -731,7 +748,7 @@ jobs:
       - name: Simpan sebagai artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RadeonLauncher-${{ env.VERSION_NAME }}
+          name: VyLauncher-${{ env.VERSION_NAME }}
           path: dist/*.apk
           retention-days: 14
 
@@ -786,8 +803,8 @@ jobs:
             LOG="$(git log --no-merges --pretty='%s' -n 15 || true)"
           fi
           LOG="$(printf '%s\n' "$LOG" | grep -v -E '^(Terapkan patch \([^)]*\)|Add files? via upload|Delete .+ via upload|(Create|Update|Delete|Rename) [^ ]+\.[A-Za-z0-9]+)$' | grep -v '^$' | sed -E 's/^Terapkan patch: //; s/ \(build lolos\)$//' || true)"
-          APK64="RadeonLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk"
-          APK32="RadeonLauncher-${VERSION_NAME}-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk"
+          APK64="VyLauncher-${VERSION_NAME}-64bit-arm64-v8a-RECOMMENDED.apk"
+          APK32="VyLauncher-${VERSION_NAME}-32bit-armeabi-v7a-OLD-PHONES-ONLY.apk"
           BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}"
           # Catatan rilis ditulis dalam bahasa Inggris supaya mudah dipahami semua orang. Baris panduan
           # unduhan sengaja memuat tautan "https://" atau diawali "#": aplikasi menyaring baris seperti itu
@@ -844,7 +861,7 @@ jobs:
           # Versi dengan tanda "-" ditandai pra-rilis (rilis bersih seperti 1.0.0 tidak)
           PRE=""
           case "$VERSION_NAME" in *-*) PRE="--prerelease" ;; esac
-          if ! gh release create "$RELEASE_TAG" dist/*.apk --target "$(git rev-parse HEAD)" --title "RadeonLauncher ${VERSION_NAME}" --notes-file "$NOTES" $PRE; then
+          if ! gh release create "$RELEASE_TAG" dist/*.apk --target "$(git rev-parse HEAD)" --title "Vy Lãuñcher ${VERSION_NAME}" --notes-file "$NOTES" $PRE; then
             # Bila dijalankan ulang dan rilisnya sudah ada, cukup timpa berkas APK-nya
             gh release upload "$RELEASE_TAG" dist/*.apk --clobber
           fi
